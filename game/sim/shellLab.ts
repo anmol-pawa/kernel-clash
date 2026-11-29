@@ -49,7 +49,6 @@ export interface RunResult {
 }
 
 const label = (o: Obj) => (o.kind === "tty" ? "tty" : o.kind === "file" ? `file:${o.name}` : `pipe${o.id}:${o.end}`);
-const same = (a: Obj, b: Obj) => label(a) === label(b);
 
 interface Proc {
   pid: number;
