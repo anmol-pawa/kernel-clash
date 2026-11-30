@@ -96,6 +96,9 @@ function LabLink() {
       <Link href="/lab/strace" onClick={() => sfx.click()} className="gb-box flex min-h-11 items-center justify-between gap-2 px-3 font-pixel text-[9px]" data-testid="strace-lab-link">
         <span>▶ STRACE LAB</span>
       </Link>
+      <Link href="/lab/perf" onClick={() => sfx.click()} className="gb-box flex min-h-11 items-center justify-between gap-2 px-3 font-pixel text-[9px]" data-testid="perf-lab-link">
+        <span>▶ PERF LAB</span>
+      </Link>
     </div>
   );
 }
