@@ -220,7 +220,7 @@ Audit (2026-10-25): the textbook core is well covered (40 lessons, 8 gyms, ~180 
 Each gym is three boxes: (a) lessons (5 with pixel diagrams and tested quick checks), ~25 cards and generators checked by simulators; (b) the boss (original 96×96, front/back, idle/attack/hurt/faint/evolve, on `/dev/sprites`) plus the trainer creature; (c) map, gate flow, backdrop and wiring. Fix every hard-coded gym count.
 
 - [ ] 9.1 Gym 10 "Modern Linux internals": io_uring, epoll internals, cgroups v2 and PSI, namespaces, eBPF, EEVDF, page cache and `mmap`, memory reclaim and the OOM killer, huge pages, NUMA.
-  - [ ] 9.1a Lessons, cards and generators.
+  - [x] 9.1a Lessons, cards and generators (`content/linux*.ts`, not yet registered in `GYMS`; 9.1c wires it).
   - [ ] 9.1b Boss and trainer art.
   - [ ] 9.1c Map, gate and wiring.
 - [ ] 9.2 Gym 11 "Memory model and lock-free": acquire/release and the C++/Linux memory model, cache coherence and false sharing, CAS and ABA, RCU, futex, hazard pointers; bugspot and fill snippets for concurrent data structures.

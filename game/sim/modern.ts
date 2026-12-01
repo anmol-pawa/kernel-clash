@@ -61,3 +61,67 @@ export function psi(ticks: readonly PsiTick[]): { some: number; full: number } {
   const full = ticks.filter((t) => t.nonidle > 0 && t.stalled === t.nonidle).length;
   return { some: (100 * some) / ticks.length, full: (100 * full) / ticks.length };
 }
+
+/* ---- Page cache, reclaim and OOM, NUMA (as of December 2026) ---------------- */
+
+/** Default `fault_around_bytes` is 64 KiB: a read fault on a cached file page maps up to 16 pages at once. */
+export const FAULT_AROUND_PAGES = 16;
+
+/**
+ * Minor faults when a process reads `pages` consecutive, already-cached file pages
+ * through `mmap`, starting at a fault-around window boundary. Each fault maps one
+ * whole window, so later pages in it do not fault.
+ */
+export const faultAroundFaults = (pages: number, around = FAULT_AROUND_PAGES) => Math.ceil(pages / around);
+
+export interface OomProc {
+  rssPages: number;
+  swapPages: number;
+  pgtablePages: number;
+  /** /proc/<pid>/oom_score_adj, -1000 (never kill) to 1000 */
+  adj: number;
+}
+
+/**
+ * The kernel's badness points (mm/oom_kill.c): resident + swapped + page-table
+ * pages, shifted by `oom_score_adj` scaled to the memory that can be allocated.
+ * -1000 exempts the task (null); every killable task scores at least 1.
+ */
+export function oomBadness(p: OomProc, totalPages: number): number | null {
+  if (p.adj <= -1000) return null;
+  const points = p.rssPages + p.swapPages + p.pgtablePages + Math.trunc((p.adj * totalPages) / 1000);
+  return points > 0 ? points : 1;
+}
+
+/** The value shown in /proc/<pid>/oom_score: badness scaled to 0-1000 of total memory. */
+export const oomScore = (p: OomProc, totalPages: number): number | null => {
+  const b = oomBadness(p, totalPages);
+  return b === null ? null : Math.trunc((b * 1000) / totalPages);
+};
+
+/** The victim: highest badness, ties to the lower index; null if everything is exempt. */
+export function oomVictim(procs: readonly OomProc[], totalPages: number): number | null {
+  let best: number | null = null;
+  let bestPoints = -1;
+  procs.forEach((p, i) => {
+    const b = oomBadness(p, totalPages);
+    if (b !== null && b > bestPoints) {
+      best = i;
+      bestPoints = b;
+    }
+  });
+  return best;
+}
+
+/**
+ * Writeback thresholds from `vm.dirty_background_ratio` and `vm.dirty_ratio`,
+ * as MB of the memory that dirty pages may use: flusher threads start at the
+ * first, writers are throttled at the second.
+ */
+export const dirtyLimits = (availableMB: number, backgroundPct = 10, hardPct = 20) => ({
+  backgroundMB: (availableMB * backgroundPct) / 100,
+  throttleMB: (availableMB * hardPct) / 100,
+});
+
+/** Average memory latency (ns) when `localPct` percent of accesses hit the local NUMA node. */
+export const numaAvgNs = (localPct: number, localNs: number, remoteNs: number) => (localPct * localNs + (100 - localPct) * remoteNs) / 100;
