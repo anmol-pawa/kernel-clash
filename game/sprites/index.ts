@@ -7,6 +7,7 @@ import { CYCLOWL_ART } from "./cyclowl";
 import { DEADLOCRAB_ART } from "./deadlocrab";
 import { DISKRAKEN_ART } from "./diskraken";
 import { BIT_ORB, IMPACT } from "./effects";
+import { EPOLLET_ART } from "./epollet";
 import { FORKUPINE_ART } from "./forkupine";
 import { GIGAHOARD_ART } from "./gigahoard";
 import { GLITCHIT_ART } from "./glitchit";
@@ -19,6 +20,7 @@ import { KERNELORD_ART } from "./kernelord";
 import { MUTEXA_ART } from "./mutexa";
 import { BADGES, GYM_SHEETS, MAP_MARKER, OVERWORLD } from "./overworld";
 import { RAIDSNAIL_ART } from "./raidsnail";
+import { RINGWYRM_ART } from "./ringwyrm";
 import { RAMSTER_ART } from "./ramster";
 import { SPINNAIL_ART } from "./spinnail";
 import { SYSCALLOW_ART } from "./syscallow";
@@ -31,6 +33,9 @@ import { TRAPJAW_ART } from "./trapjaw";
 
 /** Every battle creature, in Kerneldex order. */
 export const CREATURES: CreatureArt[] = [BYTLING_ART, THREADRAKE_ART, RAMSTER_ART, GIGAHOARD_ART, SPINNAIL_ART, RAIDSNAIL_ART, GLITCHIT_ART, SYSCALLOW_ART, TRAPJAW_ART, FORKUPINE_ART, HYDRAFORK_ART, TORTICK_ART, CHRONOGOLEM_ART, SEMAFROG_ART, MUTEXA_ART, CYCLOWL_ART, DEADLOCRAB_ART, PAGOLIN_ART, HEAPOTAMUS_ART, SWAPLOTH_ART, THRASHMOTH_ART, SEEKMOLE_ART, DISKRAKEN_ART, KERNELORD_ART];
+
+/** Gym 10 art (boss Ringwyrm, trainer Epollet): drawn but not in `CREATURES`/`BOSSES`/`TRAINERS` until box 9.1c wires the gym in. */
+export const LINUX_CREATURES: CreatureArt[] = [RINGWYRM_ART, EPOLLET_ART];
 
 /** Gym bosses (96×96), keyed by gym id. */
 export const BOSSES: Record<string, CreatureArt> = { basics: TRAPJAW_ART, processes: HYDRAFORK_ART, scheduling: CHRONOGOLEM_ART, sync: MUTEXA_ART, deadlocks: DEADLOCRAB_ART, memory: HEAPOTAMUS_ART, virtual: THRASHMOTH_ART, storage: DISKRAKEN_ART, interview: KERNELORD_ART };

@@ -1057,3 +1057,10 @@ Each hourly routine run appends an entry: date (IST), task, what changed, how it
 - Verified: lint (clean), typecheck, `npm test` (1155), `build:pages` (353 files; retried after the Next advisory flake). No visual change, so no screenshots. CI/deploy confirmation skipped (`gh` unavailable here).
 - Known gap: the Linux-version facts were written from kernel documentation knowledge, not re-checked with a live web search this run; lessons reuse the existing `epoll` and `hugepages` diagrams (no new pixel diagrams yet); COVERAGE.md is not updated until the gym is registered.
 - Next: 9.1b Gym 10 boss (Ringwyrm 96×96) and trainer art.
+
+## 2026-12-02: 9.1b Gym 10 boss and trainer art (run 158)
+- Main was green locally; no lock held (single daily run). Added `game/sprites/ringwyrm.ts` (boss, 96×96: a cyan wyrm in two stacked coils like io_uring's submission and completion rings; slot dividers and amber request packets ride the lower ring one way and the upper the other; magenta fin crest; idle 4f, attack 3f (rear, lunge with open jaws, packet burst), hurt 2f; separate back view with fin spine and tail tip) and `game/sprites/epollet.ts` (trainer, 64×64: a chameleon whose eye turrets swivel independently, tail curled in a ring, tongue-lash attack, X-eyes hurt; front and back).
+- Exported as `LINUX_CREATURES` in `game/sprites/index.ts`, deliberately NOT in `CREATURES`/`BOSSES`/`TRAINERS` (Kerneldex and "nine gyms" tests tie to those until 9.1c). `/dev/sprites` shows them. `tests/linuxArt.test.ts`: art bar, boss name matches `LINUX_GYM`, sizes, unique ids.
+- Verified: lint clean, typecheck, `npm test` (1161), `build:pages` (353 files; retried after the Next advisory flake). Playwright on the static export at desktop and iPhone 14 on `/dev/sprites`: frames reviewed, no console errors, no horizontal overflow. CI/deploy not polled (`gh` unavailable here).
+- Known gap: no faint/evolve-specific frames (stage effects, as for other creatures); no gym-10 backdrop yet (9.1c).
+- Next: 9.1c map, gate and wiring (register gym 10, boss/trainer art, backdrop, fix hard-coded gym counts, COVERAGE.md).
