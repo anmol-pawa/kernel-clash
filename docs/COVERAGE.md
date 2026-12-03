@@ -18,6 +18,7 @@ Each row maps a typical interview topic to the lessons (`/learn/<id>`), the seed
 | Performance debugging | `alloc-hugepages` | `gen-perf-amdahl`, `gen-perf-lock`, `gen-perf-pool`, `gen-perf-switch` | `game/sim/perf.ts`, `game/sim/linuxtools.ts`, `game/sim/straceLab.ts` (`/lab/strace`), `game/sim/perfLab.ts` (`/lab/perf`) | `inc-io-wait`, `inc-oom`, `inc-ctx-storm`, `tk-triage` |
 | Concurrency coding | `atomics-cas`, `atomics-order`, `atomics-false-sharing`, `atomics-futex` | | `game/sim/atomics.ts`, `game/sim/sync.ts` | `bs-dcl`, `bs-lost-signal`, `fill-bb-cv`, `fill-rw` |
 | Allocators and NUMA | `alloc-freelist`, `alloc-buddy`, `alloc-slab`, `alloc-hugepages` | `gen-mem-internal`, `gen-mem-outer` | `game/sim/allocator.ts` | `ivx-internal-frag`, `ct-numa-first-touch` |
+| Modern Linux internals (Gym 10, as of December 2026) | `linux-pagecache`, `linux-reclaim`, `linux-numa-thp`, `linux-ebpf`, `linux-events` | `gen-linux-eevdf-pick`, `gen-linux-uring-batch`, `gen-linux-oom-victim`, `gen-linux-dirty`, `gen-linux-numa`, `gen-linux-thp-reach` | `game/sim/modern.ts` | `lx-cache-hit`, `lx-oom-exempt`, `lx-epoll-cost`, `lx-numa-balance` |
 | Boot, modes and system calls | `basics-modes`, `basics-syscalls`, `basics-interrupts`, `basics-kernels`, `basics-boot` | `gen-boot-order`, `gen-irq-load`, `gen-privileged` | `game/sim/basics.ts` | `ivx-syscall`, `ivx-dual-mode`, `ivx-boot-bios`, `ivx-pid1` |
 
 ## Holes found and filled

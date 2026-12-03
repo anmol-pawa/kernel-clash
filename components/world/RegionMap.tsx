@@ -156,7 +156,7 @@ function PartnerCard({ save }: { save: SaveData }) {
   );
 }
 
-/** The region overworld: nine gyms on a pixel map, the badge case, and the selected gym's card. */
+/** The region overworld: the gyms on a pixel map, the badge case, and the selected gym's card. */
 export function RegionMap() {
   const save = useSave();
   const next = nextGym(save.badges);
@@ -186,7 +186,7 @@ export function RegionMap() {
     updateSave((s) => ({ ...s, lastGym: id }));
   };
 
-  const markerSpot = next ? GYM_SPOTS[next.n - 1] : GYM_SPOTS[8];
+  const markerSpot = next ? GYM_SPOTS[next.n - 1] : GYM_SPOTS[GYM_SPOTS.length - 1];
   const gymIndex = gym.n - 1;
 
   return (

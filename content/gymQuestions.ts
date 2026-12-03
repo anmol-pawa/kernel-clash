@@ -1,4 +1,5 @@
 import type { Mcq } from "./demo";
+import { LINUX_BOSS } from "./linuxQuestions";
 
 /**
  * Boss-battle questions, six per gym (one per turn). Computed ones use
@@ -7,6 +8,8 @@ import type { Mcq } from "./demo";
  * a test there.
  */
 export const GYM_QUESTIONS: Record<string, Mcq[]> = {
+  /** Gym 10; its answers are keyed independently in tests/linuxGym.test.ts. */
+  linux: LINUX_BOSS,
   basics: [
     {
       id: "basics-priv",

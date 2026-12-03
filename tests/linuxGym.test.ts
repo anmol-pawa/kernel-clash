@@ -83,7 +83,7 @@ describe("Gym 10 pool", () => {
   });
 
   it("is well-formed, uses only known move types, and does not reuse ids from other pools", () => {
-    const elsewhere = new Set([...Object.values(GYM_QUESTIONS).flat().map((q) => q.id), ...Object.values(POOLS).flatMap((p) => p.authored.map((q) => q.id)), ...LESSONS.map((l) => l.check.id)]);
+    const elsewhere = new Set([...Object.entries(GYM_QUESTIONS).filter(([id]) => id !== "linux").flatMap(([, qs]) => qs.map((q) => q.id)), ...Object.entries(POOLS).filter(([id]) => id !== "linux").flatMap(([, p]) => p.authored.map((q) => q.id)), ...LESSONS.filter((l) => l.gym !== "linux").map((l) => l.check.id)]);
     for (const q of all) {
       expect(questionProblems(q), q.id).toEqual([]);
       expect(MOVE_TYPES).toContain(q.move.type);
@@ -223,7 +223,7 @@ describe("Gym 10 generators", () => {
 describe("Gym 10 lessons", () => {
   it("are five, have text, closed code spans, a valid check and a unique id", () => {
     expect(LINUX_LESSONS).toHaveLength(LINUX_GYM.topics.length);
-    const existing = new Set(LESSONS.flatMap((l) => [l.id, l.check.id]));
+    const existing = new Set(LESSONS.filter((l) => l.gym !== "linux").flatMap((l) => [l.id, l.check.id]));
     for (const l of LINUX_LESSONS) {
       expect(l.gym).toBe(LINUX_GYM.id);
       expect(existing.has(l.id), l.id).toBe(false);
@@ -247,10 +247,10 @@ describe("Gym 10 lessons", () => {
     expect(ebpf.options[ebpf.answer]).toMatch(/verifier/);
   });
 
-  it("topics line up with the gym and the gym is not yet registered (map wiring is box 9.1c)", () => {
+  it("topics line up with the gym and the gym is registered on the map", () => {
     expect(LINUX_LESSONS.map((l) => l.id)).toEqual(["linux-pagecache", "linux-reclaim", "linux-numa-thp", "linux-ebpf", "linux-events"]);
-    expect(GYMS.some((g) => g.id === LINUX_GYM.id)).toBe(false);
-    expect(LINUX_GYM.n).toBe(GYMS.length + 1);
+    expect(GYMS.some((g) => g.id === LINUX_GYM.id)).toBe(true);
+    expect(LINUX_GYM.n).toBe(10);
     expect(LINUX_GYM.ramp).toHaveLength(4);
   });
 });

@@ -77,7 +77,7 @@ export function StarterChoice() {
               <OnPlatform s={chosen} scale={3} evolved={evolved} />
             </div>
             <p className="msg-box w-full p-4 font-pixel text-[11px] leading-6" aria-live="polite">
-              {justChose ? `${S} is now your partner! Together you'll take on all nine gyms.` : `${S} is your partner. Keep going, the gyms are waiting!`}
+              {justChose ? `${S} is now your partner! Together you'll take on every gym.` : `${S} is your partner. Keep going, the gyms are waiting!`}
             </p>
           </div>
         ) : (

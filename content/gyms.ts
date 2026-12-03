@@ -1,7 +1,7 @@
 import type { MoveType } from "@/game/engine/types";
 
 /**
- * The nine gyms of the region, one per curriculum chapter (ROADMAP §2). They
+ * The gyms of the region, one per curriculum chapter (ROADMAP §2). They
  * are cleared in order: beating a gym's boss earns its badge and opens the
  * next gym on the map.
  */
@@ -136,6 +136,18 @@ export const GYMS: Gym[] = [
     boss: { name: "Kernelord", blurb: "The final interviewer. It has heard every answer, and it wants to know why." },
     badge: "Root Badge",
     ramp: ["#5a4410", "#9a7418", "#d8a828", "#fff0a0"],
+  },
+  {
+    id: "linux",
+    n: 10,
+    name: "Ringwind Gym",
+    chapter: "Modern Linux internals",
+    type: "io",
+    topics: ["Page cache and mmap", "Reclaim and the OOM killer", "NUMA and huge pages", "eBPF and sched_ext", "epoll and io_uring"],
+    boss: { name: "Ringwyrm", blurb: "A wyrm coiled in two shared rings: it submits a hundred requests in one breath, and the answers come back out of order." },
+    trainer: { name: "Epollet", blurb: "A chameleon whose eye turrets swivel on their own, one per watched descriptor. It never polls them one by one: it curls its ringed tail and waits until the kernel says which eye saw something move.", retreats: "slips back into the reeds", holdsOn: "is still watching" },
+    badge: "Ring Badge",
+    ramp: ["#0e4a5c", "#1a7a94", "#38b4d2", "#9ae6f5"],
   },
 ];
 

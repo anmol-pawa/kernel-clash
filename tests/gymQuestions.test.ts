@@ -18,6 +18,12 @@ const answerOf = (id: string) => byId(id).options[byId(id).answer];
 
 /** The answer key, written independently of the question data. */
 const KEY: Record<string, string> = {
+  "lx-cache-hit": "From the page cache in RAM, with no disk access",
+  "lx-mmap-copy": "The copy from the page cache into a user buffer: the process reads the cache pages directly",
+  "lx-oom-exempt": "It is never chosen as a victim",
+  "lx-ebpf-maps": "Through eBPF maps (hash tables, arrays, ring buffers) shared with user space",
+  "lx-numa-balance": "It samples page accesses and migrates tasks or pages so threads run near the memory they use",
+  "lx-epoll-cost": "With the 10 ready ones: the kernel keeps a ready list and returns only those",
   "basics-priv": "The hardware traps to the OS",
   "basics-irq": "A hardware interrupt",
   "basics-syscall": "It traps from user mode into kernel mode",

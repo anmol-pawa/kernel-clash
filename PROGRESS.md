@@ -1064,3 +1064,13 @@ Each hourly routine run appends an entry: date (IST), task, what changed, how it
 - Verified: lint clean, typecheck, `npm test` (1161), `build:pages` (353 files; retried after the Next advisory flake). Playwright on the static export at desktop and iPhone 14 on `/dev/sprites`: frames reviewed, no console errors, no horizontal overflow. CI/deploy not polled (`gh` unavailable here).
 - Known gap: no faint/evolve-specific frames (stage effects, as for other creatures); no gym-10 backdrop yet (9.1c).
 - Next: 9.1c map, gate and wiring (register gym 10, boss/trainer art, backdrop, fix hard-coded gym counts, COVERAGE.md).
+
+## 2026-12-03: 9.1c Gym 10 map, gate and wiring (run 159)
+- Main was green locally; no lock held (single daily run). Registered gym 10 "Ringwind Gym" (boss Ringwyrm, trainer Epollet, Ring Badge) in `GYMS` (`content/gyms.ts`), `POOLS`, `GYM_QUESTIONS` (the six boss cards), `LESSONS` (5 linux lessons), and `CREATURES`/`BOSSES`/`TRAINERS` (dex order: trainer then boss). Gym 10 opens after the Kernel Summit badge (the interview gym stays gym 9).
+- Map: gym 10 sits on its own stone plateau beside the summit (`GYM_SPOTS[9]`), with a road spur and a 10th badge shape (slotted ring); the map palette pool was widened (Latin-1 letters) because ten gym roofs exhausted it. Fixed hard-coded counts (title page text, starter text, map fallbacks, test expectations).
+- New illustrated backdrop `game/sprites/ringwindScenery.ts` (teal dusk coast, two giant slotted rings on the horizon with amber packets, ring pylons, glass rocks, wind ripples, ring-disc platform), shown in battles and on `/dev/sprites`.
+- Balance: trainer HP gets another +10 at gym 10 (`game/world/gymBattle.ts`), otherwise level-up partners won with two right answers (`tests/trainer.test.ts` caught it).
+- Content fixes: rotated the gym-10 MCQ options so answers use all four slots (bank audit), reworded one prompt that duplicated an interview question. `docs/COVERAGE.md` has a new "Modern Linux internals" row (16 rows; `tests/coverage.test.ts` updated).
+- Verified: lint clean, typecheck, `npm test` (1180), `build:pages` (367 files; retried after the Next advisory flake). Playwright on the static export at desktop and iPhone 14: map (gym 10 plateau, marker, badge case), gym card, and a trainer battle on the Ringwind backdrop; no console errors, no horizontal overflow. CI/deploy confirmation skipped (`gh` unavailable here).
+- Known gap: the locked Ring Badge shows grey (as for every locked badge); battle backdrop was only checked in the trainer fight, not the boss fight.
+- Next: 9.2a Gym 11 "Memory model and lock-free" lessons, cards, generators and 10 code snippets.

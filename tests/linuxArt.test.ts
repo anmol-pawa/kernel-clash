@@ -31,7 +31,7 @@ describe("gym 10 art (Ringwyrm and Epollet)", () => {
   });
 
   it("ids are new and unique", () => {
-    const ids = [...CREATURES, ...LINUX_CREATURES].map((c) => c.id);
+    const ids = CREATURES.map((c) => c.id);
     expect(new Set(ids).size).toBe(ids.length);
   });
 

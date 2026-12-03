@@ -25,13 +25,13 @@ describe("coverage matrix", () => {
       if (t.startsWith("/lab/")) expect(existsSync(`app${t}/page.tsx`), t).toBe(true);
       else if (t.startsWith("game/") || t.startsWith("tests/") || t.startsWith("content/")) expect(existsSync(t), t).toBe(true);
       else if (t.startsWith("gen-")) expect(generatorIds.has(t), t).toBe(true);
-      else if (/^(basics|processes|scheduling|sync|deadlocks|memory|virtual|storage|containers|virt|atomics|alloc|io)-/.test(t)) expect(lessonIds.has(t), t).toBe(true);
+      else if (/^(basics|processes|scheduling|sync|deadlocks|memory|virtual|storage|containers|virt|atomics|alloc|io|linux)-/.test(t)) expect(lessonIds.has(t), t).toBe(true);
       else expect(everyQuestionId.has(t), t).toBe(true);
     }
   });
 
   it("gives every topic at least two example questions that exist", () => {
-    expect(rows.length).toBe(15);
+    expect(rows.length).toBe(16);
     for (const row of rows) {
       const cells = row.split("|").map((c) => c.trim());
       const ids = [...(cells[5] ?? "").matchAll(/`([^`]+)`/g)].map((m) => m[1]);

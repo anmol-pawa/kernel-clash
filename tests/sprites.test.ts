@@ -74,7 +74,7 @@ describe("gym bosses", () => {
     }
   });
 
-  it("all nine gyms have their bosses drawn", () => {
+  it("every gym has their bosses drawn", () => {
     expect(Object.keys(BOSSES).sort()).toEqual(GYMS.map((g) => g.id).sort());
   });
 
@@ -107,6 +107,7 @@ describe("gym trainers", () => {
     expect(TRAINERS.memory.id).toBe("pagolin");
     expect(TRAINERS.virtual.id).toBe("swaploth");
     expect(TRAINERS.storage.id).toBe("seekmole");
+    expect(TRAINERS.linux.id).toBe("epollet");
   });
 });
 

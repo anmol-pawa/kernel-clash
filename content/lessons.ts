@@ -11,6 +11,7 @@ import { Buddy, FreeListHeap, slabObjects, tlbReach } from "@/game/sim/allocator
 import { SEND_COSTS, waitCost, workersToSaturate } from "@/game/sim/ionet";
 import { alternatingWrites, coherenceMisses, runFutex } from "@/game/sim/contention";
 import { NICE_0_WEIGHT, avgVruntime, psi, submitSyscalls } from "@/game/sim/modern";
+import { LINUX_LESSONS } from "./linuxLessons";
 import { finalValues, increment, runSemaphore, type SyncThread } from "@/game/sim/sync";
 
 /**
@@ -2223,6 +2224,7 @@ export const LESSONS: Lesson[] = [
       move: MMOVE,
     },
   },
+  ...LINUX_LESSONS,
 ];
 
 export const lessonsOf = (gym: string) => LESSONS.filter((l) => l.gym === gym);

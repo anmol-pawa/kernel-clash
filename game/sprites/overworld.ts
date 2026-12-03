@@ -4,7 +4,7 @@ import { PixelCanvas, type Grid, type Palette, type SpriteSheet } from "@/lib/pi
 /**
  * The region overworld: a pixel map drawn by code (seeded, so it is the same on
  * every load). Mountains up north hold the Kernel Summit, a river splits the
- * lowlands from the highlands, and a dirt road winds past all nine gyms.
+ * lowlands from the highlands, and a dirt road winds past every gym.
  * Everything is original.
  */
 export const MAP_W = 128;
@@ -21,6 +21,7 @@ export const GYM_SPOTS: [number, number][] = [
   [30, 70],
   [98, 52],
   [64, 24],
+  [24, 27],
 ];
 export const GYM_W = 22;
 export const GYM_H = 20;
@@ -29,7 +30,7 @@ export const GYM_H = 20;
 class Pal {
   readonly palette: Palette = {};
   private byHex = new Map<string, string>();
-  private pool = [..."abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!#$%&*+-/:;<=>?@^_~|"];
+  private pool = [..."abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!#$%&*+-/:;<=>?@^_~|ÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏÐÑÒÓÔÕÖØÙÚÛÜÝÞ"];
   c(hex: string): string {
     let ch = this.byHex.get(hex);
     if (!ch) {
@@ -178,7 +179,7 @@ function buildMap(): { grid: Grid; palette: Palette } {
   };
   const TRUNK = 64;
   road(TRUNK, MAP_H + 2, TRUNK, GYM_SPOTS[8][1]);
-  for (const [x, y] of GYM_SPOTS.slice(0, 8)) {
+  for (const [x, y] of GYM_SPOTS.filter((_, i) => i !== 8)) {
     road(x, y, x, y + 4);
     road(x, y + 4, TRUNK, y + 4);
   }
@@ -238,13 +239,16 @@ function buildMap(): { grid: Grid; palette: Palette } {
   // ridge outline along the foothills
   for (let x = 0; x < MAP_W; x++) k.px(x, Math.round(mountainTop(x)), rk[0]);
   // summit plateau for the Kernel Summit
-  const [kx, ky] = GYM_SPOTS[8];
-  for (let y = ky - GYM_H - 2; y <= ky + 6; y++)
-    for (let x = kx - 16; x <= kx + 16; x++) {
-      const edge = Math.abs(x - kx) === 16 || y === ky + 6;
-      const mortar = y % 4 === 0 || (x + (y % 8 < 4 ? 0 : 3)) % 6 === 0;
-      k.px(x, y, edge ? rk[0] : mortar ? rk[2] : hash(x, y, 4) < 0.15 ? rk[3] : C("#9a98b4"));
-    }
+  // (and a stone plateau for each later mountain gym, such as Ringwind)
+  for (const spot of [GYM_SPOTS[8], ...GYM_SPOTS.slice(9)]) {
+    const [kx, ky] = spot;
+    for (let y = ky - GYM_H - 2; y <= ky + 6; y++)
+      for (let x = kx - 16; x <= kx + 16; x++) {
+        const edge = Math.abs(x - kx) === 16 || y === ky + 6;
+        const mortar = y % 4 === 0 || (x + (y % 8 < 4 ? 0 : 3)) % 6 === 0;
+        k.px(x, y, edge ? rk[0] : mortar ? rk[2] : hash(x, y, 4) < 0.15 ? rk[3] : C("#9a98b4"));
+      }
+  }
 
   // --- river and bridge ---------------------------------------------------
   const wa = WATER.map(C);
@@ -385,6 +389,10 @@ const SHAPES: ((x: number, y: number) => boolean)[] = [
     const a = Math.atan2(y, x) + Math.PI / 2;
     const r = Math.hypot(x, y);
     return r <= 0.5 + 0.5 * Math.abs(Math.cos((5 * a) / 2)) ** 1.5; // star (root)
+  },
+  (x, y) => {
+    const r = Math.hypot(x, y);
+    return r <= 1 && (r >= 0.42 || Math.abs(x) > 0.85 * 0.42 + 0.35 * (1 - Math.abs(y))); // ring with a slot (ring)
   },
 ];
 

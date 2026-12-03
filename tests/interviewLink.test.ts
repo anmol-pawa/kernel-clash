@@ -4,7 +4,7 @@ import { GYMS, MOCK_INTERVIEW_GYM } from "@/content/gyms";
 
 describe("mock interview link", () => {
   it("is on the last gym (Kernel Summit, the interview gauntlet)", () => {
-    expect(GYMS[GYMS.length - 1].id).toBe(MOCK_INTERVIEW_GYM);
+    expect(GYMS[8].id).toBe(MOCK_INTERVIEW_GYM);
     expect(GYMS.find((g) => g.id === MOCK_INTERVIEW_GYM)?.name).toBe("Kernel Summit");
   });
 
