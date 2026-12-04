@@ -224,7 +224,7 @@ Each gym is three boxes: (a) lessons (5 with pixel diagrams and tested quick che
   - [x] 9.1b Boss and trainer art.
   - [x] 9.1c Map, gate and wiring.
 - [ ] 9.2 Gym 11 "Memory model and lock-free": acquire/release and the C++/Linux memory model, cache coherence and false sharing, CAS and ABA, RCU, futex, hazard pointers; bugspot and fill snippets for concurrent data structures.
-  - [ ] 9.2a Lessons, cards, generators and 10 code snippets.
+  - [x] 9.2a Lessons, cards, generators and 10 code snippets.
   - [ ] 9.2b Boss and trainer art.
   - [ ] 9.2c Map, gate and wiring.
 - [ ] 9.3 Gym 12 "Isolation and OS security": seccomp, capabilities, namespaces and container escapes, Spectre/Meltdown at concept level, KASLR, SELinux/AppArmor, secure boot and TPM.
