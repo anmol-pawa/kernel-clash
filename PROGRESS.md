@@ -1082,3 +1082,10 @@ Each hourly routine run appends an entry: date (IST), task, what changed, how it
 - Verified: lint clean, typecheck, `npm test` (1209), `build:pages` (367 files; retried after the Next advisory flake). No visual change, so no screenshots. CI/deploy confirmation skipped (GitHub Actions quota note).
 - Known gap: facts were written from standard documentation, not re-checked by live web search; the spinlock fix is modelled by a mutex (an atomic exchange behaves the same in the explorer); no new diagrams (lessons reuse `ordering`, `falseshare`, `cas`, `futex`; none for RCU); COVERAGE.md is updated in 9.2c when the gym is registered.
 - Next: 9.2b Gym 11 boss (96x96) and trainer (64x64) art.
+
+## 2026-12-05: 9.2b Gym 11 boss and trainer art (run 161)
+- Main was green locally; no lock held (single daily run). Added `game/sprites/fencemantis.ts` (boss, 96×96: a violet praying mantis whose two scythe arms are the acquire and release halves of a fence, an amber orb for the CAS-guarded value between them, wings ruled in a grid of cache lines; idle 4f, attack 3f (blades sweep apart and slash), hurt 2f; separate back view) and `game/sprites/casbee.ts` (trainer, 64×64: a round violet-and-gold bee with a cache-line-banded abdomen, a stinger attack that sparks on landing; front and back).
+- Exported as `LOCKFREE_CREATURES` in `game/sprites/index.ts`, deliberately NOT in `CREATURES`/`BOSSES`/`TRAINERS` until 9.2c. `/dev/sprites` shows them. `tests/lockfreeArt.test.ts`: art bar, sizes, boss flag, unique ids.
+- Verified: lint, typecheck, `npm test`, `build:pages` (367 files; retried after the Next advisory flake). Playwright on the static export at desktop and iPhone 14 on `/dev/sprites`: frames reviewed, no console errors, no horizontal overflow. CI/deploy confirmation skipped (GitHub Actions quota note).
+- Known gap: the attack slash lines are thin; no faint/evolve frames (stage effects); no gym-11 backdrop yet (9.2c); the boss name is provisional until 9.2c registers the gym.
+- Next: 9.2c map, gate and wiring (register gym 11, backdrop, fix hard-coded gym counts, COVERAGE.md).

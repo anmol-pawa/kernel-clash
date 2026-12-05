@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { PixelSprite } from "@/components/ui/PixelSprite";
-import { CREATURES, EFFECTS, SCENERY, WORLD } from "@/game/sprites";
+import { CREATURES, EFFECTS, LOCKFREE_CREATURES, SCENERY, WORLD } from "@/game/sprites";
 import { BACKDROPS, type Backdrop } from "@/game/sprites/scenery";
 import { GYMS } from "@/content/gyms";
 import { creatureProblems } from "@/lib/creature";
@@ -90,7 +90,7 @@ export function SpriteViewer() {
           ◀ TITLE
         </Link>
         <h1 className="font-pixel text-base text-[#ffe27a] pixel-shadow">SPRITES</h1>
-        <span className="font-pixel text-[9px] text-white/50">{CREATURES.length} creatures</span>
+        <span className="font-pixel text-[9px] text-white/50">{CREATURES.length + LOCKFREE_CREATURES.length} creatures</span>
         <div className="flex flex-wrap items-center gap-2 sm:ml-auto">
           {[1, 2, 3].map((s) => (
             <button key={s} type="button" onClick={() => setScale(s)} aria-pressed={scale === s} className={`${btn} ${scale === s ? "bg-[#ffe27a] text-[#1a1238]" : ""}`}>
@@ -106,7 +106,7 @@ export function SpriteViewer() {
         </div>
       </header>
 
-      {CREATURES.map((c) => {
+      {[...CREATURES, ...LOCKFREE_CREATURES].map((c) => {
         const problems = creatureProblems(c);
         return (
           <section key={c.id} className="flex flex-col gap-4 rounded-lg border-2 border-white/10 bg-white/[0.03] p-3" data-testid={`creature-${c.id}`}>

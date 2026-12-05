@@ -7,7 +7,9 @@ import { CYCLOWL_ART } from "./cyclowl";
 import { DEADLOCRAB_ART } from "./deadlocrab";
 import { DISKRAKEN_ART } from "./diskraken";
 import { BIT_ORB, IMPACT } from "./effects";
+import { CASBEE_ART } from "./casbee";
 import { EPOLLET_ART } from "./epollet";
+import { FENCEMANTIS_ART } from "./fencemantis";
 import { FORKUPINE_ART } from "./forkupine";
 import { GIGAHOARD_ART } from "./gigahoard";
 import { GLITCHIT_ART } from "./glitchit";
@@ -43,6 +45,9 @@ export const BOSSES: Record<string, CreatureArt> = { basics: TRAPJAW_ART, proces
 
 /** Gym trainer creatures (64×64), keyed by gym id: the gyms that have trainer battles. */
 export const TRAINERS: Record<string, CreatureArt> = { basics: SYSCALLOW_ART, processes: FORKUPINE_ART, scheduling: TORTICK_ART, sync: SEMAFROG_ART, deadlocks: CYCLOWL_ART, memory: PAGOLIN_ART, virtual: SWAPLOTH_ART, storage: SEEKMOLE_ART, linux: EPOLLET_ART };
+
+/** Gym 11 art (boss Fencemantis, trainer Casbee): drawn but not in `CREATURES`/`BOSSES`/`TRAINERS` until box 9.2c wires the gym in. */
+export const LOCKFREE_CREATURES: CreatureArt[] = [FENCEMANTIS_ART, CASBEE_ART];
 
 /** Move effects and scenery sheets. */
 export const EFFECTS: SpriteSheet[] = [BIT_ORB, IMPACT];
