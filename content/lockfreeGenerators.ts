@@ -25,7 +25,7 @@ export const casAttemptsGen: Generator = {
       answer: attempts,
       unit: "attempts",
       explain: `Round k has ${n} - k + 1 attempts, so the total is ${n} + ... + 1 = ${attempts}. ${n} of them succeed and ${failures} fail and retry: contention on one word wastes work roughly in proportion to N squared.`,
-      move: mv("Retry Storm", "sync", 34),
+      move: mv("Retry Storm", "memory", 34),
     };
   },
 };
@@ -54,7 +54,7 @@ export const rcuGraceGen: Generator = {
       answer: freeAt,
       unit: "t",
       explain: `Only readers that began at or before t=${unlinkAt} and were still inside it can hold the old object: ${waitedFor.join(", ")}. The grace period ends when the last of them leaves, t=${freeAt}. Readers that started later see the new pointer.`,
-      move: mv("Grace Period", "sync", 36),
+      move: mv("Grace Period", "memory", 36),
     };
   },
 };
@@ -158,7 +158,7 @@ export const litmusGen: Generator = {
       options,
       answer: options.indexOf(correct),
       explain: `Enumerating every schedule of this model gives ${out.length} results: ${out.map((o) => o.replace(" ", ",")).join(" | ")} (of ${all.length} conceivable). ${target.replace(" ", ", ")} is ${possible ? "among them" : "not among them"}.`,
-      move: mv("Litmus Test", "sync", 36),
+      move: mv("Litmus Test", "memory", 36),
     };
   },
 };

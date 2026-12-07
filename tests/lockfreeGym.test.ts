@@ -99,8 +99,8 @@ describe("Gym 11 pool", () => {
 
   it("is well-formed, uses known move types, and reuses no ids from other pools", () => {
     const elsewhere = new Set([
-      ...Object.values(GYM_QUESTIONS).flatMap((qs) => qs.map((q) => q.id)),
-      ...Object.values(POOLS).flatMap((p) => p.authored.map((q) => q.id)),
+      ...Object.entries(GYM_QUESTIONS).filter(([k]) => k !== LOCKFREE_GYM_ID).flatMap(([, qs]) => qs.map((q) => q.id)),
+      ...Object.entries(POOLS).filter(([k]) => k !== LOCKFREE_GYM_ID).flatMap(([, p]) => p.authored.map((q) => q.id)),
     ]);
     for (const q of LOCKFREE_POOL.authored) {
       expect(questionProblems(q), q.id).toEqual([]);
@@ -241,7 +241,7 @@ describe("Gym 11 generators", () => {
 describe("Gym 11 lessons", () => {
   it("are five, have text, closed code spans, valid checks and unique ids", () => {
     expect(LOCKFREE_LESSONS).toHaveLength(LOCKFREE_TOPICS.length);
-    const existing = new Set(LESSONS.flatMap((l) => [l.id, l.check.id]));
+    const existing = new Set(LESSONS.filter((l) => l.gym !== LOCKFREE_GYM_ID).flatMap((l) => [l.id, l.check.id]));
     for (const l of LOCKFREE_LESSONS) {
       expect(l.gym).toBe(LOCKFREE_GYM_ID);
       expect(existing.has(l.id), l.id).toBe(false);

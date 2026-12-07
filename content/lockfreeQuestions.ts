@@ -18,7 +18,7 @@ export const LOCKFREE_BOSS: Mcq[] = [
     options: ["Read the buffer twice", "Load the flag with memory_order_acquire and see the value 1", "Call sleep() before reading the buffer", "Nothing: release alone is enough on any CPU"],
     answer: 1,
     explain: "Release and acquire work as a pair. The acquire load that reads the released value synchronizes with it, so everything written before the release is visible afterwards. A release store alone orders only the writer's side.",
-    move: mv("Acquire Strike", "sync", 34),
+    move: mv("Acquire Strike", "memory", 36),
   },
   {
     id: "lf-false-share",
@@ -26,7 +26,7 @@ export const LOCKFREE_BOSS: Mcq[] = [
     options: ["Integer overflow", "A kernel scheduler bug", "False sharing: the counters sit on the same cache lines, so cores keep invalidating each other", "The array is stored in swap"],
     answer: 2,
     explain: "Sixteen 4-byte ints fit in one 64-byte line. Each write needs the line exclusively, so the line bounces between cores. Padding each counter to its own line, or using per-thread data summed at the end, removes the traffic.",
-    move: mv("Line Bounce", "memory", 34),
+    move: mv("Line Bounce", "memory", 36),
   },
   {
     id: "lf-aba",
@@ -34,7 +34,7 @@ export const LOCKFREE_BOSS: Mcq[] = [
     options: ["It fails, because A changed", "It fails, because B was freed", "It succeeds, and head now points at the freed B", "It blocks until the stack is quiet"],
     answer: 2,
     explain: "CAS sees head == A again, so it succeeds, although the stack changed in between. That is the ABA problem. A version tag next to the pointer, or hazard pointers or RCU keeping B alive, prevents it.",
-    move: mv("ABA Trap", "sync", 36),
+    move: mv("ABA Trap", "memory", 38),
   },
   {
     id: "lf-rcu-reader",
@@ -42,7 +42,7 @@ export const LOCKFREE_BOSS: Mcq[] = [
     options: ["Readers take no lock and write no shared memory; the writer waits for old readers before freeing", "Readers copy the whole structure first", "RCU disables all interrupts globally", "Writers are never allowed to run"],
     answer: 0,
     explain: "A reader only marks a read-side section (often just disabling preemption) and follows pointers. Writers publish a new version and then wait out a grace period before freeing the old one, so the cost moves to the update side.",
-    move: mv("Quiet Read", "sync", 34),
+    move: mv("Quiet Read", "memory", 38),
   },
   {
     id: "lf-futex-fast",
@@ -50,7 +50,7 @@ export const LOCKFREE_BOSS: Mcq[] = [
     options: ["Two: one to lock and one to unlock", "One: futex(FUTEX_WAKE)", "Two futex calls, plus one for the scheduler", "None: the uncontended path is a user-space atomic operation"],
     answer: 3,
     explain: "The mutex is a word in user memory. Locking is an atomic compare-and-swap and unlocking an atomic exchange. The kernel gets involved (futex wait and wake) only when the lock is contended.",
-    move: mv("Fast Path", "process", 32),
+    move: mv("Fast Path", "process", 36),
   },
   {
     id: "lf-lockfree-def",
@@ -58,7 +58,7 @@ export const LOCKFREE_BOSS: Mcq[] = [
     options: ["It uses no atomic instructions", "Every thread finishes each operation in a bounded number of its own steps", "It never allocates memory", "Whenever threads run, at least one makes progress, even if others are suspended"],
     answer: 3,
     explain: "Lock-free means system-wide progress: a stalled or descheduled thread cannot block the rest. The stronger wait-free property bounds every thread's own steps. Lock-free code relies on atomics such as CAS.",
-    move: mv("Progress Guarantee", "sync", 34),
+    move: mv("Progress Guarantee", "memory", 38),
   },
 ];
 
@@ -69,7 +69,7 @@ export const LOCKFREE_EXTRA: Question[] = [
     options: ["memory_order_relaxed: atomicity is all that is needed", "memory_order_release on every increment", "memory_order_acquire on every increment", "None: a plain int is fine"],
     answer: 0,
     explain: "No other data depends on the counter, so no ordering is needed, only atomicity. A plain int would be a data race (undefined behaviour in C++), and heavier orders just cost more.",
-    move: mv("Relaxed Add", "sync", 30),
+    move: mv("Relaxed Add", "memory", 30),
   },
   {
     id: "lf-x86-reorder",
@@ -77,7 +77,7 @@ export const LOCKFREE_EXTRA: Question[] = [
     options: ["A later store passing an earlier store", "A later load passing an earlier store to a different address", "A load passing an earlier load", "None: x86 is sequentially consistent"],
     answer: 1,
     explain: "Stores wait in a store buffer, so a later load can complete before an earlier store is visible. That is why the store-buffering litmus test (both threads store, then load the other's variable) can give 0 and 0 on x86 unless a full fence is added.",
-    move: mv("Store Buffer", "sync", 34),
+    move: mv("Store Buffer", "memory", 34),
   },
   {
     id: "lf-weak-cas",
@@ -85,7 +85,7 @@ export const LOCKFREE_EXTRA: Question[] = [
     options: ["It may fail spuriously even when the value matched, which suits LL/SC machines", "It always blocks until the value matches", "It only works on pointers", "It sleeps between attempts"],
     answer: 0,
     explain: "On load-linked/store-conditional CPUs a CAS can fail for reasons other than a changed value. The weak form allows that and is cheaper; in a retry loop the occasional extra iteration is harmless. compare_exchange_strong does not fail spuriously.",
-    move: mv("Weak Swap", "sync", 32),
+    move: mv("Weak Swap", "memory", 32),
   },
   {
     id: "lf-spinlock-lockfree",
@@ -93,7 +93,7 @@ export const LOCKFREE_EXTRA: Question[] = [
     options: ["Yes, because it uses an atomic instruction", "Yes, because threads never sleep", "Only on x86", "No: if the holder is descheduled inside the critical section, no other thread can progress"],
     answer: 3,
     explain: "Lock-freedom is about progress under any scheduling. A lock holder that is preempted blocks everyone, so a spinlock is blocking even though it spins in user space and uses atomics.",
-    move: mv("Blocking Check", "sync", 32),
+    move: mv("Blocking Check", "memory", 32),
   },
   {
     id: "lf-aba-fixes",
@@ -102,7 +102,7 @@ export const LOCKFREE_EXTRA: Question[] = [
     options: ["Pair the pointer with a version counter and CAS both", "Hazard pointers that stop a node being freed while a reader holds it", "Use memory_order_relaxed on the CAS", "Reclaim nodes with RCU or epochs, so a node cannot be reused while a reader may hold it"],
     answers: [0, 1, 3],
     explain: "The tag makes a recycled address look different; hazard pointers and RCU or epochs stop the node being recycled while anyone can still use it. Changing the memory order does not change what CAS compares.",
-    move: mv("ABA Guard", "sync", 36),
+    move: mv("ABA Guard", "memory", 36),
   },
   {
     id: "lf-false-share-fix",
@@ -120,7 +120,7 @@ export const LOCKFREE_EXTRA: Question[] = [
     options: ["Readers may run while a writer updates", "A writer can free the old object as soon as it publishes the new pointer", "synchronize_rcu() waits for pre-existing readers to finish", "Classic RCU read-side sections may sleep freely"],
     answers: [0, 2],
     explain: "Readers and writers proceed together, and the writer waits for a grace period (synchronize_rcu) or defers the free (call_rcu). Freeing at once would hand old readers a dangling pointer, and ordinary RCU readers must not block; SRCU is the sleepable variant.",
-    move: mv("Grace Period", "sync", 36),
+    move: mv("Grace Period", "memory", 36),
   },
   {
     id: "lf-hazard-order",
@@ -134,7 +134,7 @@ export const LOCKFREE_EXTRA: Question[] = [
       "Clear the hazard slot when done",
     ],
     explain: "The re-check after publishing is what makes it safe: if the pointer is unchanged, the writer's later scan of hazard slots will see the published address and keep the node. Without the re-check the node could be freed between the load and the publish.",
-    move: mv("Hazard Read", "sync", 36),
+    move: mv("Hazard Read", "memory", 36),
   },
   {
     id: "lf-rcu-update",
@@ -147,7 +147,7 @@ export const LOCKFREE_EXTRA: Question[] = [
       "Free the old node",
     ],
     explain: "Readers see either the old node or the fully built new one. Only after every pre-existing reader has left (the grace period) is the old copy safe to free.",
-    move: mv("Copy Update", "sync", 36),
+    move: mv("Copy Update", "memory", 36),
   },
   {
     id: "lf-futex-order",
@@ -170,7 +170,7 @@ export const LOCKFREE_EXTRA: Question[] = [
     answer: casLockstepAttempts(6).attempts,
     unit: "attempts",
     explain: "6 + 5 + 4 + 3 + 2 + 1 = 21 attempts, 15 of them failures. Contention on one word makes the wasted work grow with the square of the thread count.",
-    move: mv("Retry Storm", "sync", 34),
+    move: mv("Retry Storm", "memory", 34),
   },
   {
     id: "lf-num-lines",

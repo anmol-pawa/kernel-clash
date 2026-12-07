@@ -28,7 +28,7 @@ export const LOCKFREE_BUGSPOT: BugSpotQ[] = [
     ],
     answer: [4, 5],
     explain: "This is check-then-act. Two threads can both see NULL and both run load_config(), leaking one config or using two different ones. Take the mutex around the check and the initialisation (or use pthread_once / a function-local static).",
-    move: mv("Race Catch", "sync", 36),
+    move: mv("Race Catch", "memory", 36),
   },
   {
     id: "lfbs-spin-tas",
@@ -48,7 +48,7 @@ export const LOCKFREE_BUGSPOT: BugSpotQ[] = [
     ],
     answer: [4, 5],
     explain: "The test and the set are separate steps, so two threads can both see 0 and both set 1, and both enter the critical section. The check and the write must be one atomic operation: an exchange, test-and-set or compare-and-swap. volatile gives no atomicity.",
-    move: mv("Atomic Test", "sync", 36),
+    move: mv("Atomic Test", "memory", 36),
   },
   {
     id: "lfbs-atomic-rmw",
@@ -69,7 +69,7 @@ export const LOCKFREE_BUGSPOT: BugSpotQ[] = [
     ],
     answer: [4, 5],
     explain: "Each call is atomic, but load-then-store is two steps: two threads can both load 7 and both store 8. The whole read-modify-write has to be one atomic operation: hits.fetch_add(1) (or ++hits).",
-    move: mv("Lost Update", "sync", 36),
+    move: mv("Lost Update", "memory", 36),
   },
   {
     id: "lfbs-relaxed-publish",
@@ -90,7 +90,7 @@ export const LOCKFREE_BUGSPOT: BugSpotQ[] = [
     ],
     answer: [5],
     explain: "A relaxed store promises atomicity but no ordering, so the write to data can become visible after the flag. The store must be memory_order_release to pair with the consumer's acquire load.",
-    move: mv("Order Catch", "sync", 38),
+    move: mv("Order Catch", "memory", 38),
   },
   {
     id: "lfbs-dekker-fence",
@@ -110,7 +110,7 @@ export const LOCKFREE_BUGSPOT: BugSpotQ[] = [
     ],
     answer: [3, 4],
     explain: "This is the store-buffering pattern. The store sits in the store buffer while the later load runs, so both threads can read 0. Release and acquire do not forbid it; a full fence (memory_order_seq_cst) between the store and the load does.",
-    move: mv("Fence Catch", "sync", 38),
+    move: mv("Fence Catch", "memory", 38),
   },
   {
     id: "lfbs-aba-pop",
@@ -130,7 +130,7 @@ export const LOCKFREE_BUGSPOT: BugSpotQ[] = [
     ],
     answer: [3, 4],
     explain: "The CAS compares only the pointer. If the head was popped, freed and pushed back with the same address in between, the CAS succeeds with a stale next and installs a freed node. A version tag in the CAS, or hazard pointers or RCU that keep the node alive, close the hole.",
-    move: mv("ABA Trap", "sync", 38),
+    move: mv("ABA Trap", "memory", 38),
   },
   {
     id: "lfbs-rcu-free",
@@ -153,7 +153,7 @@ export const LOCKFREE_BUGSPOT: BugSpotQ[] = [
     ],
     answer: [11],
     explain: "A reader that fetched the old pointer before the update may still be using it. Free only after a grace period: synchronize_rcu() before kfree(old), or call_rcu() / kfree_rcu() to defer the free.",
-    move: mv("Grace Catch", "sync", 38),
+    move: mv("Grace Catch", "memory", 38),
   },
 ];
 
@@ -199,7 +199,7 @@ export const LOCKFREE_FILL: FillQ[] = [
       },
     ],
     explain: "The release store makes the earlier write to data visible to any thread whose acquire load reads 1. A relaxed store gives no ordering, and a plain assignment to something that is not the atomic flag publishes nothing.",
-    move: mv("Release Store", "sync", 38),
+    move: mv("Release Store", "memory", 38),
   },
   {
     id: "lffill-recheck-lock",
@@ -219,6 +219,6 @@ export const LOCKFREE_FILL: FillQ[] = [
     ],
     blanks: [{ options: ["if (inst == NULL)", "if (inst != NULL)", "if (1)"], answer: 0 }],
     explain: "Another thread may have initialised inst while this one waited for the mutex, so the check must be repeated under the lock. Without it two threads build the object; with the inverted test nobody does. (In real C++ inst must also be atomic, or use std::call_once, so the pointer is published safely.)",
-    move: mv("Double Check", "sync", 38),
+    move: mv("Double Check", "memory", 38),
   },
 ];

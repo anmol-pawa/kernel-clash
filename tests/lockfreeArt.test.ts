@@ -25,9 +25,10 @@ describe("gym 11 art (Fencemantis and Casbee)", () => {
     expect(CASBEE_ART.front.idle[0].length).toBe(64);
   });
 
-  it("ids are new and unique, and not yet registered", () => {
-    const ids = [...CREATURES, ...LOCKFREE_CREATURES].map((c) => c.id);
+  it("ids are unique and registered in CREATURES", () => {
+    const ids = CREATURES.map((c) => c.id);
     expect(new Set(ids).size).toBe(ids.length);
+    for (const c of LOCKFREE_CREATURES) expect(ids).toContain(c.id);
   });
 
   it("the boss's blades move in the attack (frames differ)", () => {

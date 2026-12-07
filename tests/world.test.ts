@@ -6,10 +6,10 @@ import { earnBadge, gymState, nextGym } from "@/game/world/progress";
 import { DEFAULT_SAVE, parseSave } from "@/lib/save";
 
 describe("gyms", () => {
-  it("has ten gyms numbered 1–10 with unique ids, bosses and badges", () => {
-    expect(GYMS.map((g) => g.n)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
-    for (const key of ["id", "name", "badge"] as const) expect(new Set(GYMS.map((g) => g[key])).size).toBe(10);
-    expect(new Set(GYMS.map((g) => g.boss.name)).size).toBe(10);
+  it("has eleven gyms numbered 1–11 with unique ids, bosses and badges", () => {
+    expect(GYMS.map((g) => g.n)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]);
+    for (const key of ["id", "name", "badge"] as const) expect(new Set(GYMS.map((g) => g[key])).size).toBe(11);
+    expect(new Set(GYMS.map((g) => g.boss.name)).size).toBe(11);
     for (const g of GYMS) {
       expect(MOVE_TYPES).toContain(g.type);
       expect(g.topics.length).toBeGreaterThan(0);
@@ -20,7 +20,7 @@ describe("gyms", () => {
 
 describe("gym progression", () => {
   it("opens only gym 1 on a fresh save", () => {
-    expect(GYMS.map((g) => gymState(g, []))).toEqual(["open", ...Array(9).fill("locked")]);
+    expect(GYMS.map((g) => gymState(g, []))).toEqual(["open", ...Array(10).fill("locked")]);
     expect(nextGym([])?.id).toBe("basics");
   });
 
@@ -81,7 +81,7 @@ describe("region map art", () => {
   });
 
   it("has a filled, outlined badge per gym", () => {
-    expect(BADGES).toHaveLength(10);
+    expect(BADGES).toHaveLength(11);
     for (const b of BADGES) {
       const filled = b.idle[0].join("").replace(/\./g, "").length;
       expect(filled).toBeGreaterThan(60);

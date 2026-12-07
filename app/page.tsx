@@ -78,7 +78,7 @@ export default function Title() {
             type="button"
             onClick={() =>
               setMsg(
-                "Ten gyms await on the region map: OS basics, processes, scheduling, sync, deadlocks, memory, virtual memory, storage, the interview gauntlet at the Kernel Summit, and modern Linux internals at Ringwind.",
+                "Eleven gyms await on the region map: OS basics, processes, scheduling, sync, deadlocks, memory, virtual memory, storage, the interview gauntlet at the Kernel Summit, modern Linux internals at Ringwind, and the memory model and lock-free at Fence Foundry.",
               )
             }
             className="min-h-11 px-3 font-pixel text-[10px] text-[#ffd0dd] pixel-shadow"

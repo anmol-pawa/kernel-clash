@@ -1089,3 +1089,13 @@ Each hourly routine run appends an entry: date (IST), task, what changed, how it
 - Verified: lint, typecheck, `npm test`, `build:pages` (367 files; retried after the Next advisory flake). Playwright on the static export at desktop and iPhone 14 on `/dev/sprites`: frames reviewed, no console errors, no horizontal overflow. CI/deploy confirmation skipped (GitHub Actions quota note).
 - Known gap: the attack slash lines are thin; no faint/evolve frames (stage effects); no gym-11 backdrop yet (9.2c); the boss name is provisional until 9.2c registers the gym.
 - Next: 9.2c map, gate and wiring (register gym 11, backdrop, fix hard-coded gym counts, COVERAGE.md).
+
+## 2026-12-07: 9.2c Gym 11 map, gate and wiring (run 163)
+- Main was green locally; no lock held (single daily run). Registered gym 11 "Fence Foundry Gym" (boss Fencemantis, trainer Casbee, Fence Badge, type io) in `GYMS`, `POOLS`, `GYM_QUESTIONS`, `LESSONS`, `CREATURES`/`BOSSES`/`TRAINERS`. It opens after the Ringwind badge.
+- Map: gym 11 sits on a stone plateau at the north-east of the summit (`GYM_SPOTS[10]`), with a road spur and an 11th badge shape (post with two bars). Title text now says eleven gyms.
+- New backdrop `game/sprites/fenceScenery.ts` (violet dusk foundry yard: cache-line-ruled towers with lit rows, a two-leaf fence gate around an amber orb on the horizon, barrier posts, cache-line stacks, slab tiles, 64-byte-cell slab platform), used by battles and listed in `/dev/sprites`.
+- Balance: the gym type is `io` (the only type whose counter against every starter stays under a one-shot at Lv16); every gym-11 move that was typed `sync` is now `memory` (sync is super effective against io, so three right answers beat the boss); boss move powers raised to 36-38; trainer HP +3 at gym 11 (the window that keeps "two right answers never win" and "one slip still wins" is narrow, noted in `gymBattle.ts`). Independent keys for the six boss cards added to `tests/gymQuestions.test.ts`.
+- `docs/COVERAGE.md`: new "Memory model and lock-free" row (17 rows; `tests/coverage.test.ts` updated, `lf-` ids accepted as lessons or cards).
+- Verified: lint clean, typecheck, `npm test` (1233), `build:pages` (388 files; retried after the Next advisory flake). Playwright on the static export at desktop and iPhone 14: map (gym 11 plateau, badge case, gym card), trainer battle on the new backdrop; boss page loaded; no console errors, no horizontal overflow.
+- Known gap: the Fence roof colour is close to gym 1 and 7 purples; the boss fight itself was not screenshotted past load; gym 11 facts still not re-checked by live web search. CI/deploy not polled (see run summary).
+- Next: 9.3a Gym 12 "Isolation and OS security" lessons, cards and generators.

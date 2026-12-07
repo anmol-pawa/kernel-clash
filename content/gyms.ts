@@ -149,6 +149,23 @@ export const GYMS: Gym[] = [
     badge: "Ring Badge",
     ramp: ["#0e4a5c", "#1a7a94", "#38b4d2", "#9ae6f5"],
   },
+  {
+    id: "lockfree",
+    n: 11,
+    name: "Fence Foundry Gym",
+    chapter: "Memory model and lock-free",
+    type: "io",
+    topics: ["Memory ordering", "Cache coherence and false sharing", "CAS and ABA", "RCU and hazard pointers", "Futex"],
+    boss: { name: "Fencemantis", blurb: "A mantis whose two scythe arms are the halves of a fence: nothing crosses between them out of order, and it strikes whenever a compare-and-swap loses." },
+    trainer: {
+      name: "Casbee",
+      blurb: "A round bee whose banded abdomen is one cache line. It stings only if the value is still the one it remembers, and otherwise circles back and tries again.",
+      retreats: "buzzes back to its hive",
+      holdsOn: "is still circling",
+    },
+    badge: "Fence Badge",
+    ramp: ["#3a1c66", "#6a44a0", "#a070e0", "#e0c8ff"],
+  },
 ];
 
 /** The gym whose card also links to the timed mock interview (`/interview`). */

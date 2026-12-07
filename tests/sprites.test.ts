@@ -108,6 +108,7 @@ describe("gym trainers", () => {
     expect(TRAINERS.virtual.id).toBe("swaploth");
     expect(TRAINERS.storage.id).toBe("seekmole");
     expect(TRAINERS.linux.id).toBe("epollet");
+    expect(TRAINERS.lockfree.id).toBe("casbee");
   });
 });
 

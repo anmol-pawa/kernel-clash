@@ -31,12 +31,12 @@ export const TRAINER_TURNS = 4;
  * super-effective counter against Bytling would otherwise outgrow its HP.
  * Their HP resumes growing at the seventh gym (+10 past the sixth gym, then flat):
  * partners there out-level the capped HP and would win with two right answers.
- * Gym 10 (the post-game gym, after the Kernel Summit) adds another +10 for the same reason.
+ * Gym 10 (the post-game gym, after the Kernel Summit) adds another +10 for the same reason, and gym 11 another +3 (a narrow window: the pool spans powers 30–40).
  */
 export function trainerFighter(gym: Gym, round: number): Fighter {
   if (!gym.trainer) throw new Error(`${gym.id} has no trainer`);
   const r = Math.min(Math.max(1, Math.floor(round)), TRAINER_BATTLES);
   const n = Math.min(gym.n, 3);
-  const hp = 90 + 10 * r + 5 * (n - 1) + 10 * Math.min(1, Math.max(0, gym.n - 6)) + 10 * Math.min(1, Math.max(0, gym.n - 9));
+  const hp = 90 + 10 * r + 5 * (n - 1) + 10 * Math.min(1, Math.max(0, gym.n - 6)) + 10 * Math.min(1, Math.max(0, gym.n - 9)) + 3 * Math.min(1, Math.max(0, gym.n - 10));
   return { name: gym.trainer.name, level: 2 + n + r - 1, hp, maxHp: hp, type: gym.type };
 }
