@@ -8,6 +8,8 @@ import { DEADLOCRAB_ART } from "./deadlocrab";
 import { DISKRAKEN_ART } from "./diskraken";
 import { BIT_ORB, IMPACT } from "./effects";
 import { CASBEE_ART } from "./casbee";
+import { CAPFOX_ART } from "./capfox";
+import { SANDWRAITH_ART } from "./sandwraith";
 import { EPOLLET_ART } from "./epollet";
 import { FENCEMANTIS_ART } from "./fencemantis";
 import { FORKUPINE_ART } from "./forkupine";
@@ -46,6 +48,9 @@ export const BOSSES: Record<string, CreatureArt> = { basics: TRAPJAW_ART, proces
 
 /** Gym trainer creatures (64×64), keyed by gym id: the gyms that have trainer battles. */
 export const TRAINERS: Record<string, CreatureArt> = { basics: SYSCALLOW_ART, processes: FORKUPINE_ART, scheduling: TORTICK_ART, sync: SEMAFROG_ART, deadlocks: CYCLOWL_ART, memory: PAGOLIN_ART, virtual: SWAPLOTH_ART, storage: SEEKMOLE_ART, linux: EPOLLET_ART, lockfree: CASBEE_ART };
+
+/** Gym 12 art (boss Sandwraith, trainer Capfox): drawn, not yet in `CREATURES`/`BOSSES`/`TRAINERS` until 9.3c registers the gym. */
+export const ISOLATION_CREATURES: CreatureArt[] = [SANDWRAITH_ART, CAPFOX_ART];
 
 /** Gym 11 art (boss Fencemantis, trainer Casbee): also in `CREATURES`, `BOSSES` and `TRAINERS`. */
 export const LOCKFREE_CREATURES: CreatureArt[] = [FENCEMANTIS_ART, CASBEE_ART];
