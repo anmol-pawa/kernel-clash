@@ -166,6 +166,23 @@ export const GYMS: Gym[] = [
     badge: "Fence Badge",
     ramp: ["#3a1c66", "#6a44a0", "#a070e0", "#e0c8ff"],
   },
+  {
+    id: "isolation",
+    n: 12,
+    name: "Sandbox Citadel Gym",
+    chapter: "Isolation and OS security",
+    type: "io",
+    topics: ["seccomp", "Capabilities", "Namespaces and container escapes", "Meltdown, Spectre and KASLR", "MAC, secure boot and the TPM"],
+    boss: { name: "Sandwraith", blurb: "A hooded phantom in three nested cloaks, one per namespace, with a barred chest that filters every call. Its great key opens only what a rule names." },
+    trainer: {
+      name: "Capfox",
+      blurb: "A small teal fox carrying a capability badge and a padlock on its tail. It holds only the few powers it was handed, and drops the rest before it acts.",
+      retreats: "slips back into its sandbox",
+      holdsOn: "is still holding its badge",
+    },
+    badge: "Sandbox Badge",
+    ramp: ["#0e3a3a", "#1f7068", "#3ab0a0", "#9ff0dc"],
+  },
 ];
 
 /** The gym whose card also links to the timed mock interview (`/interview`). */

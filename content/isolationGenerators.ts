@@ -7,7 +7,7 @@ import { rng } from "@/lib/rng";
  * `game/sim/isolation.ts`; tests/isolationGym.test.ts re-solves each one
  * from its prompt text.
  */
-const mv = (name: string, type: "sync" | "memory" | "process", power: number) => ({ name, type, power });
+const mv = (name: string, type: "memory" | "process", power: number) => ({ name, type, power });
 
 const SYSCALLS = ["read", "write", "openat", "close", "mmap", "futex", "epoll_wait", "clock_gettime", "ptrace", "mount", "execve", "socket"];
 
@@ -157,7 +157,7 @@ export const avcGen: Generator = {
       answer: allowed,
       unit: "requests",
       explain: `SELinux is default deny: a request is allowed only if a rule names that exact source type, target type, class and permission. ${allowed} of the ${reqs.length} match a rule. A root-owned process in the wrong type is still denied, which is the point of mandatory access control.`,
-      move: mv("Policy Check", "sync", 34),
+      move: mv("Policy Check", "memory", 34),
     };
   },
 };

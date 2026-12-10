@@ -15,6 +15,7 @@ import { increment } from "@/game/sim/sync";
 import { GYM_QUESTIONS } from "./gymQuestions";
 import { LINUX_POOL } from "./linuxGym";
 import { LOCKFREE_POOL } from "./lockfreeGym";
+import { ISOLATION_POOL } from "./isolationGym";
 import { INTERVIEW_EXTRA } from "./interviewQuestions";
 import { BUGSPOT_QUESTIONS } from "./bugspotQuestions";
 import { FILL_QUESTIONS } from "./fillQuestions";
@@ -1101,6 +1102,7 @@ export const POOLS: Record<string, Pool> = {
   interview: { authored: [...GYM_QUESTIONS.interview, ...INTERVIEW_EXTRA, ...BUGSPOT_QUESTIONS, ...FILL_QUESTIONS, ...INCIDENT_QUESTIONS, ...TOOLKIT_QUESTIONS, ...DESIGN_QUESTIONS, ...CONTAINER_QUESTIONS, ...MODERN_LINUX_QUESTIONS, ...MODERN_TOPIC_QUESTIONS], generators: PERF_GENERATORS },
   linux: LINUX_POOL,
   lockfree: LOCKFREE_POOL,
+  isolation: ISOLATION_POOL,
 };
 
 /** How many questions a boss battle asks (the balance tests assume six). */

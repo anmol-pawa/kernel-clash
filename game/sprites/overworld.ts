@@ -23,6 +23,7 @@ export const GYM_SPOTS: [number, number][] = [
   [64, 24],
   [24, 27],
   [106, 24],
+  [64, 56],
 ];
 export const GYM_W = 22;
 export const GYM_H = 20;
@@ -396,6 +397,13 @@ const SHAPES: ((x: number, y: number) => boolean)[] = [
     return r <= 1 && (r >= 0.42 || Math.abs(x) > 0.85 * 0.42 + 0.35 * (1 - Math.abs(y))); // ring with a slot (ring)
   },
   (x, y) => Math.abs(x) <= 0.2 || (Math.abs(x) <= 0.9 && (Math.abs(y + 0.35) <= 0.16 || Math.abs(y - 0.3) <= 0.16)), // fence post with two bars (fence)
+  (x, y) => {
+    // shield with a keyhole (isolation)
+    if (y < -0.9 || y > 0.95) return false;
+    const half = y <= 0.1 ? 0.85 : 0.85 * (1 - (y - 0.1) / 0.95);
+    const hole = Math.hypot(x, y + 0.15) <= 0.2 || (Math.abs(x) <= 0.08 && y > -0.15 && y < 0.4);
+    return Math.abs(x) <= half && !hole;
+  },
 ];
 
 export const BADGES: SpriteSheet[] = GYMS.map((gym, i) => {

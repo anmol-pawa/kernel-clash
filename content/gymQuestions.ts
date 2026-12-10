@@ -1,6 +1,7 @@
 import type { Mcq } from "./demo";
 import { LINUX_BOSS } from "./linuxQuestions";
 import { LOCKFREE_BOSS } from "./lockfreeQuestions";
+import { ISOLATION_BOSS } from "./isolationQuestions";
 
 /**
  * Boss-battle questions, six per gym (one per turn). Computed ones use
@@ -13,6 +14,8 @@ export const GYM_QUESTIONS: Record<string, Mcq[]> = {
   linux: LINUX_BOSS,
   /** Gym 11; keyed independently in tests/lockfreeGym.test.ts. */
   lockfree: LOCKFREE_BOSS,
+  /** Gym 12; keyed independently in tests/isolationGym.test.ts. */
+  isolation: ISOLATION_BOSS,
   basics: [
     {
       id: "basics-priv",

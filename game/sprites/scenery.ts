@@ -1,6 +1,7 @@
 import { PixelCanvas, type SpriteSheet } from "@/lib/pixel";
 import { RINGWIND } from "./ringwindScenery";
 import { FENCE_FOUNDRY } from "./fenceScenery";
+import { SANDBOX_CITADEL } from "./isolationScenery";
 
 /** Grass platform that creatures stand on (title screen and battles). */
 function platform(): string[] {
@@ -1745,6 +1746,7 @@ export const BACKDROPS: Record<string, Backdrop> = {
   interview: KERNEL_CITY,
   linux: RINGWIND,
   lockfree: FENCE_FOUNDRY,
+  isolation: SANDBOX_CITADEL,
 };
 
 /** The backdrop for a gym id; wild and review battles (no gym) use kernel city. */

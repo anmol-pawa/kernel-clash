@@ -25,10 +25,10 @@ describe("gym 12 art (Sandwraith and Capfox)", () => {
     expect(CAPFOX_ART.front.idle[0].length).toBe(64);
   });
 
-  it("ids are unique against every registered creature", () => {
+  it("ids are unique and registered in CREATURES", () => {
     const ids = CREATURES.map((c) => c.id);
-    for (const c of ISOLATION_CREATURES) expect(ids).not.toContain(c.id);
-    expect(new Set(ISOLATION_CREATURES.map((c) => c.id)).size).toBe(2);
+    expect(new Set(ids).size).toBe(ids.length);
+    for (const c of ISOLATION_CREATURES) expect(ids).toContain(c.id);
   });
 
   it("the key moves in the attack (frames differ)", () => {

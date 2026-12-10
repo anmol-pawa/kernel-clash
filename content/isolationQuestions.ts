@@ -17,7 +17,7 @@ export const ISOLATION_BOSS: Mcq[] = [
     options: ["Become root with sudo", "Set no_new_privs with prctl(PR_SET_NO_NEW_PRIVS, 1)", "Mount a new /proc", "Load a kernel module"],
     answer: 1,
     explain: "Without CAP_SYS_ADMIN, the kernel only accepts a filter from a thread that has set no_new_privs. That also stops the filtered program from regaining privilege through a setuid binary, which would otherwise let it escape its own sandbox.",
-    move: mv("Filter Lock", "process", 36),
+    move: mv("Filter Lock", "process", 38),
   },
   {
     id: "iso-caps-bind",
@@ -25,7 +25,7 @@ export const ISOLATION_BOSS: Mcq[] = [
     options: ["Give it CAP_SYS_ADMIN", "Make the binary setuid root", "Grant only CAP_NET_BIND_SERVICE (or lower net.ipv4.ip_unprivileged_port_start)", "Run it as root and drop privileges later in the shell"],
     answer: 2,
     explain: "Binding a port below 1024 needs only CAP_NET_BIND_SERVICE. CAP_SYS_ADMIN and setuid root hand over far more than the job requires, so a bug in the server becomes far more costly.",
-    move: mv("Least Privilege", "process", 36),
+    move: mv("Least Privilege", "process", 38),
   },
   {
     id: "iso-shared-kernel",
@@ -33,7 +33,7 @@ export const ISOLATION_BOSS: Mcq[] = [
     options: ["Containers share the host kernel, so a kernel vulnerability reachable from inside can break isolation", "Each container boots its own kernel", "Namespaces encrypt a container's memory", "Containers cannot be affected by kernel bugs because they use cgroups"],
     answer: 0,
     explain: "A container is processes in namespaces on the same kernel. That is why it starts in milliseconds, and also why its isolation is only as strong as the kernel's attack surface. Stronger boundaries (microVMs, gVisor) add a second layer.",
-    move: mv("Shared Kernel", "process", 38),
+    move: mv("Shared Kernel", "process", 40),
   },
   {
     id: "iso-kpti",
@@ -41,7 +41,7 @@ export const ISOLATION_BOSS: Mcq[] = [
     options: ["Encrypts all kernel memory", "Turns off speculative execution", "Randomises the kernel base address at every boot", "Keeps almost all kernel memory out of the page tables in use while user code runs"],
     answer: 3,
     explain: "If the kernel is not mapped while user code runs, speculation cannot read it. The cost is switching page tables on each syscall or interrupt, softened by PCID tags so the TLB is not fully flushed.",
-    move: mv("Page Split", "memory", 38),
+    move: mv("Page Split", "memory", 40),
   },
   {
     id: "iso-mac-root",
@@ -49,7 +49,7 @@ export const ISOLATION_BOSS: Mcq[] = [
     options: ["It succeeds, because root bypasses every check", "It is denied: SELinux is default-deny on types, even for root", "It succeeds but is logged", "It is denied only if the file mode is 0600"],
     answer: 1,
     explain: "SELinux decisions come from the policy on type pairs, in addition to normal Unix permissions. Root's uid does not matter; without an allow rule the access is refused, which is what limits a compromised service.",
-    move: mv("Type Wall", "sync", 36),
+    move: mv("Type Wall", "memory", 38),
   },
   {
     id: "iso-secure-vs-measured",
@@ -57,7 +57,7 @@ export const ISOLATION_BOSS: Mcq[] = [
     options: ["Secure Boot refuses to run unsigned boot components; measured boot records hashes in the TPM for later attestation", "They are two names for the same thing", "Measured boot blocks unsigned code; Secure Boot only logs it", "Secure Boot needs a TPM; measured boot does not"],
     answer: 0,
     explain: "Secure Boot is enforcement (a bad signature stops the chain). Measured boot is evidence: each stage is hashed into PCRs so a verifier can see what actually ran. Systems often use both.",
-    move: mv("Chain Check", "memory", 36),
+    move: mv("Chain Check", "memory", 38),
   },
 ];
 
@@ -76,7 +76,7 @@ export const ISOLATION_EXTRA: Question[] = [
     options: ["By a type label stored on each inode", "By the owner's uid", "By path-based rules in a per-program profile", "By the file's modification time"],
     answer: 2,
     explain: "AppArmor profiles list paths and permissions. SELinux instead labels objects with types. Both are mandatory access control layered over normal Unix permissions.",
-    move: mv("Profile Read", "sync", 32),
+    move: mv("Profile Read", "memory", 32),
   },
   {
     id: "iso-spectre-v1",
