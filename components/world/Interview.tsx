@@ -290,6 +290,10 @@ export function Interview() {
               </li>
             ))}
           </ul>
+          <Link href="/interview/chains" onClick={() => sfx.click()} className="gb-box flex min-h-11 flex-col gap-1 p-3 text-left active:translate-y-px" data-testid="chains-link">
+            <span className="font-pixel text-[10px]">▶ FOLLOW-UP CHAINS</span>
+            <span className="text-[14px] leading-snug">Untimed drills that dig deeper like a real interviewer, with hints when you slip.</span>
+          </Link>
           <div className="gb-box flex flex-col gap-1 p-3 font-pixel text-[10px] leading-5" data-testid="interview-best">
             <p>BEST FUNDAMENTALS SCORE</p>
             <p className="text-[#5a5078]">{best ? `${best.points}/${best.max} PTS · ${best.correct}/${best.total} RIGHT` : "NONE YET"}</p>

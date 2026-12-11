@@ -235,6 +235,8 @@ Each gym is three boxes: (a) lessons (5 with pixel diagrams and tested quick che
 ## 10. Interview readiness and post-game
 
 - [ ] 10.1 Interview follow-up chains: questions that escalate like a real interviewer ("what is a mutex?" → "what happens under contention?" → "how does futex avoid the syscall?"), wrong answers get a hint and a gentler next step; 8 chains in batches of 4.
+  - [x] 10.1a Engine, save, `/interview/chains` page and batch 1 (mutex, page fault, thread vs process, deadlock).
+  - [ ] 10.1b Batch 2: four more chains (e.g. fork/exec, virtual memory and TLB, scheduler (CFS/EEVDF), I/O and epoll/io_uring), same shape, keyed in `tests/interviewChains.test.ts`.
 - [ ] 10.2 Readiness report: per topic readiness from Leitner boxes, mock-loop scorecards and lab completions, a ranked weak-area plan linking to lessons and labs.
 - [ ] 10.3 Stretch (only if a working C++ judge exists in `/home/user/algo-clash/lib/judge` or the Algo Clash repo; otherwise record "blocked, no judge yet" in PROGRESS and move on): port that judge and add 6 real coding rounds in C++ (thread-safe bounded queue, LRU cache with a mutex, ring buffer, simple thread pool, reader-writer lock, semaphore from a mutex and condvar) run against hidden tests. Copy and adapt, never import.
 - [ ] 10.4 The League, unlocked after gym 12: four elite bosses (Scheduler, Memory, Concurrency, Storage) and a champion, each a multi-phase mixed battle (cards → a lab challenge → a code-reading round).

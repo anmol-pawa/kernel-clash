@@ -4,6 +4,7 @@
  * try/catch so private windows and blocked storage just mean "no saves".
  * Adapted from Query Clash's save.
  */
+import { INTERVIEW_CHAINS } from "@/content/interviewChains";
 import { useSyncExternalStore } from "react";
 import { DEX_IDS, dexEntry, dexStatus } from "@/content/kerneldex";
 import { LESSON_IDS } from "@/content/lessons";
@@ -39,6 +40,8 @@ export interface SaveData {
   interviewBest: InterviewBest | null;
   /** daily-challenge streak and last result */
   daily: DailyState;
+  /** best points per interview follow-up chain id (0 to 2 per link) */
+  chains: Record<string, number>;
 }
 
 export interface InterviewBest {
@@ -50,7 +53,7 @@ export interface InterviewBest {
 
 const KEY = "kernel-clash-save-v1";
 
-export const DEFAULT_SAVE: SaveData = { version: 1, badges: [], lastGym: null, starter: null, xp: {}, evolved: [], seen: [], caught: [], leitner: {}, lessons: [], trainers: {}, interviewBest: null, daily: NO_DAILY };
+export const DEFAULT_SAVE: SaveData = { version: 1, badges: [], lastGym: null, starter: null, xp: {}, evolved: [], seen: [], caught: [], leitner: {}, lessons: [], trainers: {}, interviewBest: null, daily: NO_DAILY, chains: {} };
 
 let cache: SaveData | null = null;
 const listeners = new Set<() => void>();
@@ -83,6 +86,16 @@ function parseInterviewBest(v: unknown): InterviewBest | null {
   return b.total > 0 && b.correct <= b.total && b.points <= b.max ? b : null;
 }
 
+function parseChains(v: unknown): Record<string, number> {
+  const out: Record<string, number> = {};
+  if (!v || typeof v !== "object" || Array.isArray(v)) return out;
+  for (const c of INTERVIEW_CHAINS) {
+    const n = (v as Record<string, unknown>)[c.id];
+    if (typeof n === "number" && Number.isInteger(n) && n >= 0) out[c.id] = Math.min(n, c.links.length * 2);
+  }
+  return out;
+}
+
 function parseDaily(v: unknown): DailyState {
   if (!v || typeof v !== "object") return NO_DAILY;
   const { last, score, streak, best } = v as Record<string, unknown>;
@@ -113,6 +126,7 @@ export function parseSave(raw: string | null): SaveData {
       trainers: parseTrainers(d.trainers),
       interviewBest: parseInterviewBest(d.interviewBest),
       daily: parseDaily(d.daily),
+      chains: parseChains(d.chains),
     };
   } catch {
     return { ...DEFAULT_SAVE };
@@ -195,6 +209,14 @@ export function saveInterview(r: InterviewBest): boolean {
   const best = getSave().interviewBest;
   if (best && best.points >= r.points) return false;
   updateSave((s) => ({ ...s, interviewBest: r }));
+  return true;
+}
+
+/** Keep a chain's best points. Returns true when it beat the old best. */
+export function saveChain(id: string, points: number): boolean {
+  const old = getSave().chains[id] ?? -1;
+  if (points <= old) return false;
+  updateSave((s) => ({ ...s, chains: { ...s.chains, [id]: points } }));
   return true;
 }
 
