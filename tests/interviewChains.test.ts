@@ -25,13 +25,33 @@ const KEY: Record<string, string> = {
   "ch-deadlock-2s": "Both lock A first, then B",
   "ch-deadlock-3": "Lock them in a fixed order",
   "ch-deadlock-3s": "Lowest id first",
+  "ch-forkexec-1": "The child's PID to the parent",
+  "ch-forkexec-2": "Replaces its program image",
+  "ch-forkexec-2s": "fork() to make a child",
+  "ch-forkexec-3": "In the child, between fork and exec",
+  "ch-forkexec-3s": "Its file descriptor 1",
+  "ch-vm-1": "Translates the virtual address",
+  "ch-vm-2": "A small cache of recent",
+  "ch-vm-2s": "Otherwise each memory access",
+  "ch-vm-3": "Flush them",
+  "ch-vm-3s": "A stale entry",
+  "ch-sched-1": "Choosing which runnable task",
+  "ch-sched-2": "Since kernel 6.6 it is EEVDF",
+  "ch-sched-2s": "Each runnable task gets a fair share",
+  "ch-sched-3": "The editor has used little CPU",
+  "ch-sched-3s": "The compiler",
+  "ch-io-1": "Each thread costs a stack",
+  "ch-io-2": "Wait for readiness on many",
+  "ch-io-2s": "A read on it would not block",
+  "ch-io-3": "You submit operations",
+  "ch-io-3s": "One queue to submit",
 };
 
 const allQs = INTERVIEW_CHAINS.flatMap((c) => c.links.flatMap((l) => [l.q, ...(l.soft ? [l.soft] : [])]));
 
 describe("interview chains", () => {
-  it("has four chains of three links with unique ids", () => {
-    expect(INTERVIEW_CHAINS).toHaveLength(4);
+  it("has eight chains of three links with unique ids", () => {
+    expect(INTERVIEW_CHAINS).toHaveLength(8);
     for (const c of INTERVIEW_CHAINS) expect(c.links).toHaveLength(3);
     expect(new Set(allQs.map((q) => q.id)).size).toBe(allQs.length);
   });

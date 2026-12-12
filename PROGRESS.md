@@ -1130,3 +1130,9 @@ Each hourly routine run appends an entry: date (IST), task, what changed, how it
 - Verified: lint clean, typecheck, `npm test` (1283; new `tests/interviewChains.test.ts`: hand-keyed answer text for all 20 questions, soft/hint structure, flow and scoring, save parsing), `build:pages` (415 files; retried after the Next advisory flake). Playwright on the static export at desktop and iPhone 14: list, a miss (hint plus gentler follow-up asked next), result card (3/6); no console errors, no horizontal overflow; screenshots reviewed. CI/deploy confirmation was not run this run (no `gh` actions check).
 - Known gap: chains are MCQ only; facts written from standard knowledge, glibc/Linux statements not re-checked by live web search; chains not yet counted in the readiness report (10.2).
 - Next: 10.1b batch 2 (four more chains), then 10.2 readiness report.
+
+## 2026-12-12: 10.1b Interview follow-up chains, batch 2 (run 168)
+- Main was green locally; lock taken. Added four chains to `content/interviewChains.ts` (fork/exec, virtual memory and TLB, the scheduler incl. EEVDF as of December 2026, epoll vs io_uring), each 3 links with hints and gentler forms (20 more MCQs; correct answers rotated over slots A-D). `tests/interviewChains.test.ts` now expects eight chains and hand-keys all 40 questions by option text.
+- Verified: lint, typecheck, `npm test` (82 files, 1283 tests), `build:pages` (415 files). Playwright on the static export at desktop and iPhone 14 on `/interview/chains` and a scheduler chain: no console errors, no horizontal overflow; screenshot reviewed. CI/deploy confirmation was not run this run (no `gh` actions check).
+- Known gap: chains are MCQ only; the EEVDF/io_uring claims follow the repo's FRESHNESS.md rows, not a fresh web search; chains not yet in the readiness report (10.2).
+- Next: 10.2 Readiness report.
