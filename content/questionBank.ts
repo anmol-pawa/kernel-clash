@@ -12,7 +12,8 @@ const AUTHORED = new Map<string, { q: Question; from: string }>();
 for (const q of DEMO_QUESTIONS) AUTHORED.set(cardKey(q), { q, from: "Practice" });
 for (const q of SAMPLE_QUESTIONS) AUTHORED.set(cardKey(q), { q, from: "Practice" });
 for (const g of GYMS) for (const q of [...(GYM_QUESTIONS[g.id] ?? []), ...(POOLS[g.id]?.authored ?? [])]) AUTHORED.set(cardKey(q), { q, from: g.name });
-const GEN = new Map(GENERATORS.map((g) => [g.id, g]));
+// Generators of every gym pool too (the Linux, lock-free and isolation gyms keep theirs outside GENERATORS).
+const GEN = new Map([...GENERATORS, ...Object.values(POOLS).flatMap((p) => p.generators)].map((g) => [g.id, g]));
 
 /** Every card key the bank holds, in a stable order. */
 export const BANK_KEYS: readonly string[] = [...AUTHORED.keys(), ...GEN.keys()].sort();
