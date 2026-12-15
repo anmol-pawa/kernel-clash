@@ -9,6 +9,7 @@ import { useSyncExternalStore } from "react";
 import { DEX_IDS, dexEntry, dexStatus } from "@/content/kerneldex";
 import { LESSON_IDS } from "@/content/lessons";
 import { GYMS } from "@/content/gyms";
+import { ALL_FOES } from "@/content/league";
 import { START_XP, STARTERS } from "@/content/starters";
 import { NO_DAILY, finishDaily, isDayKey, DAILY_LENGTH, type DailyState } from "@/game/engine/daily";
 import { parseDeck, review, type Deck } from "@/game/engine/leitner";
@@ -42,6 +43,8 @@ export interface SaveData {
   daily: DailyState;
   /** best points per interview follow-up chain id (0 to 2 per link) */
   chains: Record<string, number>;
+  /** League foes beaten (elite ids, then "champion") */
+  league: string[];
 }
 
 export interface InterviewBest {
@@ -53,7 +56,7 @@ export interface InterviewBest {
 
 const KEY = "kernel-clash-save-v1";
 
-export const DEFAULT_SAVE: SaveData = { version: 1, badges: [], lastGym: null, starter: null, xp: {}, evolved: [], seen: [], caught: [], leitner: {}, lessons: [], trainers: {}, interviewBest: null, daily: NO_DAILY, chains: {} };
+export const DEFAULT_SAVE: SaveData = { version: 1, badges: [], lastGym: null, starter: null, xp: {}, evolved: [], seen: [], caught: [], leitner: {}, lessons: [], trainers: {}, interviewBest: null, daily: NO_DAILY, chains: {}, league: [] };
 
 let cache: SaveData | null = null;
 const listeners = new Set<() => void>();
@@ -127,6 +130,7 @@ export function parseSave(raw: string | null): SaveData {
       interviewBest: parseInterviewBest(d.interviewBest),
       daily: parseDaily(d.daily),
       chains: parseChains(d.chains),
+      league: Array.isArray(d.league) ? [...new Set(d.league.filter((e): e is string => typeof e === "string" && ALL_FOES.some((f) => f.id === e)))] : [],
     };
   } catch {
     return { ...DEFAULT_SAVE };
@@ -218,6 +222,12 @@ export function saveChain(id: string, points: number): boolean {
   if (points <= old) return false;
   updateSave((s) => ({ ...s, chains: { ...s.chains, [id]: points } }));
   return true;
+}
+
+/** Record a League foe as beaten (idempotent). */
+export function saveLeagueWin(id: string): void {
+  if (!ALL_FOES.some((f) => f.id === id)) return;
+  updateSave((s) => (s.league.includes(id) ? s : { ...s, league: [...s.league, id] }));
 }
 
 /** Record a finished daily challenge (once per day). Returns true when it counted. */

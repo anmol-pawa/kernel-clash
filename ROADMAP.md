@@ -240,7 +240,7 @@ Each gym is three boxes: (a) lessons (5 with pixel diagrams and tested quick che
 - [x] 10.2 Readiness report: per topic readiness from Leitner boxes, mock-loop scorecards and lab completions, a ranked weak-area plan linking to lessons and labs.
 - [ ] 10.3 Stretch (only if a working C++ judge exists in `/home/user/algo-clash/lib/judge` or the Algo Clash repo; otherwise record "blocked, no judge yet" in PROGRESS and move on): port that judge and add 6 real coding rounds in C++ (thread-safe bounded queue, LRU cache with a mutex, ring buffer, simple thread pool, reader-writer lock, semaphore from a mutex and condvar) run against hidden tests. Copy and adapt, never import.
 - [ ] 10.4 The League, unlocked after gym 12: four elite bosses (Scheduler, Memory, Concurrency, Storage) and a champion, each a multi-phase mixed battle (cards → a lab challenge → a code-reading round).
-  - [ ] 10.4a Data, gating, flow and ending scene (pure logic tested).
+  - [x] 10.4a Data, gating, flow and ending scene (pure logic tested). Ending text is data; the screen itself lands with 10.4f.
   - [ ] 10.4b-e One elite boss per box (original 96×96 art, full animation set).
   - [ ] 10.4f Champion, credits and a Hall of Fame screen.
 - [ ] 10.5 Interview difficulty toggle for gym rematches: hidden variants only, no hints, a timer; best times saved.
