@@ -15,6 +15,7 @@ import { BADGES, GYM_H, GYM_SPOTS, GYM_W, MAP_H, MAP_MARKER, MAP_W, OVERWORLD } 
 import { dueKeys } from "@/game/engine/leitner";
 import { gymFlow, gymState, nextGym } from "@/game/world/progress";
 import { gridToRGBA, type SpriteSheet } from "@/lib/pixel";
+import { leagueProgress, leagueUnlocked } from "@/game/engine/league";
 import { GymFlowStrip, LockIcon } from "./GymFlow";
 import { getSave, updateSave, useSave, xpOf, type SaveData } from "@/lib/save";
 
@@ -32,6 +33,18 @@ function PixelImage({ sheet, className }: { sheet: SpriteSheet; className?: stri
 }
 
 const pct = (v: number, of: number) => `${(v / of) * 100}%`;
+
+/** Opens the League hub: locked until every gym badge is earned. */
+function LeagueLink({ save }: { save: SaveData }) {
+  const open = leagueUnlocked(save.badges);
+  const { done, total } = leagueProgress(save.league);
+  return (
+    <Link href="/league" onClick={() => sfx.click()} className="gb-box flex min-h-11 items-center justify-between gap-2 px-3 font-pixel text-[9px]" data-testid="league-link">
+      <span>▶ THE LEAGUE</span>
+      <span className="text-[#5a5078]">{open ? `${done}/${total} BEATEN` : "LOCKED"}</span>
+    </Link>
+  );
+}
 
 /** Opens the Kerneldex, with the seen / caught totals. */
 function DexLink({ save }: { save: SaveData }) {
@@ -218,6 +231,7 @@ export function RegionMap() {
 
         <div className="grid gap-2 sm:grid-cols-[1fr_auto_auto_auto_auto]">
           <DexLink save={save} />
+          <LeagueLink save={save} />
           <ReviewLink save={save} />
           <InterviewLink save={save} />
           <DailyLink save={save} />

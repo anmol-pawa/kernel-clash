@@ -10,6 +10,7 @@ import { BIT_ORB, IMPACT } from "./effects";
 import { CASBEE_ART } from "./casbee";
 import { CAPFOX_ART } from "./capfox";
 import { SANDWRAITH_ART } from "./sandwraith";
+import { PREEMPTOR_ART } from "./preemptor";
 import { EPOLLET_ART } from "./epollet";
 import { FENCEMANTIS_ART } from "./fencemantis";
 import { FORKUPINE_ART } from "./forkupine";
@@ -71,3 +72,8 @@ export const EVOLVED_ART: Record<string, CreatureArt> = { threadrake: THREADRAKE
 
 /** The partner's art in its current form. */
 export const partnerArt = (s: Starter, evolved: boolean): CreatureArt => (evolved ? EVOLVED_ART[s.evolution.id] : STARTER_ART[s.id]);
+
+/** League elites by `ELITES` id; more land with 10.4c-e. */
+export const ELITE_ART: Record<string, CreatureArt> = { scheduler: PREEMPTOR_ART };
+/** League elite art, shown in `/dev/sprites`; joins `CREATURES` and the Kerneldex when the League is complete (10.4f). */
+export const ELITE_CREATURES: CreatureArt[] = Object.values(ELITE_ART);

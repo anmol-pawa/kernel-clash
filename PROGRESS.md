@@ -1150,3 +1150,10 @@ Each hourly routine run appends an entry: date (IST), task, what changed, how it
 - Verified: lint, typecheck, `npm test` (84 files, 1306 tests; new `tests/league.test.ts` checks every named gym pool, lab challenge id and bug-spot snippet id exists, gating, run flow, save migration), `build:pages`. No UI yet, so no screenshots. CI/deploy not checked (no `gh` actions check made).
 - Known gap: no screen for the League yet; the code-phase snippets are existing ones reused (no scheduling-specific bug-spot exists); the lab challenges are bound by id but pass/fail wiring is in 10.4b.
 - Next: 10.4b Scheduler elite (96x96 art, full animation set) plus the League screen to fight it.
+
+## 2026-12-16: 10.4b Scheduler elite art and League hub (run 171)
+- Main was green locally; lock taken. Added `game/sprites/preemptor.ts`: Preemptor, a crowned indigo beetle-knight (96x96 boss) whose shell is striped like a multilevel run queue, holding a stopwatch and a gavel; front and back sheets, idle 4f (crown sway, ticking hand, blink), attack 3f (gavel raised, then slammed), hurt 2f. Art was iterated from rendered sheets (fixed a clipped gavel, a flyswatter-looking head and a face hole on the back view).
+- `ELITE_ART` / `ELITE_CREATURES` exports (kept out of `CREATURES` so the Kerneldex does not list it until 10.4f); `/dev/sprites` shows them. New `/league` hub (`components/world/League.tsx`): five foe cards with phases, locked until all 12 badges, silhouetted art when locked; FIGHT is disabled for now. Map gets a "THE LEAGUE" link with progress or LOCKED.
+- Verified: lint, typecheck, `npm test` (85 files, 1308 tests; new `tests/eliteArt.test.ts`), `build:pages` (429 files). Playwright on the static export at desktop and iPhone 14: `/league` (open and locked saves), map link, `/dev/sprites` Preemptor; no console errors, no horizontal overflow; screenshots reviewed. CI/deploy confirmation not run (Actions quota note).
+- Known gap: no fight yet; other three elites and the champion show "?" art; no faint/evolve frames; the hub says OPEN for elites without art yet.
+- Next: 10.4b2 wire the Scheduler elite fight.
