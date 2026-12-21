@@ -242,7 +242,7 @@ Each gym is three boxes: (a) lessons (5 with pixel diagrams and tested quick che
 - [ ] 10.4 The League, unlocked after gym 12: four elite bosses (Scheduler, Memory, Concurrency, Storage) and a champion, each a multi-phase mixed battle (cards → a lab challenge → a code-reading round).
   - [x] 10.4a Data, gating, flow and ending scene (pure logic tested). Ending text is data; the screen itself lands with 10.4f.
   - [x] 10.4b Scheduler elite art (Preemptor, 96×96, full animation set) and the `/league` hub screen (map link, foe cards, locked/open states).
-  - [ ] 10.4b2 Scheduler elite fight: run the cards → lab → code phases (wire `game/engine/league.ts` to the UI, enable FIGHT, save the win).
+  - [x] 10.4b2 Scheduler elite fight: run the cards → lab → code phases (wire `game/engine/league.ts` to the UI, enable FIGHT, save the win).
   - [ ] 10.4c-e One elite boss per box (Memory, Concurrency, Storage): original 96×96 art, full animation set, then fight wiring.
   - [ ] 10.4f Champion, credits and a Hall of Fame screen.
 - [ ] 10.5 Interview difficulty toggle for gym rematches: hidden variants only, no hints, a timer; best times saved.

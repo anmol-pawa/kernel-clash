@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { useSyncExternalStore } from "react";
 import { PixelSprite } from "@/components/ui/PixelSprite";
-import { ALL_FOES, type PhaseKind } from "@/content/league";
+import { ALL_FOES, FIGHTABLE, type PhaseKind } from "@/content/league";
 import { sfx } from "@/game/audio/synth";
 import { foeState, leagueProgress, leagueUnlocked, MAX_FAILS } from "@/game/engine/league";
 import { ELITE_ART } from "@/game/sprites";
@@ -37,6 +37,7 @@ export function League() {
         {ALL_FOES.map((f) => {
           const st = foeState(f.id, save.league, save.badges);
           const art = ELITE_ART[f.id];
+          const fight = FIGHTABLE.includes(f.id);
           return (
             <li key={f.id} className="gb-box flex items-center gap-3 p-3" data-testid={`foe-${f.id}`} data-state={st}>
               <div className="flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-[4px] bg-[#1c1a4a]" aria-hidden>
@@ -46,11 +47,13 @@ export function League() {
                 <span className="font-pixel text-[10px] leading-snug">{st === "locked" && !art ? "???" : f.name.toUpperCase()}</span>
                 <span className="text-[13px] leading-snug text-[#5a5078]">{f.theme}</span>
                 <span className="font-pixel text-[8px] text-[#5a5078]">
-                  {f.phases.map((p) => PHASE[p.kind]).join(" › ")} · {st === "defeated" ? "BEATEN" : st === "open" ? (art ? "COMING SOON" : "OPEN") : "LOCKED"}
+                  {f.phases.map((p) => PHASE[p.kind]).join(" › ")} · {st === "defeated" ? "BEATEN" : st === "open" ? (fight ? "OPEN" : "COMING SOON") : "LOCKED"}
                 </span>
               </div>
-              {st === "open" && (
-                <button type="button" disabled onClick={() => sfx.click()} className="min-h-11 rounded-[4px] border-2 border-[var(--box-edge)] bg-white px-2 font-pixel text-[9px] opacity-50">FIGHT</button>
+              {fight && st !== "locked" && (
+                <Link href={`/league/${f.id}`} onClick={() => sfx.click()} data-testid={`fight-${f.id}`} className="flex min-h-11 items-center rounded-[4px] border-2 border-[var(--box-edge)] bg-[#ffe27a] px-2 font-pixel text-[9px]">
+                  {st === "defeated" ? "REMATCH" : "FIGHT"}
+                </Link>
               )}
             </li>
           );

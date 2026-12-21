@@ -56,6 +56,9 @@ export const CHAMPION: Elite = {
 
 export const ALL_FOES: Elite[] = [...ELITES, CHAMPION];
 
+/** Foes whose fight is playable (art drawn, every phase wired); more land with 10.4c-f. */
+export const FIGHTABLE: readonly string[] = ["scheduler"];
+
 /** Ending scene, shown once the champion falls. Original wording. */
 export const ENDING_LINES: string[] = [
   "The last answer lands. The Champion's console goes quiet.",

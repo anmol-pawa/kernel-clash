@@ -17,7 +17,7 @@ const DEFAULT_JOBS: LabJob[] = [
 const fmt = (n: number) => (Number.isInteger(n) ? String(n) : n.toFixed(2));
 
 /** The Gantt chart: one block per slice, scaled to the makespan, coloured per job. */
-function Gantt({ s, jobs, label }: { s: Schedule; jobs: LabJob[]; label: string }) {
+export function Gantt({ s, jobs, label }: { s: Schedule; jobs: LabJob[]; label: string }) {
   const total = s.gantt.length ? s.gantt[s.gantt.length - 1].end : 1;
   return (
     <div className="flex flex-col gap-1" data-testid="gantt" aria-label={`${label} Gantt chart`}>
@@ -49,7 +49,7 @@ function Gantt({ s, jobs, label }: { s: Schedule; jobs: LabJob[]; label: string 
   );
 }
 
-function MetricsTable({ s, jobs, testid }: { s: Schedule; jobs: LabJob[]; testid: string }) {
+export function MetricsTable({ s, jobs, testid }: { s: Schedule; jobs: LabJob[]; testid: string }) {
   const m = metrics(jobs, s);
   return (
     <div className="flex flex-col gap-1 text-[13px]" data-testid={testid}>
@@ -86,7 +86,7 @@ function MetricsTable({ s, jobs, testid }: { s: Schedule; jobs: LabJob[]; testid
   );
 }
 
-function AlgoPicker({ cfg, onChange, id, allowed }: { cfg: AlgoConfig; onChange: (c: AlgoConfig) => void; id: string; allowed?: AlgoId[] }) {
+export function AlgoPicker({ cfg, onChange, id, allowed }: { cfg: AlgoConfig; onChange: (c: AlgoConfig) => void; id: string; allowed?: AlgoId[] }) {
   const uses = cfg.id === "rr" || cfg.id === "mlfq";
   return (
     <div className="flex flex-wrap items-center gap-2">

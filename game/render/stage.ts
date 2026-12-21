@@ -246,7 +246,8 @@ export class CreatureStage {
     this.cam.shake(crit ? 18 : 10);
     this.cam.hitStop(crit ? 0.12 : 0.06);
     if (crit) this.cam.flash(0.4);
-    popText(this.fxc, { x: p.x, y: p.y - 70 }, `-${damage}`, { color: crit ? 0xffe27a : 0xffffff, size: crit ? 56 : 44, crit });
+    // a hit that costs no HP (a League retry is still left) shows no number
+    if (damage > 0) popText(this.fxc, { x: p.x, y: p.y - 70 }, `-${damage}`, { color: crit ? 0xffe27a : 0xffffff, size: crit ? 56 : 44, crit });
     if (crit) popText(this.fxc, { x: p.x, y: p.y - 130 }, "CRITICAL!", { color: 0xffe27a, size: 26, rise: 40 });
     // hurt: wince pose, white flash blinks + recoil
     void m.play("hurt");

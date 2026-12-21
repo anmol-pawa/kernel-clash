@@ -2,6 +2,9 @@
 
 Each hourly routine run appends an entry: date (IST), task, what changed, how it was verified, and what's next.
 
+## NEEDS OWNER APPROVAL
+- Upgrade Next.js (installed 16.4.0). `npm audit` on 2026-12-22 rates it critical, with advisories covering 16.0.0 to 16.4.4. The site is a static export with no Next server, so the server-side issues should not reach the deployed game, but local `next dev`/`next start` use could be exposed. Not changed: a dependency upgrade is outside the roadmap box. `next build` also stops once to recommend `next upgrade`; retrying the build passes.
+
 ## 2026-10-12: planning
 - Added CLAUDE.md (run protocol, art quality bar, rules) and ROADMAP.md. The hourly routine starts from the first unchecked task.
 
@@ -1157,3 +1160,10 @@ Each hourly routine run appends an entry: date (IST), task, what changed, how it
 - Verified: lint, typecheck, `npm test` (85 files, 1308 tests; new `tests/eliteArt.test.ts`), `build:pages` (429 files). Playwright on the static export at desktop and iPhone 14: `/league` (open and locked saves), map link, `/dev/sprites` Preemptor; no console errors, no horizontal overflow; screenshots reviewed. CI/deploy confirmation not run (Actions quota note).
 - Known gap: no fight yet; other three elites and the champion show "?" art; no faint/evolve frames; the hub says OPEN for elites without art yet.
 - Next: 10.4b2 wire the Scheduler elite fight.
+
+## 2026-12-22: 10.4b2 Scheduler elite fight (run 172)
+- Lock taken; main matched the branch and its last CI and Pages runs (8a6fc90) were green. `/league/scheduler` plays the fight: 6 cards from the processes, scheduling and Linux pools (4 to pass; a retry draws a fresh hand), the convoy lab (choose the scheduler before seeing the chart), then the fork-failure bug-spot (its answer stays hidden while a retry is left). The foe's HP is progress through the rounds, the partner's HP is tries left (3 failed rounds lose). A win saves the League entry and XP; the hub offers FIGHT and REMATCH.
+- New: `components/battle/LeagueFight.tsx`, `app/league/[id]`, `content/leagueCards.ts`, `FIGHTABLE` in `content/league.ts`, `cardsStatus`/`foeHp`/`playerHp` in `game/engine/league.ts`. The stage no longer pops "-0" on a hit that costs no HP.
+- Verified: lint, typecheck, `npm test` (86 files; new `tests/leagueFight.test.ts`), `build:pages`. Playwright on the static export at desktop, iPhone 14 portrait and landscape: a failed card round, the retry, a missed and a met lab, the code round, the win and the saved state; no console errors or horizontal overflow; screenshots reviewed. The script answered cards through the panel's callback, and the losing screen was not walked in the browser (pure logic is tested).
+- Known gap: on phones the lab results and the bug-spot confirm button need a scroll inside the bottom panel. 10.3 stays blocked (no C++ judge reachable from this session).
+- Next: 10.4c, the Memory elite (art, then wire its `vm` lab into the fight).
