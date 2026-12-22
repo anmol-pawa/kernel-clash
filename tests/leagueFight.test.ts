@@ -1,9 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { BUGSPOT_QUESTIONS } from "@/content/bugspotQuestions";
 import { ELITES, FIGHTABLE } from "@/content/league";
-import { leagueCards } from "@/content/leagueCards";
+import { leagueCards, leagueSnippet } from "@/content/leagueCards";
 import { cardsStatus, foeHp, MAX_FAILS, PHASE_HP, playerHp } from "@/game/engine/league";
 import { CHALLENGES, gradeChallenge, solutions } from "@/game/sim/schedLab";
+import { gradeVmChallenge, VM_CHALLENGES } from "@/game/sim/vmLab";
+import { fightVmConfig } from "@/components/battle/VmFightLab";
 import { ELITE_ART } from "@/game/sprites";
 
 describe("League fight rules", () => {
@@ -37,13 +38,20 @@ describe("playable League foes", () => {
           expect(new Set(hand.map((q) => q.id)).size).toBe(p.asked);
         }
       } else if (p.kind === "lab") {
-        // only the scheduler lab is wired into the fight so far
-        expect(p.lab).toBe("sched");
-        expect(solutions(CHALLENGES.find((c) => c.id === p.challenge)!).length).toBeGreaterThan(0);
+        // only the scheduler and address-translation labs are wired into the fight so far
+        expect(["sched", "vm"]).toContain(p.lab);
+        if (p.lab === "sched") expect(solutions(CHALLENGES.find((c) => c.id === p.challenge)!).length).toBeGreaterThan(0);
       } else {
-        expect(BUGSPOT_QUESTIONS.some((q) => q.id === p.snippet)).toBe(true);
+        expect(leagueSnippet(p.snippet!)).toBeDefined();
       }
     }
+  });
+
+  it("the memory lab fails on the default FIFO (15 faults) and passes with LRU (12)", () => {
+    const ch = VM_CHALLENGES.find((c) => c.id === "vm-lru")!;
+    const run = (policy: "fifo" | "lru") => gradeVmChallenge(ch, fightVmConfig(ch, policy));
+    expect([run("fifo").ok, run("fifo").stats.faults]).toEqual([false, 15]);
+    expect([run("lru").ok, run("lru").stats.faults]).toEqual([true, 12]);
   });
 
   it("the convoy lab rejects the default FCFS and accepts shortest job first", () => {

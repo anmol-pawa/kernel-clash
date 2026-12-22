@@ -243,7 +243,9 @@ Each gym is three boxes: (a) lessons (5 with pixel diagrams and tested quick che
   - [x] 10.4a Data, gating, flow and ending scene (pure logic tested). Ending text is data; the screen itself lands with 10.4f.
   - [x] 10.4b Scheduler elite art (Preemptor, 96×96, full animation set) and the `/league` hub screen (map link, foe cards, locked/open states).
   - [x] 10.4b2 Scheduler elite fight: run the cards → lab → code phases (wire `game/engine/league.ts` to the UI, enable FIGHT, save the win).
-  - [ ] 10.4c-e One elite boss per box (Memory, Concurrency, Storage): original 96×96 art, full animation set, then fight wiring.
+  - [x] 10.4c Memory elite (Mirajinn): original 96×96 art, full animation set, fight with the `vm` lab and the RCU bug-spot.
+  - [ ] 10.4d Concurrency elite: original 96×96 art, full animation set, then fight wiring (`conc` lab).
+  - [ ] 10.4e Storage elite: original 96×96 art, full animation set, then fight wiring (`journal` lab).
   - [ ] 10.4f Champion, credits and a Hall of Fame screen.
 - [ ] 10.5 Interview difficulty toggle for gym rematches: hidden variants only, no hints, a timer; best times saved.
 - [ ] 10.6 Trainer card and achievements, saved and shown in the Kerneldex.

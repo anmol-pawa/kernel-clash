@@ -5,9 +5,8 @@ import { pixel } from "@/app/fonts";
 import { GanttChart } from "@/components/lesson/Gantt";
 import { HpBox, MessageBox, MoveInfo } from "@/components/ui/kit";
 import { AlgoPicker, Gantt, MetricsTable } from "@/components/world/SchedLab";
-import { BUGSPOT_QUESTIONS } from "@/content/bugspotQuestions";
 import { ELITES, type Elite } from "@/content/league";
-import { leagueCards } from "@/content/leagueCards";
+import { leagueCards, leagueSnippet } from "@/content/leagueCards";
 import { isEvolved, starterById, starterFighter, starterMaxHp } from "@/content/starters";
 import { sfx } from "@/game/audio/synth";
 import { advance, cardsStatus, foeHp, foeState, MAX_FAILS, playerHp, startRun, type Run } from "@/game/engine/league";
@@ -16,6 +15,7 @@ import { correctionText, grade, type Question, type Response } from "@/game/engi
 import type { MoveType } from "@/game/engine/types";
 import { levelFor, xpProgress, xpYield } from "@/game/engine/xp";
 import type { CreatureStage } from "@/game/render/stage";
+import { gradeVmChallenge, VM_CHALLENGES, type VmPolicy } from "@/game/sim/vmLab";
 import { CHALLENGES, gradeChallenge, runAlgo, type AlgoConfig } from "@/game/sim/schedLab";
 import { ELITE_ART, partnerArt } from "@/game/sprites/index";
 import type { CreatureArt } from "@/lib/creature";
@@ -24,6 +24,7 @@ import { useTypewriter } from "@/lib/typewriter";
 import { AnswerPanel, type Reveal } from "./AnswerPanel";
 import { END_BUTTON } from "./Battle";
 import { NoStarter } from "./GymGates";
+import { fightVmConfig, VmFightLab } from "./VmFightLab";
 
 const noSub = () => () => {};
 const prefersReducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -31,7 +32,10 @@ const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 const ELITE_LEVEL = 18;
 /** how each elite hits back, and which gym's backdrop it fights in */
-const STYLE: Record<string, { attack: MoveType; scene: string }> = { scheduler: { attack: "scheduler", scene: "scheduling" } };
+const STYLE: Record<string, { attack: MoveType; scene: string }> = {
+  scheduler: { attack: "scheduler", scene: "scheduling" },
+  memory: { attack: "memory", scene: "memory" },
+};
 
 /** Gate for a League fight: needs a partner and every badge. */
 export function LeagueFight({ foeId }: { foeId: string }) {
@@ -86,6 +90,8 @@ function Fight({ foe }: { foe: Elite }) {
   const [phaseNo, setPhaseNo] = useState(0);
   const [cfg, setCfg] = useState<AlgoConfig>({ id: "fcfs", quantum: 3 });
   const [ran, setRan] = useState<AlgoConfig | null>(null);
+  const [policy, setPolicy] = useState<VmPolicy>("fifo");
+  const [vmRan, setVmRan] = useState<VmPolicy | null>(null);
   const run = useRef<Run>(startRun(foe));
   const cards = useRef({ deck: [] as Question[], i: 0, right: 0, wrong: 0, draws: 0 });
   const typed = useRef<(() => void) | null>(null);
@@ -150,12 +156,14 @@ function Fight({ foe }: { foe: Elite }) {
       await pause();
       ask({ kind: "card", q: c.deck[0] }, c.deck[0].prompt);
     } else if (phase.kind === "lab") {
-      await say(`${head}: LAB. Pick a scheduler before you see it run.`);
+      const vm = phase.lab === "vm";
+      await say(`${head}: LAB. Pick a ${vm ? "replacement policy" : "scheduler"} before you see it run.`);
       await pause();
       setRan(null);
-      ask({ kind: "lab" }, CHALLENGES.find((c) => c.id === phase.challenge)!.goal);
+      setVmRan(null);
+      ask({ kind: "lab" }, (vm ? VM_CHALLENGES : CHALLENGES).find((c) => c.id === phase.challenge)!.goal);
     } else {
-      const q = BUGSPOT_QUESTIONS.find((b) => b.id === phase.snippet)!;
+      const q = leagueSnippet(phase.snippet!)!;
       await say(`${head}: CODE. Read before you tap.`);
       await pause();
       ask({ kind: "code", q }, q.prompt);
@@ -284,9 +292,17 @@ function Fight({ foe }: { foe: Elite }) {
 
   async function runLab() {
     const phase = foe.phases[run.current.phase];
-    const ch = CHALLENGES.find((x) => x.id === phase.challenge)!;
     if (busy || turn.kind !== "lab") return;
     setBusy(true);
+    if (phase.lab === "vm") {
+      const vm = VM_CHALLENGES.find((x) => x.id === phase.challenge)!;
+      const g = gradeVmChallenge(vm, fightVmConfig(vm, policy));
+      setVmRan(policy);
+      await say(g.ok ? "Goal met!" : `Goal missed: ${g.stats.faults} page faults. ${vm.hint}`);
+      await pause();
+      return settle(g.ok);
+    }
+    const ch = CHALLENGES.find((x) => x.id === phase.challenge)!;
     const g = gradeChallenge(ch, cfg);
     setRan(cfg);
     await say(g.ok ? "Goal met!" : `Goal missed: average wait ${Number(g.metrics.avgWaiting.toFixed(2))}. ${ch.hint}`);
@@ -294,7 +310,9 @@ function Fight({ foe }: { foe: Elite }) {
     await settle(g.ok);
   }
 
-  const challenge = CHALLENGES.find((c) => c.id === foe.phases.find((p) => p.kind === "lab")?.challenge)!;
+  const labPhase = foe.phases.find((p) => p.kind === "lab")!;
+  const challenge = CHALLENGES.find((c) => c.id === labPhase.challenge);
+  const vmChallenge = VM_CHALLENGES.find((c) => c.id === labPhase.challenge);
   const q = turn.kind === "card" || turn.kind === "code" ? turn.q : null;
   const chart = explaining ? q?.gantt : !busy ? q?.chart : undefined;
   const level = levelFor(me.xp);
@@ -332,7 +350,9 @@ function Fight({ foe }: { foe: Elite }) {
                 ▶ THE LEAGUE
               </Link>
             </div>
-          ) : turn.kind === "lab" ? (
+          ) : turn.kind === "lab" && vmChallenge ? (
+            <VmFightLab challenge={vmChallenge} policy={policy} ran={vmRan} busy={busy} onPick={setPolicy} onRun={runLab} />
+          ) : turn.kind === "lab" && challenge ? (
             <div className="gb-box flex flex-col gap-2 p-2.5 text-[var(--box-ink)]" data-testid="league-lab">
               <p className="font-pixel text-[8px] leading-4">{challenge.jobs.map((j) => `${j.name}: arrives ${j.arrival}, burst ${j.burst}`).join(" · ")}</p>
               <AlgoPicker

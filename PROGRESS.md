@@ -3,7 +3,7 @@
 Each hourly routine run appends an entry: date (IST), task, what changed, how it was verified, and what's next.
 
 ## NEEDS OWNER APPROVAL
-- Upgrade Next.js (installed 16.4.0). `npm audit` on 2026-12-22 rates it critical, with advisories covering 16.0.0 to 16.4.4. The site is a static export with no Next server, so the server-side issues should not reach the deployed game, but local `next dev`/`next start` use could be exposed. Not changed: a dependency upgrade is outside the roadmap box. `next build` also stops once to recommend `next upgrade`; retrying the build passes.
+- Dependabot PR #5 (9 minor/patch updates: React 19.3.1, Pixi 8.23, eslint-config-next 16.5.1, Vitest 5.1.2 and others) is open. Left for your review: it is outside the roadmap box. The earlier Next.js advisory item is resolved (16.5.3 installed, `npm audit` reports 0 vulnerabilities on 2026-12-23).
 
 ## 2026-10-12: planning
 - Added CLAUDE.md (run protocol, art quality bar, rules) and ROADMAP.md. The hourly routine starts from the first unchecked task.
@@ -1167,3 +1167,10 @@ Each hourly routine run appends an entry: date (IST), task, what changed, how it
 - Verified: lint, typecheck, `npm test` (86 files; new `tests/leagueFight.test.ts`), `build:pages`. Playwright on the static export at desktop, iPhone 14 portrait and landscape: a failed card round, the retry, a missed and a met lab, the code round, the win and the saved state; no console errors or horizontal overflow; screenshots reviewed. The script answered cards through the panel's callback, and the losing screen was not walked in the browser (pure logic is tested).
 - Known gap: on phones the lab results and the bug-spot confirm button need a scroll inside the bottom panel. 10.3 stays blocked (no C++ judge reachable from this session).
 - Next: 10.4c, the Memory elite (art, then wire its `vm` lab into the fight).
+
+## 2026-12-23: 10.4c Memory elite, art and fight (run 173)
+- Main was green locally; lock taken. Added `game/sprites/mirajinn.ts`: Mirajinn, a teal djinn rising out of a RAM stick, with a page-frame turban and three circling pages, one swapped out to a dashed ghost (96×96 front and back, idle 4f, attack 3f, hurt 2f; faint and evolve are the stage's effects). `/league/memory` plays 6 memory/virtual-memory cards, the `vm-lru` lab (`components/battle/VmFightLab.tsx`: pick FIFO or LRU, then see every reference marked hit or fault; default FIFO takes 15 faults, LRU 12, graded by the engine) and the RCU use-after-free bug-spot.
+- Latent bug fixed: the fight looked up code snippets only in the Kernel Summit bank, so the Memory, Concurrency and Champion lock-free snippets would not have been found. `leagueSnippet` now searches both banks.
+- Verified: lint, typecheck, `npm test` (1316 tests), `build:pages` (386 files), `npm audit` (0). Playwright on the static export at desktop, iPhone 14 portrait and landscape: hub, cards, a failed lab, the retry, a passed lab, the code round, the win and the saved state; no console errors, no 404s, no horizontal overflow; screenshots reviewed. Cards were answered through the panel's callback; the losing screen was not walked. CI/deploy confirmation skipped because of the Actions quota.
+- Known gap: the vm lab is a two-way choice, so it is easier than the scheduler lab; on phone landscape the bug-spot code needs a scroll inside the panel. 10.3 stays blocked (no C++ judge reachable from this session).
+- Next: 10.4d, the Concurrency elite.

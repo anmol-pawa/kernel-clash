@@ -1,14 +1,15 @@
 import { describe, expect, it } from "vitest";
 import { ELITES } from "@/content/league";
 import { ELITE_ART, ELITE_CREATURES } from "@/game/sprites";
+import { MIRAJINN_ART } from "@/game/sprites/mirajinn";
 import { PREEMPTOR_ART } from "@/game/sprites/preemptor";
 import { creatureProblems } from "@/lib/creature";
 
 describe("League elite art", () => {
-  it("Preemptor meets the art bar as a 96×96 boss", () => {
-    expect(creatureProblems(PREEMPTOR_ART)).toEqual([]);
-    expect(PREEMPTOR_ART.boss).toBe(true);
-    for (const s of [PREEMPTOR_ART.front, PREEMPTOR_ART.back]) {
+  it.each([PREEMPTOR_ART, MIRAJINN_ART])("$name meets the art bar as a 96×96 boss", (art) => {
+    expect(creatureProblems(art)).toEqual([]);
+    expect(art.boss).toBe(true);
+    for (const s of [art.front, art.back]) {
       expect(s.idle[0].length).toBe(96);
       expect(s.idle[0][0].length).toBe(96);
       expect(s.anims!.attack[0].join("")).not.toBe(s.idle[0].join(""));
@@ -20,5 +21,6 @@ describe("League elite art", () => {
     expect(ELITE_CREATURES.map((c) => c.id)).toContain("preemptor");
     for (const id of Object.keys(ELITE_ART)) expect(ELITES.map((e) => e.id)).toContain(id);
     expect(ELITE_ART.scheduler).toBe(PREEMPTOR_ART);
+    expect(ELITE_ART.memory).toBe(MIRAJINN_ART);
   });
 });
