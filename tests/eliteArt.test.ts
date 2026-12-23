@@ -3,10 +3,11 @@ import { ELITES } from "@/content/league";
 import { ELITE_ART, ELITE_CREATURES } from "@/game/sprites";
 import { MIRAJINN_ART } from "@/game/sprites/mirajinn";
 import { PREEMPTOR_ART } from "@/game/sprites/preemptor";
+import { TWINLATCH_ART } from "@/game/sprites/twinlatch";
 import { creatureProblems } from "@/lib/creature";
 
 describe("League elite art", () => {
-  it.each([PREEMPTOR_ART, MIRAJINN_ART])("$name meets the art bar as a 96×96 boss", (art) => {
+  it.each([PREEMPTOR_ART, MIRAJINN_ART, TWINLATCH_ART])("$name meets the art bar as a 96×96 boss", (art) => {
     expect(creatureProblems(art)).toEqual([]);
     expect(art.boss).toBe(true);
     for (const s of [art.front, art.back]) {
@@ -22,5 +23,6 @@ describe("League elite art", () => {
     for (const id of Object.keys(ELITE_ART)) expect(ELITES.map((e) => e.id)).toContain(id);
     expect(ELITE_ART.scheduler).toBe(PREEMPTOR_ART);
     expect(ELITE_ART.memory).toBe(MIRAJINN_ART);
+    expect(ELITE_ART.concurrency).toBe(TWINLATCH_ART);
   });
 });

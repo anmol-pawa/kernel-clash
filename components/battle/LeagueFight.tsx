@@ -15,6 +15,7 @@ import { correctionText, grade, type Question, type Response } from "@/game/engi
 import type { MoveType } from "@/game/engine/types";
 import { levelFor, xpProgress, xpYield } from "@/game/engine/xp";
 import type { CreatureStage } from "@/game/render/stage";
+import { CONC_CHALLENGES, CONC_PATCHES, checkConcChallenge } from "@/game/sim/concLab";
 import { gradeVmChallenge, VM_CHALLENGES, type VmPolicy } from "@/game/sim/vmLab";
 import { CHALLENGES, gradeChallenge, runAlgo, type AlgoConfig } from "@/game/sim/schedLab";
 import { ELITE_ART, partnerArt } from "@/game/sprites/index";
@@ -23,6 +24,7 @@ import { getSave, recordAnswer, saveLeagueWin, saveXp, useSave, xpOf } from "@/l
 import { useTypewriter } from "@/lib/typewriter";
 import { AnswerPanel, type Reveal } from "./AnswerPanel";
 import { END_BUTTON } from "./Battle";
+import { ConcFightLab } from "./ConcFightLab";
 import { NoStarter } from "./GymGates";
 import { fightVmConfig, VmFightLab } from "./VmFightLab";
 
@@ -35,6 +37,7 @@ const ELITE_LEVEL = 18;
 const STYLE: Record<string, { attack: MoveType; scene: string }> = {
   scheduler: { attack: "scheduler", scene: "scheduling" },
   memory: { attack: "memory", scene: "memory" },
+  concurrency: { attack: "sync", scene: "sync" },
 };
 
 /** Gate for a League fight: needs a partner and every badge. */
@@ -92,6 +95,9 @@ function Fight({ foe }: { foe: Elite }) {
   const [ran, setRan] = useState<AlgoConfig | null>(null);
   const [policy, setPolicy] = useState<VmPolicy>("fifo");
   const [vmRan, setVmRan] = useState<VmPolicy | null>(null);
+  // null = the broken program as it stands (the first candidate)
+  const [fix, setFix] = useState<string | null>(null);
+  const [fixRan, setFixRan] = useState<string | null>(null);
   const run = useRef<Run>(startRun(foe));
   const cards = useRef({ deck: [] as Question[], i: 0, right: 0, wrong: 0, draws: 0 });
   const typed = useRef<(() => void) | null>(null);
@@ -156,12 +162,13 @@ function Fight({ foe }: { foe: Elite }) {
       await pause();
       ask({ kind: "card", q: c.deck[0] }, c.deck[0].prompt);
     } else if (phase.kind === "lab") {
-      const vm = phase.lab === "vm";
-      await say(`${head}: LAB. Pick a ${vm ? "replacement policy" : "scheduler"} before you see it run.`);
+      const pickWhat = phase.lab === "vm" ? "replacement policy" : phase.lab === "conc" ? "fix" : "scheduler";
+      await say(`${head}: LAB. Pick a ${pickWhat} before you see it run.`);
       await pause();
       setRan(null);
       setVmRan(null);
-      ask({ kind: "lab" }, (vm ? VM_CHALLENGES : CHALLENGES).find((c) => c.id === phase.challenge)!.goal);
+      setFixRan(null);
+      ask({ kind: "lab" }, [...CHALLENGES, ...VM_CHALLENGES, ...CONC_CHALLENGES].find((c) => c.id === phase.challenge)!.goal);
     } else {
       const q = leagueSnippet(phase.snippet!)!;
       await say(`${head}: CODE. Read before you tap.`);
@@ -302,6 +309,15 @@ function Fight({ foe }: { foe: Elite }) {
       await pause();
       return settle(g.ok);
     }
+    if (phase.lab === "conc") {
+      const cc = CONC_CHALLENGES.find((x) => x.id === phase.challenge)!;
+      const picked = CONC_PATCHES[cc.id]!.find((p) => p.id === fix) ?? CONC_PATCHES[cc.id]![0]!;
+      const g = checkConcChallenge(cc, picked.src);
+      setFixRan(picked.id);
+      await say(g.passed ? "Goal met!" : `Goal missed. ${cc.hint}`);
+      await pause();
+      return settle(g.passed);
+    }
     const ch = CHALLENGES.find((x) => x.id === phase.challenge)!;
     const g = gradeChallenge(ch, cfg);
     setRan(cfg);
@@ -313,6 +329,7 @@ function Fight({ foe }: { foe: Elite }) {
   const labPhase = foe.phases.find((p) => p.kind === "lab")!;
   const challenge = CHALLENGES.find((c) => c.id === labPhase.challenge);
   const vmChallenge = VM_CHALLENGES.find((c) => c.id === labPhase.challenge);
+  const patches = CONC_PATCHES[labPhase.challenge!];
   const q = turn.kind === "card" || turn.kind === "code" ? turn.q : null;
   const chart = explaining ? q?.gantt : !busy ? q?.chart : undefined;
   const level = levelFor(me.xp);
@@ -350,6 +367,8 @@ function Fight({ foe }: { foe: Elite }) {
                 ▶ THE LEAGUE
               </Link>
             </div>
+          ) : turn.kind === "lab" && patches ? (
+            <ConcFightLab challengeId={labPhase.challenge!} pick={fix ?? patches[0]!.id} ran={fixRan} busy={busy} onPick={setFix} onRun={runLab} />
           ) : turn.kind === "lab" && vmChallenge ? (
             <VmFightLab challenge={vmChallenge} policy={policy} ran={vmRan} busy={busy} onPick={setPolicy} onRun={runLab} />
           ) : turn.kind === "lab" && challenge ? (

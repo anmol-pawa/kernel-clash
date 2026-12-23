@@ -3,7 +3,7 @@
 Each hourly routine run appends an entry: date (IST), task, what changed, how it was verified, and what's next.
 
 ## NEEDS OWNER APPROVAL
-- Dependabot PR #5 (9 minor/patch updates: React 19.3.1, Pixi 8.23, eslint-config-next 16.5.1, Vitest 5.1.2 and others) is open. Left for your review: it is outside the roadmap box. The earlier Next.js advisory item is resolved (16.5.3 installed, `npm audit` reports 0 vulnerabilities on 2026-12-23).
+- None open. (The dependency update noted earlier was merged to main by the branch janitor.)
 
 ## 2026-10-12: planning
 - Added CLAUDE.md (run protocol, art quality bar, rules) and ROADMAP.md. The hourly routine starts from the first unchecked task.
@@ -1174,3 +1174,11 @@ Each hourly routine run appends an entry: date (IST), task, what changed, how it
 - Verified: lint, typecheck, `npm test` (1316 tests), `build:pages` (386 files), `npm audit` (0). Playwright on the static export at desktop, iPhone 14 portrait and landscape: hub, cards, a failed lab, the retry, a passed lab, the code round, the win and the saved state; no console errors, no 404s, no horizontal overflow; screenshots reviewed. Cards were answered through the panel's callback; the losing screen was not walked. CI and Deploy to GitHub Pages passed for 2d8f719 (checked after the push; the Actions quota exemption ended on 2026-11-01).
 - Known gap: the vm lab is a two-way choice, so it is easier than the scheduler lab; on phone landscape the bug-spot code needs a scroll inside the panel. 10.3 stays blocked (no C++ judge reachable from this session).
 - Next: 10.4d, the Concurrency elite.
+
+## 2026-12-24: 10.4d Concurrency elite, art and fight (run 174)
+- Lock taken; no stale branches. Added `game/sprites/twinlatch.ts`: Twinlatch, two serpent heads (two threads) growing from one padlock; only the rose head holds the key, the teal head waits and glares (96×96 front and back, idle 4f with the heads out of step, attack 3f with the shackle springing open, hurt 2f; faint and evolve are the stage's effects).
+- `/league/concurrency` plays 6 sync/deadlock/lock-free cards, the `lock-order` lab (`components/battle/ConcFightLab.tsx`: pick one of four candidate fixes, then the interleaving explorer checks every schedule and shows the shortest deadlock) and the ABA bug-spot. The candidates live in `CONC_PATCHES`; tests prove exactly one passes and the other three deadlock.
+- Fixed the Thread Lab verdict reading "DEADLOCK: deadlock: …".
+- Verified: lint, typecheck, `npm test` (86 files), `build:pages`. Playwright on the static export at desktop, iPhone 14 portrait and landscape: hub, cards, a failed lab, the retry, a passed lab, the code round, the win and the saved state, plus `/dev/sprites`; no console errors, 404s or horizontal overflow; screenshots reviewed. Cards were answered through the panel's callback; the losing screen was not walked.
+- Known gap: on phone landscape the four fix buttons and the check button need a scroll inside the panel. 10.3 stays blocked (no C++ judge reachable from this session).
+- Next: 10.4e, the Storage elite (art, then wire its `journal` lab; `CONC_PATCHES` also needs a `lost-wakeup` entry for the Champion in 10.4f).

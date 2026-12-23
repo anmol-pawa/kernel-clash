@@ -3,6 +3,7 @@ import { ELITES, FIGHTABLE } from "@/content/league";
 import { leagueCards, leagueSnippet } from "@/content/leagueCards";
 import { cardsStatus, foeHp, MAX_FAILS, PHASE_HP, playerHp } from "@/game/engine/league";
 import { CHALLENGES, gradeChallenge, solutions } from "@/game/sim/schedLab";
+import { CONC_CHALLENGES, CONC_PATCHES, checkConcChallenge } from "@/game/sim/concLab";
 import { gradeVmChallenge, VM_CHALLENGES } from "@/game/sim/vmLab";
 import { fightVmConfig } from "@/components/battle/VmFightLab";
 import { ELITE_ART } from "@/game/sprites";
@@ -38,8 +39,9 @@ describe("playable League foes", () => {
           expect(new Set(hand.map((q) => q.id)).size).toBe(p.asked);
         }
       } else if (p.kind === "lab") {
-        // only the scheduler and address-translation labs are wired into the fight so far
-        expect(["sched", "vm"]).toContain(p.lab);
+        // the journal lab is not wired into the fight yet
+        expect(["sched", "vm", "conc"]).toContain(p.lab);
+        if (p.lab === "conc") expect(CONC_PATCHES[p.challenge!]).toBeDefined();
         if (p.lab === "sched") expect(solutions(CHALLENGES.find((c) => c.id === p.challenge)!).length).toBeGreaterThan(0);
       } else {
         expect(leagueSnippet(p.snippet!)).toBeDefined();
@@ -52,6 +54,14 @@ describe("playable League foes", () => {
     const run = (policy: "fifo" | "lru") => gradeVmChallenge(ch, fightVmConfig(ch, policy));
     expect([run("fifo").ok, run("fifo").stats.faults]).toEqual([false, 15]);
     expect([run("lru").ok, run("lru").stats.faults]).toEqual([true, 12]);
+  });
+
+  it("the lock-order lab: the explorer passes only the global-order fix", () => {
+    const ch = CONC_CHALLENGES.find((c) => c.id === "lock-order")!;
+    const results = CONC_PATCHES["lock-order"]!.map((p) => [p.id, checkConcChallenge(ch, p.src)] as const);
+    expect(results.filter(([, r]) => r.passed).map(([id]) => id)).toEqual(["order"]);
+    // every wrong pick fails for the reason the lab teaches, not a typo
+    for (const [id, r] of results) if (id !== "order") expect(r.message).toMatch(/^DEADLOCK/);
   });
 
   it("the convoy lab rejects the default FCFS and accepts shortest job first", () => {

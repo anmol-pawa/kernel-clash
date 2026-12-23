@@ -127,7 +127,7 @@ export function runConc(src: string): RunResult {
 /** One plain-language verdict line for a report. */
 export function verdict(r: Report): { safe: boolean; text: string; trace: string[] } {
   if (r.failure) return { safe: false, text: `FAILS: ${r.failure.message}`, trace: r.failure.trace };
-  if (r.deadlock) return { safe: false, text: `DEADLOCK: ${r.deadlock.message}`, trace: r.deadlock.trace };
+  if (r.deadlock) return { safe: false, text: `DEADLOCK: ${r.deadlock.message.replace(/^deadlock: /, "")}`, trace: r.deadlock.trace };
   if (r.truncated) return { safe: false, text: "Too many states to finish checking. Shrink the program.", trace: [] };
   const fin = r.finals.map((f) => JSON.stringify(f)).join(" or ");
   if (r.finals.length > 1) return { safe: isSafe(r), text: `No crash or deadlock in ${r.states} states, but the result depends on the schedule: ${fin}`, trace: [] };
@@ -386,6 +386,27 @@ flag += 1
 unlock m`,
   },
 ];
+
+export interface ConcPatch {
+  id: string;
+  label: string;
+  src: string;
+}
+
+const LOCK_AB = "thread A\nlock a\nlock b\nunlock b\nunlock a\n";
+
+/**
+ * Candidate fixes offered in a League fight (pick one before the explorer runs).
+ * The first is the broken program as it stands; the explorer grades every one.
+ */
+export const CONC_PATCHES: Record<string, readonly ConcPatch[]> = {
+  "lock-order": [
+    { id: "as-is", label: "Ship it as it is", src: `${LOCK_AB}thread B\nlock b\nlock a\nunlock a\nunlock b` },
+    { id: "release", label: "B releases b first", src: `${LOCK_AB}thread B\nlock b\nlock a\nunlock b\nunlock a` },
+    { id: "one-gate", label: "Only A takes a gate lock first", src: "thread A\nlock g\nlock a\nlock b\nunlock b\nunlock a\nunlock g\nthread B\nlock b\nlock a\nunlock a\nunlock b" },
+    { id: "order", label: "B takes a, then b", src: `${LOCK_AB}thread B\nlock a\nlock b\nunlock b\nunlock a` },
+  ],
+};
 
 /** Is `src` a passing answer to challenge `c`? */
 export function checkConcChallenge(c: ConcChallenge, src: string): { passed: boolean; message: string } {
