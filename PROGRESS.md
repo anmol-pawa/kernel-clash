@@ -1182,3 +1182,11 @@ Each hourly routine run appends an entry: date (IST), task, what changed, how it
 - Verified: lint, typecheck, `npm test` (86 files), `build:pages`. Playwright on the static export at desktop, iPhone 14 portrait and landscape: hub, cards, a failed lab, the retry, a passed lab, the code round, the win and the saved state, plus `/dev/sprites`; no console errors, 404s or horizontal overflow; screenshots reviewed. Cards were answered through the panel's callback; the losing screen was not walked.
 - Known gap: on phone landscape the four fix buttons and the check button need a scroll inside the panel. 10.3 stays blocked (no C++ judge reachable from this session).
 - Next: 10.4e, the Storage elite (art, then wire its `journal` lab; `CONC_PATCHES` also needs a `lost-wakeup` entry for the Champion in 10.4f).
+
+## 2026-12-24: 10.4e Storage elite, art and fight (run 174, second box)
+- Added `game/sprites/archivast.ts`: Archivast, a mammoth with disk platters for ears, a tape fringe and a journal in its trunk that gets a commit seal as it attacks (96×96 front and back, idle 4f, attack 3f, hurt 2f). All four elites are now playable.
+- `/league/storage` plays 6 storage/isolation/basics cards, the journaling lab (`components/battle/JournalFightLab.tsx`: pick a mode from its write order, then see every crash point) and the double-close bug-spot.
+- Challenge `j2` was graded by comparing the mode name; it is now graded by the simulator (safe at every crash point and one data write), and its goal is worded for the append it models.
+- Verified: lint, typecheck, `npm test` (86 files, 1322 tests), `build:pages`. Playwright on the static export at desktop, iPhone 14 portrait and landscape: hub, cards, a failed lab, the retry, a passed lab, the code round, the win and the saved state, plus `/dev/sprites`; no console errors, 404s or horizontal overflow; screenshots reviewed (cards answered through the panel's callback; losing screen not walked).
+- Next: 10.4f, the Champion, credits and Hall of Fame (the Champion needs art, `CONC_PATCHES["lost-wakeup"]`, and a run through its five phases).
+

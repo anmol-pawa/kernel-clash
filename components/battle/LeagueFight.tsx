@@ -16,6 +16,7 @@ import type { MoveType } from "@/game/engine/types";
 import { levelFor, xpProgress, xpYield } from "@/game/engine/xp";
 import type { CreatureStage } from "@/game/render/stage";
 import { CONC_CHALLENGES, CONC_PATCHES, checkConcChallenge } from "@/game/sim/concLab";
+import { J_CHALLENGES, checkJChallenge, type JMode } from "@/game/sim/journalLab";
 import { gradeVmChallenge, VM_CHALLENGES, type VmPolicy } from "@/game/sim/vmLab";
 import { CHALLENGES, gradeChallenge, runAlgo, type AlgoConfig } from "@/game/sim/schedLab";
 import { ELITE_ART, partnerArt } from "@/game/sprites/index";
@@ -25,6 +26,7 @@ import { useTypewriter } from "@/lib/typewriter";
 import { AnswerPanel, type Reveal } from "./AnswerPanel";
 import { END_BUTTON } from "./Battle";
 import { ConcFightLab } from "./ConcFightLab";
+import { JournalFightLab } from "./JournalFightLab";
 import { NoStarter } from "./GymGates";
 import { fightVmConfig, VmFightLab } from "./VmFightLab";
 
@@ -38,6 +40,7 @@ const STYLE: Record<string, { attack: MoveType; scene: string }> = {
   scheduler: { attack: "scheduler", scene: "scheduling" },
   memory: { attack: "memory", scene: "memory" },
   concurrency: { attack: "sync", scene: "sync" },
+  storage: { attack: "io", scene: "storage" },
 };
 
 /** Gate for a League fight: needs a partner and every badge. */
@@ -98,6 +101,8 @@ function Fight({ foe }: { foe: Elite }) {
   // null = the broken program as it stands (the first candidate)
   const [fix, setFix] = useState<string | null>(null);
   const [fixRan, setFixRan] = useState<string | null>(null);
+  const [jmode, setJmode] = useState<JMode>("none");
+  const [jRan, setJRan] = useState<JMode | null>(null);
   const run = useRef<Run>(startRun(foe));
   const cards = useRef({ deck: [] as Question[], i: 0, right: 0, wrong: 0, draws: 0 });
   const typed = useRef<(() => void) | null>(null);
@@ -162,13 +167,14 @@ function Fight({ foe }: { foe: Elite }) {
       await pause();
       ask({ kind: "card", q: c.deck[0] }, c.deck[0].prompt);
     } else if (phase.kind === "lab") {
-      const pickWhat = phase.lab === "vm" ? "replacement policy" : phase.lab === "conc" ? "fix" : "scheduler";
+      const pickWhat = phase.lab === "vm" ? "replacement policy" : phase.lab === "conc" ? "fix" : phase.lab === "journal" ? "journaling mode" : "scheduler";
       await say(`${head}: LAB. Pick a ${pickWhat} before you see it run.`);
       await pause();
       setRan(null);
       setVmRan(null);
       setFixRan(null);
-      ask({ kind: "lab" }, [...CHALLENGES, ...VM_CHALLENGES, ...CONC_CHALLENGES].find((c) => c.id === phase.challenge)!.goal);
+      setJRan(null);
+      ask({ kind: "lab" }, [...CHALLENGES, ...VM_CHALLENGES, ...CONC_CHALLENGES, ...J_CHALLENGES].find((c) => c.id === phase.challenge)!.goal);
     } else {
       const q = leagueSnippet(phase.snippet!)!;
       await say(`${head}: CODE. Read before you tap.`);
@@ -318,6 +324,14 @@ function Fight({ foe }: { foe: Elite }) {
       await pause();
       return settle(g.passed);
     }
+    if (phase.lab === "journal") {
+      const jc = J_CHALLENGES.find((x) => x.id === phase.challenge)!;
+      const ok = checkJChallenge(jc, jmode);
+      setJRan(jmode);
+      await say(ok ? "Goal met!" : "Goal missed. Look for a red crash point, or data written twice.");
+      await pause();
+      return settle(ok);
+    }
     const ch = CHALLENGES.find((x) => x.id === phase.challenge)!;
     const g = gradeChallenge(ch, cfg);
     setRan(cfg);
@@ -369,6 +383,8 @@ function Fight({ foe }: { foe: Elite }) {
             </div>
           ) : turn.kind === "lab" && patches ? (
             <ConcFightLab challengeId={labPhase.challenge!} pick={fix ?? patches[0]!.id} ran={fixRan} busy={busy} onPick={setFix} onRun={runLab} />
+          ) : turn.kind === "lab" && labPhase.lab === "journal" ? (
+            <JournalFightLab mode={jmode} ran={jRan} busy={busy} onPick={setJmode} onRun={runLab} />
           ) : turn.kind === "lab" && vmChallenge ? (
             <VmFightLab challenge={vmChallenge} policy={policy} ran={vmRan} busy={busy} onPick={setPolicy} onRun={runLab} />
           ) : turn.kind === "lab" && challenge ? (

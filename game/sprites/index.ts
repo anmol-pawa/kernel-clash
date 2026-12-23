@@ -11,6 +11,7 @@ import { CASBEE_ART } from "./casbee";
 import { CAPFOX_ART } from "./capfox";
 import { SANDWRAITH_ART } from "./sandwraith";
 import { PREEMPTOR_ART } from "./preemptor";
+import { ARCHIVAST_ART } from "./archivast";
 import { MIRAJINN_ART } from "./mirajinn";
 import { TWINLATCH_ART } from "./twinlatch";
 import { EPOLLET_ART } from "./epollet";
@@ -76,6 +77,6 @@ export const EVOLVED_ART: Record<string, CreatureArt> = { threadrake: THREADRAKE
 export const partnerArt = (s: Starter, evolved: boolean): CreatureArt => (evolved ? EVOLVED_ART[s.evolution.id] : STARTER_ART[s.id]);
 
 /** League elites by `ELITES` id; more land with 10.4d-e. */
-export const ELITE_ART: Record<string, CreatureArt> = { scheduler: PREEMPTOR_ART, memory: MIRAJINN_ART, concurrency: TWINLATCH_ART };
+export const ELITE_ART: Record<string, CreatureArt> = { scheduler: PREEMPTOR_ART, memory: MIRAJINN_ART, concurrency: TWINLATCH_ART, storage: ARCHIVAST_ART };
 /** League elite art, shown in `/dev/sprites`; joins `CREATURES` and the Kerneldex when the League is complete (10.4f). */
 export const ELITE_CREATURES: CreatureArt[] = Object.values(ELITE_ART);

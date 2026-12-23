@@ -245,7 +245,7 @@ Each gym is three boxes: (a) lessons (5 with pixel diagrams and tested quick che
   - [x] 10.4b2 Scheduler elite fight: run the cards → lab → code phases (wire `game/engine/league.ts` to the UI, enable FIGHT, save the win).
   - [x] 10.4c Memory elite (Mirajinn): original 96×96 art, full animation set, fight with the `vm` lab and the RCU bug-spot.
   - [x] 10.4d Concurrency elite (Twinlatch): original 96×96 art, full animation set, then fight wiring (`conc` lab).
-  - [ ] 10.4e Storage elite: original 96×96 art, full animation set, then fight wiring (`journal` lab).
+  - [x] 10.4e Storage elite (Archivast): original 96×96 art, full animation set, then fight wiring (`journal` lab).
   - [ ] 10.4f Champion, credits and a Hall of Fame screen.
 - [ ] 10.5 Interview difficulty toggle for gym rematches: hidden variants only, no hints, a timer; best times saved.
 - [ ] 10.6 Trainer card and achievements, saved and shown in the Kerneldex.

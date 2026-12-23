@@ -147,6 +147,11 @@ export function isSafe(mode: JMode): boolean {
   return outcomesOf(mode).every((o) => o === "old" || o === "new");
 }
 
+/** How many durable writes carry the data block (journal and home both count). */
+export function dataWrites(mode: JMode): number {
+  return writeSequence(mode).filter((s) => s.blocks.includes("data")).length;
+}
+
 // ---- predict-the-state problems ----
 
 export interface JProblem {
@@ -183,7 +188,7 @@ export interface JChallenge {
 
 export const J_CHALLENGES: readonly JChallenge[] = [
   { id: "j1", title: "Never garbage", goal: "Pick a mode where no crash point can leave an inode pointing at unwritten data.", check: (m) => !outcomesOf(m).includes("garbage") && !outcomesOf(m).includes("corrupt") },
-  { id: "j2", title: "Fully safe, cheapest", goal: "Pick the mode that is crash-safe for both metadata and data and writes the data only once.", check: (m) => m === "ordered" },
+  { id: "j2", title: "Fully safe, cheapest", goal: "Pick the mode where this append survives every crash point consistent, and the data block is written only once.", check: (m) => isSafe(m) && dataWrites(m) === 1 },
   { id: "j3", title: "Data journaled", goal: "Pick a safe mode where the data block itself is in the journal.", check: (m) => m === "data" },
   { id: "j4", title: "Metadata only, still unsafe", goal: "Pick a mode that journals metadata but can still expose garbage after a crash.", check: (m) => m === "writeback" },
   { id: "j5", title: "Leaks and corruption", goal: "Pick a mode that can leak a block or double-book one.", check: (m) => m === "none" },
