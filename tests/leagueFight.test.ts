@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { ELITES, FIGHTABLE } from "@/content/league";
+import { ALL_FOES, FIGHTABLE } from "@/content/league";
 import { leagueCards, leagueSnippet } from "@/content/leagueCards";
 import { cardsStatus, foeHp, MAX_FAILS, PHASE_HP, playerHp } from "@/game/engine/league";
 import { CHALLENGES, gradeChallenge, solutions } from "@/game/sim/schedLab";
@@ -26,9 +26,9 @@ describe("League fight rules", () => {
 });
 
 describe("playable League foes", () => {
-  const foes = ELITES.filter((e) => FIGHTABLE.includes(e.id));
+  const foes = ALL_FOES.filter((e) => FIGHTABLE.includes(e.id));
 
-  it("lists only elites", () => expect(foes.map((f) => f.id)).toEqual([...FIGHTABLE]));
+  it("lists only real foes", () => expect(foes.map((f) => f.id)).toEqual([...FIGHTABLE]));
 
   it.each(foes)("$id has art and every phase can be played", (foe) => {
     expect(ELITE_ART[foe.id]).toBeDefined();
@@ -62,6 +62,19 @@ describe("playable League foes", () => {
     expect(results.filter(([, r]) => r.passed).map(([id]) => id)).toEqual(["order"]);
     // every wrong pick fails for the reason the lab teaches, not a typo
     for (const [id, r] of results) if (id !== "order") expect(r.message).toMatch(/^DEADLOCK/);
+  });
+
+  it("the lost-wakeup lab: only the while loop survives every schedule", () => {
+    const ch = CONC_CHALLENGES.find((c) => c.id === "lost-wakeup")!;
+    const patches = CONC_PATCHES["lost-wakeup"]!;
+    expect(patches.filter((p) => checkConcChallenge(ch, p.src).passed).map((p) => p.id)).toEqual(["while"]);
+    // wrong picks fail on behaviour (assert or hang), never on a parse error
+    for (const p of patches) if (p.id !== "while") expect(checkConcChallenge(ch, p.src).message).toMatch(/^(FAILS|DEADLOCK)/);
+    // without spurious wakeups the unguarded wait really is the classic lost wakeup, and "if" would look fine
+    const strict = (id: string) => checkConcChallenge(ch, patches.find((p) => p.id === id)!.src.replace("spurious\n", ""));
+    expect(strict("as-is").message).toMatch(/^DEADLOCK/);
+    expect(strict("signal-late").message).toMatch(/^DEADLOCK/);
+    expect(strict("if").passed).toBe(true);
   });
 
   it("the journaling lab: only ordered mode is safe with one data write", () => {

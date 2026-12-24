@@ -12,6 +12,7 @@ import { GYMS } from "@/content/gyms";
 import { ALL_FOES } from "@/content/league";
 import { START_XP, STARTERS } from "@/content/starters";
 import { NO_DAILY, finishDaily, isDayKey, DAILY_LENGTH, type DailyState } from "@/game/engine/daily";
+import { addHallEntry, HALL_LIMIT, type HallEntry } from "@/game/engine/league";
 import { parseDeck, review, type Deck } from "@/game/engine/leitner";
 import { TRAINER_BATTLES } from "@/game/world/gymBattle";
 
@@ -45,6 +46,8 @@ export interface SaveData {
   chains: Record<string, number>;
   /** League foes beaten (elite ids, then "champion") */
   league: string[];
+  /** Champion victories, oldest first */
+  hall: HallEntry[];
 }
 
 export interface InterviewBest {
@@ -56,7 +59,7 @@ export interface InterviewBest {
 
 const KEY = "kernel-clash-save-v1";
 
-export const DEFAULT_SAVE: SaveData = { version: 1, badges: [], lastGym: null, starter: null, xp: {}, evolved: [], seen: [], caught: [], leitner: {}, lessons: [], trainers: {}, interviewBest: null, daily: NO_DAILY, chains: {}, league: [] };
+export const DEFAULT_SAVE: SaveData = { version: 1, badges: [], lastGym: null, starter: null, xp: {}, evolved: [], seen: [], caught: [], leitner: {}, lessons: [], trainers: {}, interviewBest: null, daily: NO_DAILY, chains: {}, league: [], hall: [] };
 
 let cache: SaveData | null = null;
 const listeners = new Set<() => void>();
@@ -110,6 +113,16 @@ function parseDaily(v: unknown): DailyState {
 /** A list of known Kerneldex ids, de-duplicated. */
 const parseDex = (v: unknown): string[] => (Array.isArray(v) ? [...new Set(v.filter((e): e is string => typeof e === "string" && DEX_IDS.has(e)))] : []);
 
+function parseHall(v: unknown): HallEntry[] {
+  if (!Array.isArray(v)) return [];
+  const ok = (e: unknown): e is HallEntry => {
+    if (!e || typeof e !== "object") return false;
+    const { day, partner, evolved, level } = e as Record<string, unknown>;
+    return isDayKey(day) && STARTERS.some((s) => s.id === partner) && typeof evolved === "boolean" && typeof level === "number" && Number.isInteger(level) && level >= 1 && level <= 100;
+  };
+  return v.filter(ok).slice(0, HALL_LIMIT).map(({ day, partner, evolved, level }) => ({ day, partner, evolved, level }));
+}
+
 /** Merge stored JSON onto the defaults, dropping anything malformed. */
 export function parseSave(raw: string | null): SaveData {
   if (!raw) return { ...DEFAULT_SAVE };
@@ -131,6 +144,7 @@ export function parseSave(raw: string | null): SaveData {
       daily: parseDaily(d.daily),
       chains: parseChains(d.chains),
       league: Array.isArray(d.league) ? [...new Set(d.league.filter((e): e is string => typeof e === "string" && ALL_FOES.some((f) => f.id === e)))] : [],
+      hall: parseHall(d.hall),
     };
   } catch {
     return { ...DEFAULT_SAVE };
@@ -228,6 +242,11 @@ export function saveChain(id: string, points: number): boolean {
 export function saveLeagueWin(id: string): void {
   if (!ALL_FOES.some((f) => f.id === id)) return;
   updateSave((s) => (s.league.includes(id) ? s : { ...s, league: [...s.league, id] }));
+}
+
+/** Remember a Champion victory in the Hall of Fame. */
+export function saveHallEntry(e: HallEntry): void {
+  updateSave((s) => ({ ...s, hall: addHallEntry(s.hall, e) }));
 }
 
 /** Record a finished daily challenge (once per day). Returns true when it counted. */

@@ -211,7 +211,7 @@ export function RegionMap() {
           </Link>
           <h1 className="font-pixel text-sm text-[#ffe27a] pixel-shadow">REGION MAP</h1>
           <span className="font-pixel text-[10px] text-[#5eead4] pixel-shadow" data-testid="badge-count">
-            {save.badges.length}/9
+            {save.badges.length}/{GYMS.length}
           </span>
         </header>
 
