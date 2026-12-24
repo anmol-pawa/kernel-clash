@@ -2,7 +2,7 @@ import { CONC_PATCHES, runConc, verdict } from "@/game/sim/concLab";
 
 /** Thread programs side by side, one column per thread. */
 function Threads({ src }: { src: string }) {
-  const cols = src.split(/^(?=thread )/m).filter(Boolean);
+  const cols = src.split(/^(?=thread )/m).filter((c) => c.startsWith("thread "));
   return (
     <div className="grid grid-cols-2 gap-1" data-testid="league-program">
       {cols.map((c) => (
@@ -26,6 +26,7 @@ export function ConcFightLab({ challengeId, pick, ran, busy, onPick, onRun }: { 
   return (
     <div className="gb-box flex flex-col gap-2 p-2.5 text-[var(--box-ink)]" data-testid="league-lab">
       <p className="font-pixel text-[8px] leading-4">{shown.label.toUpperCase()}</p>
+      {/^spurious$/m.test(shown.src) && <p className="text-[13px] leading-4">POSIX rules: a sleeper may also wake without a signal.</p>}
       <Threads src={shown.src} />
       {v ? (
         <div data-testid="league-verdict">

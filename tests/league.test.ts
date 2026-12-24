@@ -4,7 +4,7 @@ import { GYMS } from "@/content/gyms";
 import { ALL_FOES, CHAMPION, ELITES, ENDING_LINES } from "@/content/league";
 import { LOCKFREE_BUGSPOT } from "@/content/lockfreeSnippets";
 import { POOLS } from "@/content/pools";
-import { advance, cardsPassed, foeState, hasWonLeague, leagueProgress, leagueUnlocked, MAX_FAILS, startRun } from "@/game/engine/league";
+import { addHallEntry, HALL_LIMIT, advance, cardsPassed, foeState, hasWonLeague, leagueProgress, leagueUnlocked, MAX_FAILS, startRun } from "@/game/engine/league";
 import { CHALLENGES } from "@/game/sim/schedLab";
 import { VM_CHALLENGES } from "@/game/sim/vmLab";
 import { CONC_CHALLENGES } from "@/game/sim/concLab";
@@ -87,6 +87,22 @@ describe("run flow", () => {
   it("cards threshold", () => {
     expect(cardsPassed(4, 4)).toBe(true);
     expect(cardsPassed(3, 4)).toBe(false);
+  });
+});
+
+describe("hall of fame", () => {
+  const e = { day: "2026-12-25", partner: "bytling", evolved: true, level: 30 };
+  it("keeps the first win and the latest ones", () => {
+    let hall: (typeof e)[] = [];
+    for (let level = 1; level <= HALL_LIMIT + 5; level++) hall = addHallEntry(hall, { ...e, level });
+    expect(hall).toHaveLength(HALL_LIMIT);
+    expect(hall[0]!.level).toBe(1);
+    expect(hall.at(-1)!.level).toBe(HALL_LIMIT + 5);
+  });
+  it("old saves get an empty hall; junk is dropped", () => {
+    expect(parseSave(JSON.stringify({ version: 1 })).hall).toEqual([]);
+    expect(parseSave(JSON.stringify({ hall: "x" })).hall).toEqual([]);
+    expect(parseSave(JSON.stringify({ hall: [e, null, { ...e, partner: "x" }, { ...e, day: "soon" }, { ...e, level: 1.5 }] })).hall).toEqual([e]);
   });
 });
 

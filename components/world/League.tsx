@@ -4,7 +4,7 @@ import { useSyncExternalStore } from "react";
 import { PixelSprite } from "@/components/ui/PixelSprite";
 import { ALL_FOES, FIGHTABLE, type PhaseKind } from "@/content/league";
 import { sfx } from "@/game/audio/synth";
-import { foeState, leagueProgress, leagueUnlocked, MAX_FAILS } from "@/game/engine/league";
+import { foeState, hasWonLeague, leagueProgress, leagueUnlocked, MAX_FAILS } from "@/game/engine/league";
 import { ELITE_ART } from "@/game/sprites";
 import { useSave } from "@/lib/save";
 import { GYMS } from "@/content/gyms";
@@ -33,6 +33,11 @@ export function League() {
           {open ? `Four elites in any order, then the Champion. Each fight runs cards, then a lab, then a code round; ${MAX_FAILS} failed attempts end the run.` : `Earn every gym badge to enter. ${missing} still to win.`}
         </p>
       </section>
+      {hasWonLeague(save.league) && (
+        <Link href="/league/hall" onClick={() => sfx.click()} data-testid="hall-link" className="gb-box flex min-h-12 items-center justify-center bg-[#ffe27a] font-pixel text-[11px]">
+          ★ HALL OF FAME
+        </Link>
+      )}
       <ul className="flex flex-col gap-2">
         {ALL_FOES.map((f) => {
           const st = foeState(f.id, save.league, save.badges);

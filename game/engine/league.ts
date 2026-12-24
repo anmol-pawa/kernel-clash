@@ -59,3 +59,21 @@ export const playerHp = (maxHp: number, fails: number): number => Math.ceil((max
 
 /** Overall League progress, 0..5 foes beaten. */
 export const leagueProgress = (defeated: readonly string[]) => ({ done: [...ELITES, CHAMPION].filter((e) => defeated.includes(e.id)).length, total: ELITES.length + 1 });
+
+/** One Champion victory, as remembered by the Hall of Fame. */
+export interface HallEntry {
+  /** local calendar day, YYYY-MM-DD */
+  day: string;
+  /** starter id of the partner that won */
+  partner: string;
+  evolved: boolean;
+  level: number;
+}
+
+export const HALL_LIMIT = 10;
+
+/** Add a victory, keeping the very first one and the most recent others. */
+export function addHallEntry(hall: readonly HallEntry[], e: HallEntry): HallEntry[] {
+  const next = [...hall, e];
+  return next.length > HALL_LIMIT ? [next[0]!, ...next.slice(1 - HALL_LIMIT)] : next;
+}

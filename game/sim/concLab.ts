@@ -393,6 +393,14 @@ export interface ConcPatch {
   src: string;
 }
 
+/**
+ * The producer/consumer of the "lost-wakeup" fight. `spurious` is on, because
+ * POSIX allows `pthread_cond_wait` to return without a signal.
+ */
+function wakeup(producer: string, wait: string): string {
+  return `spurious\nvar ready = 0\nthread Producer\n${producer}\nthread Consumer\nlock m\n${wait}\nassert ready == 1\nunlock m`;
+}
+
 const LOCK_AB = "thread A\nlock a\nlock b\nunlock b\nunlock a\n";
 
 /**
@@ -405,6 +413,12 @@ export const CONC_PATCHES: Record<string, readonly ConcPatch[]> = {
     { id: "release", label: "B releases b first", src: `${LOCK_AB}thread B\nlock b\nlock a\nunlock b\nunlock a` },
     { id: "one-gate", label: "Only A takes a gate lock first", src: "thread A\nlock g\nlock a\nlock b\nunlock b\nunlock a\nunlock g\nthread B\nlock b\nlock a\nunlock a\nunlock b" },
     { id: "order", label: "B takes a, then b", src: `${LOCK_AB}thread B\nlock a\nlock b\nunlock b\nunlock a` },
+  ],
+  "lost-wakeup": [
+    { id: "as-is", label: "Ship it as it is", src: wakeup("lock m\nready = 1\nsignal c\nunlock m", "cwait c m") },
+    { id: "signal-late", label: "Signal after unlock", src: wakeup("lock m\nready = 1\nunlock m\nsignal c", "cwait c m") },
+    { id: "if", label: "if (!ready) wait", src: wakeup("lock m\nready = 1\nsignal c\nunlock m", "if ready == 1 goto go\ncwait c m\ngo:") },
+    { id: "while", label: "while (!ready) wait", src: wakeup("lock m\nready = 1\nsignal c\nunlock m", "again:\nif ready == 1 goto go\ncwait c m\ngoto again\ngo:") },
   ],
 };
 

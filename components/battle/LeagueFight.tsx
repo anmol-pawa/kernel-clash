@@ -5,7 +5,7 @@ import { pixel } from "@/app/fonts";
 import { GanttChart } from "@/components/lesson/Gantt";
 import { HpBox, MessageBox, MoveInfo } from "@/components/ui/kit";
 import { AlgoPicker, Gantt, MetricsTable } from "@/components/world/SchedLab";
-import { ELITES, type Elite } from "@/content/league";
+import { ALL_FOES, CHAMPION, type Elite } from "@/content/league";
 import { leagueCards, leagueSnippet } from "@/content/leagueCards";
 import { isEvolved, starterById, starterFighter, starterMaxHp } from "@/content/starters";
 import { sfx } from "@/game/audio/synth";
@@ -20,8 +20,9 @@ import { J_CHALLENGES, checkJChallenge, type JMode } from "@/game/sim/journalLab
 import { gradeVmChallenge, VM_CHALLENGES, type VmPolicy } from "@/game/sim/vmLab";
 import { CHALLENGES, gradeChallenge, runAlgo, type AlgoConfig } from "@/game/sim/schedLab";
 import { ELITE_ART, partnerArt } from "@/game/sprites/index";
+import { dayKey } from "@/game/engine/daily";
 import type { CreatureArt } from "@/lib/creature";
-import { getSave, recordAnswer, saveLeagueWin, saveXp, useSave, xpOf } from "@/lib/save";
+import { getSave, recordAnswer, saveHallEntry, saveLeagueWin, saveXp, useSave, xpOf } from "@/lib/save";
 import { useTypewriter } from "@/lib/typewriter";
 import { AnswerPanel, type Reveal } from "./AnswerPanel";
 import { END_BUTTON } from "./Battle";
@@ -35,12 +36,14 @@ const prefersReducedMotion = () => window.matchMedia("(prefers-reduced-motion: r
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 const ELITE_LEVEL = 18;
-/** how each elite hits back, and which gym's backdrop it fights in */
+const CHAMPION_LEVEL = 22;
+/** how each foe hits back, and which gym's backdrop it fights in */
 const STYLE: Record<string, { attack: MoveType; scene: string }> = {
   scheduler: { attack: "scheduler", scene: "scheduling" },
   memory: { attack: "memory", scene: "memory" },
   concurrency: { attack: "sync", scene: "sync" },
   storage: { attack: "io", scene: "storage" },
+  champion: { attack: "process", scene: "interview" },
 };
 
 /** Gate for a League fight: needs a partner and every badge. */
@@ -48,7 +51,7 @@ export function LeagueFight({ foeId }: { foeId: string }) {
   const save = useSave();
   // the save lives in localStorage, so wait for the client before deciding
   const hydrated = useSyncExternalStore(noSub, () => true, () => false);
-  const foe = ELITES.find((e) => e.id === foeId)!;
+  const foe = ALL_FOES.find((e) => e.id === foeId)!;
   if (!hydrated) return <main className="h-dvh bg-[#100e24]" />;
   if (!save.starter) return <NoStarter />;
   if (foeState(foe.id, save.league, save.badges) === "locked")
@@ -56,7 +59,7 @@ export function LeagueFight({ foeId }: { foeId: string }) {
       <main className="flex h-dvh items-center justify-center bg-[#100e24] p-4">
         <div className="msg-box flex max-w-sm flex-col gap-3 p-4 text-center" data-testid="league-locked">
           <p className="font-pixel text-[11px] leading-5">THE LEAGUE IS LOCKED</p>
-          <p className="text-[15px]">Earn all the gym badges before you challenge an elite.</p>
+          <p className="text-[15px]">{foe.id === CHAMPION.id ? "Earn all the gym badges and beat all four elites before you face the Champion." : "Earn all the gym badges before you challenge an elite."}</p>
           <Link href="/map" className={END_BUTTON}>
             ◀ BACK TO MAP
           </Link>
@@ -82,6 +85,8 @@ function Fight({ foe }: { foe: Elite }) {
     return { id: starter.id, xp, art: partnerArt(starter, evolved), fighter: starterFighter(starter, xp, evolved), maxHp: starterMaxHp(starter, levelFor(xp), evolved) };
   });
   const phases = foe.phases.length;
+  const champion = foe.id === CHAMPION.id;
+  const foeLevel = champion ? CHAMPION_LEVEL : ELITE_LEVEL;
   const host = useRef<HTMLDivElement>(null);
   const stage = useRef<CreatureStage | null>(null);
   const reduced = useSyncExternalStore(noSub, prefersReducedMotion, () => false);
@@ -232,11 +237,15 @@ function Fight({ foe }: { foe: Elite }) {
       sfx.victory();
       // save first, so leaving during the lines below keeps the win
       saveLeagueWin(foe.id);
-      const gain = xpYield(ELITE_LEVEL, true);
+      const gain = xpYield(foeLevel, true);
       saveXp(me.id, me.xp + gain);
+      if (champion) {
+        const { evolved } = getSave();
+        saveHallEntry({ day: dayKey(new Date()), partner: me.id, evolved: evolved.includes(me.id), level: levelFor(me.xp + gain) });
+      }
       await say(`${F} was defeated! ${P} gained ${gain} XP!`);
       await pause();
-      await say(`You beat the ${foe.name}!`);
+      await say(champion ? "You beat the Champion! The league is yours." : `You beat the ${foe.name}!`);
       setTurn({ kind: "over", won: true });
     } else if (after.status === "lost") {
       await st?.faint("player");
@@ -353,7 +362,7 @@ function Fight({ foe }: { foe: Elite }) {
       <div className="relative min-h-0 flex-1">
         <h1 className="sr-only">{`League fight: ${P} versus ${foe.name}`}</h1>
         <div ref={host} className="absolute inset-0" role="img" aria-label={`Battle scene: ${P} facing ${F}`} data-testid="stage" />
-        <HpBox name={art.name} level={ELITE_LEVEL} hp={hp.foe} maxHp={foeHp(phases, 0)} className="absolute left-3 top-[max(0.75rem,env(safe-area-inset-top))] w-44 land:left-2 land:top-2 land:w-44 sm:left-6 sm:w-60 land:sm:w-44" />
+        <HpBox name={art.name} level={foeLevel} hp={hp.foe} maxHp={foeHp(phases, 0)} className={`absolute left-3 top-[max(0.75rem,env(safe-area-inset-top))] land:left-2 land:top-2 sm:left-6 sm:w-60 ${champion ? "w-52 land:w-52 land:sm:w-52" : "w-44 land:w-44 land:sm:w-44"}`} />
         <span className="gb-box absolute right-3 top-[max(0.75rem,env(safe-area-inset-top))] px-2 py-1 font-pixel text-[8px]" data-testid="round">
           ROUND {Math.min(phaseNo + 1, phases)}/{phases}
         </span>
@@ -376,6 +385,11 @@ function Fight({ foe }: { foe: Elite }) {
                 <button type="button" onClick={() => location.reload()} className={END_BUTTON}>
                   ▶ TRY AGAIN
                 </button>
+              )}
+              {turn.won && champion && (
+                <Link href="/league/hall" className={END_BUTTON} data-testid="to-hall">
+                  ▶ HALL OF FAME
+                </Link>
               )}
               <Link href="/league" className={END_BUTTON} data-testid="to-league">
                 ▶ THE LEAGUE

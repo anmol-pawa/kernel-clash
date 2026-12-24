@@ -1190,3 +1190,13 @@ Each hourly routine run appends an entry: date (IST), task, what changed, how it
 - Verified: lint, typecheck, `npm test` (86 files, 1322 tests), `build:pages`. Playwright on the static export at desktop, iPhone 14 portrait and landscape: hub, cards, a failed lab, the retry, a passed lab, the code round, the win and the saved state, plus `/dev/sprites`; no console errors, 404s or horizontal overflow; screenshots reviewed (cards answered through the panel's callback; losing screen not walked).
 - Next: 10.4f, the Champion, credits and Hall of Fame (the Champion needs art, `CONC_PATCHES["lost-wakeup"]`, and a run through its five phases).
 
+
+## 2026-12-25: 10.4f Champion, credits and Hall of Fame (run 175)
+- Lock taken; no stale branches. 10.3 stays blocked (no C++ judge reachable from this session). This completes 10.4, the League.
+- Added `game/sprites/recursphinx.ts`: Recursphinx, a stone sphinx with a striped headdress, a processor-die crown, a sphinx-in-a-sphinx amulet and a question-mark tail (96×96 front and back, idle 4f, attack 3f with wings fanned, hurt 2f; faint and evolve are the stage's effects).
+- `/league/champion` plays all five phases: 8 cards, the lock-order code round, the lost-wakeup lab, 8 more cards, the relaxed-publish code round. The lab offers four fixes, with POSIX spurious wakeups on; tests prove only the `while` loop passes, and that without spurious wakeups the unguarded wait deadlocks while `if` would look correct.
+- New `/league/hall`: ending text, winning partner, the five foes, badges, a victory list (first win plus the latest, 10 at most) and credits. Linked from the win screen and the League hub. Old saves get an empty `hall`.
+- Fixed the map's badge counter reading `/9` with twelve gyms.
+- Verified: lint, typecheck, `npm test` (86 files, 1327 tests), `build:pages`. Playwright on the static export at desktop, iPhone 14 portrait and landscape: locked hall, hub, the full fight including a failed lab and the retry, the win, the hall, the saved state, map and `/dev/sprites`; no console errors, 404s or horizontal overflow; screenshots reviewed (cards answered through the panel's callback; losing screen not walked).
+- Known gaps: the League creatures are not in the Kerneldex; in phone landscape a long partner name (Threadrake) is truncated in its HP box, and the lab needs a scroll inside the panel on phones.
+- Next: 10.5, the interview difficulty toggle for gym rematches.
