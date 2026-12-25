@@ -14,6 +14,7 @@ import { getSave, markCaught, markSeen, recordAnswer } from "@/lib/save";
 import { useTypewriter } from "@/lib/typewriter";
 import { GanttChart } from "@/components/lesson/Gantt";
 import { AnswerPanel, type Reveal } from "./AnswerPanel";
+import type { RunResult } from "@/game/engine/rematch";
 
 const noSub = () => () => {};
 const prefersReducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -47,10 +48,16 @@ export interface BattleProps {
   overlay?: ReactNode;
   /** gym id whose battle backdrop to paint (kernel city when absent) */
   scene?: string;
+  /** interview difficulty: a clock per question, no hints, explanations saved for afterwards */
+  interview?: {
+    limit: (q: Question) => number;
+    /** called once when the run ends; the returned line is said aloud */
+    onDone: (run: RunResult) => string | null;
+  };
 }
 
 /** A question battle: the player's creature vs one foe, one OS question per turn. */
-export function Battle({ player, foe, questions: given, dueFirst: due, lines, onVictory, endActions, overlay, scene }: BattleProps) {
+export function Battle({ player, foe, questions: given, dueFirst: due, lines, onVictory, endActions, overlay, scene, interview }: BattleProps) {
   const host = useRef<HTMLDivElement>(null);
   // fixed at mount: generated questions must not change when a win saves XP
   const [questions] = useState(() => (due ? dueFirst(given, getSave().leitner, Date.now()) : given));
@@ -74,6 +81,10 @@ export function Battle({ player, foe, questions: given, dueFirst: due, lines, on
   const typed = useRef<(() => void) | null>(null);
   const tapped = useRef<(() => void) | null>(null);
   const q = questions[s.turn % questions.length];
+  // interview mode: answering time so far and what was missed
+  const run = useRef({ ms: 0, correct: 0, total: 0, missed: [] as RunResult["missed"] });
+  const [left, setLeft] = useState<number | null>(null);
+  const timeUp = useRef<() => void>(() => {});
   const tw = useTypewriter(msg.text, { instant: reduced, onTick: sfx.blip });
   const P = player.fighter.name.toUpperCase();
 
@@ -150,13 +161,43 @@ export function Battle({ player, foe, questions: given, dueFirst: due, lines, on
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [reduced]);
 
-  async function answer(r: Response) {
+  const ticking = !!interview && !busy && s.phase === "ask";
+  useEffect(() => {
+    if (!ticking) return;
+    const limit = interview!.limit(q);
+    const tick = () => {
+      const rest = limit - (clock() - askedAt.current) / 1000;
+      setLeft(Math.max(0, Math.ceil(rest)));
+      if (rest <= 0) timeUp.current();
+    };
+    tick();
+    const id = window.setInterval(tick, 200);
+    return () => window.clearInterval(id);
+    // restart only when a new question opens
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [ticking, s.turn]);
+  useEffect(() => {
+    timeUp.current = () => void answer(null);
+  });
+
+  /** `r` is null when the interview clock ran out. */
+  async function answer(r: Response | null) {
     if (busy || s.phase !== "ask") return;
     setBusy(true);
-    const correct = grade(q, r);
+    let seconds = Math.max(0, (clock() - askedAt.current) / 1000);
+    // a tap that lands after the limit is late, even before the clock's next tick
+    const timedOut = !!interview && (r === null || seconds > interview.limit(q));
+    if (interview) seconds = Math.min(seconds, interview.limit(q));
+    const correct = !timedOut && r !== null && grade(q, r);
     recordAnswer(cardKey(q), correct);
-    setReveal({ response: r, correct });
-    const seconds = Math.max(0, (clock() - askedAt.current) / 1000);
+    // interview mode marks nothing until the debrief
+    if (!interview && r) setReveal({ response: r, correct });
+    if (interview) {
+      run.current.ms += Math.round(seconds * 1000);
+      run.current.total += 1;
+      if (correct) run.current.correct += 1;
+      else run.current.missed.push({ q, timedOut });
+    }
     const act = { type: "answer", correct, power: q.move.power, seconds, moveType: q.move.type, counterType: foe.attack } as const;
     const next = reducer(s, act);
     dispatch(act);
@@ -167,7 +208,7 @@ export function Battle({ player, foe, questions: given, dueFirst: due, lines, on
       await Promise.all([say(`${P} used ${q.move.name.toUpperCase()}!`), st?.attack("player", q.move.type, last.damage, last.crit).then(() => sfx.hit(last.crit))]);
       setShown((v) => ({ ...v, foe: next.foe.hp }));
       if (last.crit) await say("A critical hit!").then(() => wait(600));
-      const eff = effectMessage(q.move.type, s.foe.type);
+      const eff = interview ? null : effectMessage(q.move.type, s.foe.type);
       if (eff) {
         const why = superReason(q.move.type, s.foe.type);
         await say(why ? `${eff} ${why}` : eff);
@@ -175,29 +216,37 @@ export function Battle({ player, foe, questions: given, dueFirst: due, lines, on
       }
     } else {
       sfx.miss();
-      await say(lines.counter);
+      await say(timedOut ? `Time's up! ${s.foe.name.toUpperCase()} strikes!` : lines.counter);
       await st?.attack("foe", foe.attack, last.damage, false);
       sfx.hurt();
       setShown((v) => ({ ...v, player: next.player.hp }));
-      const eff = effectMessage(foe.attack, s.player.type);
+      const eff = interview ? null : effectMessage(foe.attack, s.player.type);
       if (eff) await say(eff).then(() => wait(600));
     }
     // the menu shows an MCQ's right answer; other kinds state it
-    const correction = correct ? null : correctionText(q);
-    if (correction) {
-      await say(correction);
+    if (!interview) {
+      const correction = correct ? null : correctionText(q);
+      if (correction) {
+        await say(correction);
+        await pause();
+      }
+      setExplaining(true);
+      await say(q.explain);
       await pause();
+      setExplaining(false);
     }
-    setExplaining(true);
-    await say(q.explain);
-    await pause();
-    setExplaining(false);
     const after = reducer(next, { type: "next" });
+    // record the run before the closing lines, so leaving during them keeps it
+    const note = interview && (after.phase === "victory" || after.phase === "defeat") ? interview.onDone({ ...run.current, won: after.phase === "victory" }) : null;
     if (after.phase === "victory") {
       await st?.faint("foe");
       sfx.victory();
       await say(lines.fainted);
       await pause();
+      if (note) {
+        await say(note);
+        await pause();
+      }
       const gain = xpYield(foe.fighter.level, foe.art.boss);
       const total = xp + gain;
       // save first, so leaving during the lines below keeps the XP
@@ -243,6 +292,10 @@ export function Battle({ player, foe, questions: given, dueFirst: due, lines, on
       if (after.player.hp <= 0) await st?.faint("player");
       sfx.defeat();
       await say(after.player.hp <= 0 ? `${P} fainted…` : lines.fled);
+      if (note) {
+        await pause();
+        await say(note);
+      }
     } else {
       setMsg((m) => ({ text: questions[after.turn % questions.length].prompt, id: m.id + 1 }));
       askedAt.current = clock();
@@ -269,6 +322,17 @@ export function Battle({ player, foe, questions: given, dueFirst: due, lines, on
             <GanttChart gantt={chart} />
           </div>
         )}
+        {interview && left !== null && !over && (
+          <div
+            className={`gb-box absolute right-3 top-[max(0.75rem,env(safe-area-inset-top))] flex items-center gap-1.5 px-2 py-1.5 font-pixel text-[11px] tabular-nums land:right-2 land:top-2 ${left <= 10 ? "!bg-[#fecaca]" : ""}`}
+            role="timer"
+            aria-label={`${left} seconds left`}
+            data-testid="timer"
+          >
+            <span className="text-[8px]">TIME</span>
+            {left}
+          </div>
+        )}
         {overlay}
       </div>
 
@@ -283,7 +347,7 @@ export function Battle({ player, foe, questions: given, dueFirst: due, lines, on
             </div>
           ) : (
             <div className="flex flex-col gap-1.5">
-              <MoveInfo {...q.move} effect={effectiveness(q.move.type, s.foe.type)} />
+              <MoveInfo {...q.move} effect={interview ? 1 : effectiveness(q.move.type, s.foe.type)} />
               <AnswerPanel key={s.turn} q={q} disabled={busy || s.phase !== "ask"} reveal={reveal} onSubmit={answer} />
             </div>
           )}

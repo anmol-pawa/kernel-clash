@@ -3,21 +3,29 @@ import Link from "next/link";
 import { useState, useSyncExternalStore } from "react";
 import { PixelSprite } from "@/components/ui/PixelSprite";
 import { GYMS } from "@/content/gyms";
-import { gymBattleQuestions } from "@/content/pools";
+import { gymBattleQuestions, interviewBattleQuestions } from "@/content/pools";
+import { formatTime, timeLimit, type RunResult } from "@/game/engine/rematch";
 import { isEvolved, shouldEvolve, starterById, starterFighter, starterLevel, starterMaxHp } from "@/content/starters";
 import { sfx } from "@/game/audio/synth";
 import { bossFighter } from "@/game/world/gymBattle";
 import { earnBadge, gymFlow, nextGym } from "@/game/world/progress";
 import { BOSSES, EVOLVED_ART, partnerArt } from "@/game/sprites/index";
 import { BADGES } from "@/game/sprites/overworld";
-import { getSave, saveEvolved, saveXp, updateSave, useSave, xpOf } from "@/lib/save";
+import { getSave, saveBestTime, saveEvolved, saveXp, updateSave, useSave, xpOf } from "@/lib/save";
 import { Battle, END_BUTTON, type Script } from "./Battle";
 import { BossGated, GymLocked, NoStarter } from "./GymGates";
+import { Debrief, RematchChoice } from "./Rematch";
 
 const noSub = () => () => {};
 
 /** A gym's boss battle. Winning earns the gym's badge and opens the next gym. */
 export function GymBattle({ gymId }: { gymId: string }) {
+  // a gym already beaten when the page opened offers the difficulty choice;
+  // winning the first time mid-battle must not (so this is read once)
+  const [rematch] = useState(() => typeof window !== "undefined" && getSave().badges.includes(gymId));
+  const [mode, setMode] = useState<"normal" | "interview" | null>(null);
+  const [result, setResult] = useState<{ run: RunResult; best: boolean } | null>(null);
+  const [debrief, setDebrief] = useState(false);
   const gym = GYMS.find((g) => g.id === gymId)!;
   const save = useSave();
   // the save lives in localStorage, so wait for the client before deciding
@@ -41,6 +49,26 @@ export function GymBattle({ gymId }: { gymId: string }) {
 
   if (entry === "locked") return <GymLocked gym={gym} />;
   if (!flow!.bossReady) return <BossGated gym={gym} flow={flow!} />;
+
+  if (rematch && !mode) return <RematchChoice gym={gym} best={save.bestTimes[gym.id]} onPick={setMode} />;
+  const hard = mode === "interview";
+  const seed = Math.floor(startedAt / 1000);
+
+  /** Store a finished interview run and return the line to announce it. */
+  function onDone(run: RunResult) {
+    const best = run.won && saveBestTime(gym.id, run);
+    setResult({ run, best });
+    const time = formatTime(run.ms);
+    if (!run.won) return `${run.correct}/${run.total} right in ${time}. Check the debrief.`;
+    return `${run.correct}/${run.total} right in ${time}.${best ? " NEW BEST TIME!" : ""}`;
+  }
+
+  const debriefButton =
+    result && result.run.missed.length > 0 ? (
+      <button type="button" onClick={() => setDebrief(true)} className={END_BUTTON} data-testid="open-debrief">
+        DEBRIEF ({result.run.missed.length})
+      </button>
+    ) : null;
 
   async function onVictory(script: Script) {
     const { say } = script;
@@ -89,7 +117,9 @@ export function GymBattle({ gymId }: { gymId: string }) {
   }
 
   return (
+    <>
     <Battle
+      interview={hard ? { limit: timeLimit, onDone } : undefined}
       player={{
         art: partnerArt(starter, evolved),
         fighter: starterFighter(starter, partnerXp, evolved),
@@ -98,7 +128,7 @@ export function GymBattle({ gymId }: { gymId: string }) {
         onXp: (total) => saveXp(starter.id, total),
       }}
       foe={{ art: BOSSES[gym.id], fighter: bossFighter(gym), attack: gym.type }}
-      questions={gymBattleQuestions(gym.id, Math.floor(startedAt / 1000), save.leitner, startedAt)}
+      questions={hard ? interviewBattleQuestions(gym.id, seed, save.leitner) : gymBattleQuestions(gym.id, seed, save.leitner, startedAt)}
       lines={{
         appear: `GYM BOSS ${B} blocks the way!`,
         counter: `Wrong! ${B} strikes back!`,
@@ -120,11 +150,15 @@ export function GymBattle({ gymId }: { gymId: string }) {
       }
       endActions={(won) =>
         won ? (
-          <Link href="/map" className={`${END_BUTTON} bg-[#ffe27a]!`} data-testid="to-map">
-            {unlocked ? "▶ ONWARD (MAP)" : "▶ BACK TO MAP"}
-          </Link>
+          <>
+            {debriefButton}
+            <Link href="/map" className={`${END_BUTTON} bg-[#ffe27a]!`} data-testid="to-map">
+              {unlocked ? "▶ ONWARD (MAP)" : "▶ BACK TO MAP"}
+            </Link>
+          </>
         ) : (
           <>
+            {debriefButton}
             <button type="button" onClick={() => location.reload()} className={END_BUTTON}>
               ▶ TRY AGAIN
             </button>
@@ -135,5 +169,7 @@ export function GymBattle({ gymId }: { gymId: string }) {
         )
       }
     />
+    {debrief && result && <Debrief run={result.run} onClose={() => setDebrief(false)} />}
+    </>
   );
 }
