@@ -1200,3 +1200,12 @@ Each hourly routine run appends an entry: date (IST), task, what changed, how it
 - Verified: lint, typecheck, `npm test` (86 files, 1327 tests), `build:pages`. Playwright on the static export at desktop, iPhone 14 portrait and landscape: locked hall, hub, the full fight including a failed lab and the retry, the win, the hall, the saved state, map and `/dev/sprites`; no console errors, 404s or horizontal overflow; screenshots reviewed (cards answered through the panel's callback; losing screen not walked).
 - Known gaps: the League creatures are not in the Kerneldex; in phone landscape a long partner name (Threadrake) is truncated in its HP box, and the lab needs a scroll inside the panel on phones.
 - Next: 10.5, the interview difficulty toggle for gym rematches.
+
+## 2026-12-25: 10.5 interview-difficulty gym rematches (run 176)
+- Lock taken; no unmerged branches. 10.3 stays blocked (no C++ judge: Algo Clash is outside this session's repository access).
+- A beaten gym now opens on a choice: NORMAL rematch (as before) or INTERVIEW. Interview mode has a countdown per question by kind (45 s for a one-line MCQ up to 150 s for Gantt and incident questions; running out counts as wrong), no type-effect hints, no marking or explanation during the fight, and a DEBRIEF of every miss with the answer and why.
+- "Hidden variants": never the gym's six showcase boss questions; three generated problems with fresh seeds and three authored ones, never-answered first (`interviewBattleQuestions`). The authored ones come from the same pool as normal battles, so a veteran will have seen some.
+- Best time per gym (total answering time of a won run, then most right) in `save.bestTimes`; old saves get `{}`.
+- Verified: lint, typecheck, `npm test` (87 files, 1356 tests, including a slow perfect run beating every boss for every starter over 60 seeds), `build:pages`. Playwright on the static export at desktop, iPhone 14 portrait and landscape: choice screen, a time-out (by advancing the page clock), a lost run, debrief, normal rematch without a timer; no console errors or horizontal overflow; screenshots reviewed. A winning run was played on iPhone 14 portrait and the best time persisted across a reload.
+- Known gaps: the debrief does not redraw the tables, threads or command outputs of Gantt, banker, interleave and incident questions; in phone landscape a six-option question needs a scroll to reach CONFIRM.
+- Next: 10.6, trainer card and achievements (best times are ready to show there).

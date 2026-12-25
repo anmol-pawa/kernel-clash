@@ -15,6 +15,7 @@ import { NO_DAILY, finishDaily, isDayKey, DAILY_LENGTH, type DailyState } from "
 import { addHallEntry, HALL_LIMIT, type HallEntry } from "@/game/engine/league";
 import { parseDeck, review, type Deck } from "@/game/engine/leitner";
 import { TRAINER_BATTLES } from "@/game/world/gymBattle";
+import { beatsBest, type BestTime } from "@/game/engine/rematch";
 
 export interface SaveData {
   version: 1;
@@ -48,6 +49,8 @@ export interface SaveData {
   league: string[];
   /** Champion victories, oldest first */
   hall: HallEntry[];
+  /** best interview-rematch win per gym id */
+  bestTimes: Record<string, BestTime>;
 }
 
 export interface InterviewBest {
@@ -59,7 +62,7 @@ export interface InterviewBest {
 
 const KEY = "kernel-clash-save-v1";
 
-export const DEFAULT_SAVE: SaveData = { version: 1, badges: [], lastGym: null, starter: null, xp: {}, evolved: [], seen: [], caught: [], leitner: {}, lessons: [], trainers: {}, interviewBest: null, daily: NO_DAILY, chains: {}, league: [], hall: [] };
+export const DEFAULT_SAVE: SaveData = { version: 1, badges: [], lastGym: null, starter: null, xp: {}, evolved: [], seen: [], caught: [], leitner: {}, lessons: [], trainers: {}, interviewBest: null, daily: NO_DAILY, chains: {}, league: [], hall: [], bestTimes: {} };
 
 let cache: SaveData | null = null;
 const listeners = new Set<() => void>();
@@ -123,6 +126,19 @@ function parseHall(v: unknown): HallEntry[] {
   return v.filter(ok).slice(0, HALL_LIMIT).map(({ day, partner, evolved, level }) => ({ day, partner, evolved, level }));
 }
 
+function parseBestTimes(v: unknown): Record<string, BestTime> {
+  const out: Record<string, BestTime> = {};
+  if (!v || typeof v !== "object" || Array.isArray(v)) return out;
+  for (const g of GYMS) {
+    const e = (v as Record<string, unknown>)[g.id];
+    if (!e || typeof e !== "object") continue;
+    const { ms, correct, total } = e as Record<string, unknown>;
+    const int = (n: unknown): n is number => typeof n === "number" && Number.isInteger(n) && n >= 0;
+    if (int(ms) && int(correct) && int(total) && ms > 0 && total > 0 && correct <= total) out[g.id] = { ms, correct, total };
+  }
+  return out;
+}
+
 /** Merge stored JSON onto the defaults, dropping anything malformed. */
 export function parseSave(raw: string | null): SaveData {
   if (!raw) return { ...DEFAULT_SAVE };
@@ -145,6 +161,7 @@ export function parseSave(raw: string | null): SaveData {
       chains: parseChains(d.chains),
       league: Array.isArray(d.league) ? [...new Set(d.league.filter((e): e is string => typeof e === "string" && ALL_FOES.some((f) => f.id === e)))] : [],
       hall: parseHall(d.hall),
+      bestTimes: parseBestTimes(d.bestTimes),
     };
   } catch {
     return { ...DEFAULT_SAVE };
@@ -247,6 +264,14 @@ export function saveLeagueWin(id: string): void {
 /** Remember a Champion victory in the Hall of Fame. */
 export function saveHallEntry(e: HallEntry): void {
   updateSave((s) => ({ ...s, hall: addHallEntry(s.hall, e) }));
+}
+
+/** Keep an interview-rematch win if it is the gym's fastest. Returns true for a new best. */
+export function saveBestTime(gymId: string, run: BestTime): boolean {
+  if (!beatsBest(run, getSave().bestTimes[gymId])) return false;
+  const { ms, correct, total } = run;
+  updateSave((s) => ({ ...s, bestTimes: { ...s.bestTimes, [gymId]: { ms, correct, total } } }));
+  return true;
 }
 
 /** Record a finished daily challenge (once per day). Returns true when it counted. */

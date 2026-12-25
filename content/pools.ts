@@ -1,4 +1,4 @@
-import { dueFirst, type Deck } from "@/game/engine/leitner";
+import { cardKey, dueFirst, type Deck } from "@/game/engine/leitner";
 import type { Generator, Question } from "@/game/engine/question";
 import { rng } from "@/lib/rng";
 import { BASICS_GENERATORS } from "./basicsGenerators";
@@ -1119,4 +1119,26 @@ export function gymBattleQuestions(gymId: string, seed: number, deck: Deck, now:
   if (!pool) return dueFirst(GYM_QUESTIONS[gymId] ?? [], deck, now).slice(0, turns);
   const all = [...pool.authored, ...pool.generators.map((g) => g.make(seed))];
   return dueFirst(rng(seed).shuffle(all), deck, now).slice(0, turns);
+}
+
+/** Generated problems in an interview rematch; the rest are authored. */
+export const INTERVIEW_GENERATED = 3;
+
+/**
+ * An interview-difficulty rematch: variants only. Never one of the gym's six
+ * showcase boss questions; half are generated with fresh numbers, half are
+ * authored ones, never-answered first. Leitner due dates are ignored, so it
+ * isn't a replay of what you have been revising.
+ */
+export function interviewBattleQuestions(gymId: string, seed: number, deck: Deck, turns = BATTLE_TURNS): Question[] {
+  const pool = POOLS[gymId];
+  if (!pool) return [];
+  const r = rng(seed);
+  const showcase = new Set((GYM_QUESTIONS[gymId] ?? []).map((q) => q.id));
+  // one per generator where there are enough of them, each from its own seed
+  const gens = r.shuffle([...pool.generators]);
+  const generated = Array.from({ length: INTERVIEW_GENERATED }, (_, i) => gens[i % gens.length].make(seed + 1 + i));
+  const hidden = r.shuffle(pool.authored.filter((q) => !showcase.has(q.id)));
+  const unseenFirst = [...hidden.filter((q) => !deck[cardKey(q)]), ...hidden.filter((q) => deck[cardKey(q)])];
+  return r.shuffle([...generated, ...unseenFirst.slice(0, turns - generated.length)]);
 }
