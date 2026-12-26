@@ -1,4 +1,6 @@
 "use client";
+import { LABS_DONE } from "@/lib/labs";
+import { refreshAchievements } from "@/lib/save";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { sfx } from "@/game/audio/synth";
@@ -7,7 +9,7 @@ import { DIAGS, diagnose, formatCall, gradeStrace, makeQuestion, type DiagId } f
 /** The ten traces, in a fixed order that does not follow the answer list. */
 export const STRACE_ORDER: readonly DiagId[] = ["refused", "enoent", "lockwait", "fsync", "emfile", "idle", "tinyreads", "enomem", "spin", "eacces"];
 
-const KEY = "kc-strace-lab-v1";
+const KEY = LABS_DONE.strace.key;
 
 /** Read a seeded `strace -T` trace and say what is wrong with the process. */
 export function StraceLab() {
@@ -38,6 +40,7 @@ export function StraceLab() {
       const next = [...done, kind];
       setDone(next);
       try { localStorage.setItem(KEY, JSON.stringify(next)); } catch { /* ignore */ }
+      refreshAchievements();
     }
   };
   const go = (i: number) => { setIdx(i); setVariant(0); setPicked(null); };

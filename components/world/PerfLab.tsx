@@ -1,4 +1,6 @@
 "use client";
+import { LABS_DONE } from "@/lib/labs";
+import { refreshAchievements } from "@/lib/save";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { sfx } from "@/game/audio/synth";
@@ -7,7 +9,7 @@ import { PERF_DIAGS, formatIostat, formatPerf, formatThreads, formatTop, formatV
 /** The ten scenarios, in a fixed order that does not follow the answer list. */
 export const PERF_ORDER: readonly PerfId[] = ["disk", "cpu", "cache", "lock", "swap", "onethread", "runq", "idle", "kernel", "steal"];
 
-const KEY = "kc-perf-lab-v1";
+const KEY = LABS_DONE.perf.key;
 
 function Block({ title, lines, testid }: { title: string; lines: string[]; testid: string }) {
   return (
@@ -49,6 +51,7 @@ export function PerfLab() {
       const next = [...done, kind];
       setDone(next);
       try { localStorage.setItem(KEY, JSON.stringify(next)); } catch { /* ignore */ }
+      refreshAchievements();
     }
   };
   const go = (i: number) => { setIdx(i); setVariant(0); setPicked(null); };

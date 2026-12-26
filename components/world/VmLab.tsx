@@ -1,4 +1,6 @@
 "use client";
+import { LABS_DONE } from "@/lib/labs";
+import { refreshAchievements } from "@/lib/save";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { sfx } from "@/game/audio/synth";
@@ -7,7 +9,7 @@ import {
   type Outcome, type VmConfig, type VmPolicy, type VmState, type VmStep,
 } from "@/game/sim/vmLab";
 
-const STORE = "kernel-clash:vm-lab";
+const STORE = LABS_DONE.vm.key;
 const OUTCOMES: Outcome[] = ["tlb-hit", "walk-hit", "fault-free", "fault-evict"];
 const hex = (n: number) => n.toString(16).toUpperCase();
 
@@ -243,6 +245,7 @@ function Challenges() {
     } catch {
       /* ignore */
     }
+    refreshAchievements();
   };
   return (
     <>

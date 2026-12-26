@@ -11,11 +11,14 @@ import { LESSON_IDS } from "@/content/lessons";
 import { GYMS } from "@/content/gyms";
 import { ALL_FOES } from "@/content/league";
 import { START_XP, STARTERS } from "@/content/starters";
-import { NO_DAILY, finishDaily, isDayKey, DAILY_LENGTH, type DailyState } from "@/game/engine/daily";
+import { NO_DAILY, dayKey, finishDaily, isDayKey, DAILY_LENGTH, type DailyState } from "@/game/engine/daily";
 import { addHallEntry, HALL_LIMIT, type HallEntry } from "@/game/engine/league";
 import { parseDeck, review, type Deck } from "@/game/engine/leitner";
 import { TRAINER_BATTLES } from "@/game/world/gymBattle";
 import { beatsBest, type BestTime } from "@/game/engine/rematch";
+import { isAchievementId, unlock } from "@/game/engine/achievements";
+import { labsSolved } from "./labs";
+import { trainerFacts } from "./trainer";
 
 export interface SaveData {
   version: 1;
@@ -51,6 +54,8 @@ export interface SaveData {
   hall: HallEntry[];
   /** best interview-rematch win per gym id */
   bestTimes: Record<string, BestTime>;
+  /** achievement id → the day it was first recorded */
+  achievements: Record<string, string>;
 }
 
 export interface InterviewBest {
@@ -62,7 +67,7 @@ export interface InterviewBest {
 
 const KEY = "kernel-clash-save-v1";
 
-export const DEFAULT_SAVE: SaveData = { version: 1, badges: [], lastGym: null, starter: null, xp: {}, evolved: [], seen: [], caught: [], leitner: {}, lessons: [], trainers: {}, interviewBest: null, daily: NO_DAILY, chains: {}, league: [], hall: [], bestTimes: {} };
+export const DEFAULT_SAVE: SaveData = { version: 1, badges: [], lastGym: null, starter: null, xp: {}, evolved: [], seen: [], caught: [], leitner: {}, lessons: [], trainers: {}, interviewBest: null, daily: NO_DAILY, chains: {}, league: [], hall: [], bestTimes: {}, achievements: {} };
 
 let cache: SaveData | null = null;
 const listeners = new Set<() => void>();
@@ -139,6 +144,11 @@ function parseBestTimes(v: unknown): Record<string, BestTime> {
   return out;
 }
 
+function parseAchievements(v: unknown): Record<string, string> {
+  if (!v || typeof v !== "object" || Array.isArray(v)) return {};
+  return Object.fromEntries(Object.entries(v).filter((e): e is [string, string] => isAchievementId(e[0]) && isDayKey(e[1])));
+}
+
 /** Merge stored JSON onto the defaults, dropping anything malformed. */
 export function parseSave(raw: string | null): SaveData {
   if (!raw) return { ...DEFAULT_SAVE };
@@ -162,6 +172,7 @@ export function parseSave(raw: string | null): SaveData {
       league: Array.isArray(d.league) ? [...new Set(d.league.filter((e): e is string => typeof e === "string" && ALL_FOES.some((f) => f.id === e)))] : [],
       hall: parseHall(d.hall),
       bestTimes: parseBestTimes(d.bestTimes),
+      achievements: parseAchievements(d.achievements),
     };
   } catch {
     return { ...DEFAULT_SAVE };
@@ -183,7 +194,9 @@ export function getSave(): SaveData {
 }
 
 export function updateSave(fn: (s: SaveData) => SaveData) {
-  cache = fn(load());
+  const next = fn(load());
+  const achievements = unlock(next.achievements, trainerFacts(next, labsSolved()), dayKey(new Date()));
+  cache = achievements === next.achievements ? next : { ...next, achievements };
   try {
     localStorage.setItem(KEY, JSON.stringify(cache));
   } catch {
@@ -281,6 +294,11 @@ export function saveDaily(today: string, score: number): boolean {
   if (after === before) return false;
   updateSave((s) => ({ ...s, daily: after }));
   return true;
+}
+
+/** Record anything newly earned (after a lab solve, or on a save from before achievements). */
+export function refreshAchievements(): void {
+  updateSave((s) => s);
 }
 
 export function resetSave() {

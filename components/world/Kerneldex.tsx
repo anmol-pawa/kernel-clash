@@ -8,6 +8,7 @@ import { sfx } from "@/game/audio/synth";
 import { CREATURES } from "@/game/sprites/index";
 import { PLATFORM } from "@/game/sprites/scenery";
 import { useSave } from "@/lib/save";
+import { TrainerCard } from "./TrainerCard";
 
 const SKY = ["#1b1446", "#251a5c", "#33226e", "#4a2c7e", "#6b3a86", "#94508a", "#c46f86"];
 const ART = Object.fromEntries(CREATURES.map((c) => [c.id, c]));
@@ -97,6 +98,7 @@ export function Kerneldex() {
   const save = useSave();
   const hydrated = useSyncExternalStore(noSub, () => true, () => false);
   const [pick, setPick] = useState(KERNELDEX[0].id);
+  const [tab, setTab] = useState<"creatures" | "trainer">("creatures");
   if (!hydrated) return <main className="h-dvh bg-[#100e24]" />;
 
   const counts = dexCounts(save);
@@ -111,6 +113,27 @@ export function Kerneldex() {
         <h1 className="font-pixel text-sm text-[#ffe27a] pixel-shadow">KERNELDEX</h1>
         <span className="w-12" />
       </header>
+      <div className="flex justify-center gap-2" role="group" aria-label="Kerneldex section">
+        {(["creatures", "trainer"] as const).map((t) => (
+          <button
+            key={t}
+            type="button"
+            aria-pressed={tab === t}
+            data-testid={`dex-tab-${t}`}
+            onClick={() => {
+              sfx.click();
+              setTab(t);
+            }}
+            className={`min-h-11 flex-1 rounded-[4px] border-2 border-[#1a1430] px-2 font-pixel text-[9px] sm:max-w-48 ${tab === t ? "bg-[#ffe27a] text-[#1a1430]" : "bg-white text-[#1a1430]"}`}
+          >
+            {t === "creatures" ? "CREATURES" : "TRAINER CARD"}
+          </button>
+        ))}
+      </div>
+      {tab === "trainer" ? (
+        <TrainerCard save={save} />
+      ) : (
+        <>
       <p className="flex justify-center gap-4 font-pixel text-[9px] text-white pixel-shadow" data-testid="dex-counts">
         <span>
           SEEN <span className="text-[#5eead4]">{counts.seen}</span>/{counts.total}
@@ -154,6 +177,8 @@ export function Kerneldex() {
           })}
         </ul>
       </div>
+        </>
+      )}
     </main>
   );
 }

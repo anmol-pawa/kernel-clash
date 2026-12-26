@@ -1,4 +1,6 @@
 "use client";
+import { LABS_DONE } from "@/lib/labs";
+import { refreshAchievements } from "@/lib/save";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { sfx } from "@/game/audio/synth";
@@ -132,7 +134,7 @@ function Predict() {
   );
 }
 
-const KEY = "kc-journal-lab-v1";
+const KEY = LABS_DONE.journal.key;
 
 function Challenges() {
   const [mode, setMode] = useState<JMode>("none");
@@ -156,6 +158,7 @@ function Challenges() {
       const next = [...done, c.id];
       setDone(next);
       try { localStorage.setItem(KEY, JSON.stringify(next)); } catch { /* ignore */ }
+      refreshAchievements();
     }
     sfx.click();
   };
