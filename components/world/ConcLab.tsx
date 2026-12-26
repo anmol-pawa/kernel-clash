@@ -1,10 +1,12 @@
 "use client";
+import { LABS_DONE } from "@/lib/labs";
+import { refreshAchievements } from "@/lib/save";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { sfx } from "@/game/audio/synth";
 import { CONC_CHALLENGES, checkConcChallenge, runConc, verdict } from "@/game/sim/concLab";
 
-const KEY = "kc-conc-lab-v1";
+const KEY = LABS_DONE.conc.key;
 const FREE = CONC_CHALLENGES[0]!.solution;
 
 function Result({ src }: { src: string }) {
@@ -51,6 +53,7 @@ export function ConcLab() {
       const next = [...done, c.id];
       setDone(next);
       try { localStorage.setItem(KEY, JSON.stringify(next)); } catch { /* ignore */ }
+      refreshAchievements();
     }
     sfx.click();
   };

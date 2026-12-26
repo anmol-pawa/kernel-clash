@@ -1,4 +1,6 @@
 "use client";
+import { LABS_DONE } from "@/lib/labs";
+import { refreshAchievements } from "@/lib/save";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { sfx } from "@/game/audio/synth";
@@ -7,7 +9,7 @@ import {
   type Op, type OpResult, type Segment, type Snapshot, type Strategy,
 } from "@/game/sim/allocLab";
 
-const STORE = "kernel-clash:alloc-lab";
+const STORE = LABS_DONE.alloc.key;
 const COLORS: Record<Segment["kind"], string> = { used: "#5b9fe3", free: "#e6efc8", waste: "#e0707f" };
 
 /** The heap as a strip: used blocks, free holes and wasted (rounded-up) space, to scale. */
@@ -162,6 +164,7 @@ function Challenges() {
     } catch {
       /* ignore */
     }
+    refreshAchievements();
   };
   const fmt = (o: Op) => (o.op === "alloc" ? `${o.id}=${o.size}` : `free ${o.id}`);
   return (

@@ -1209,3 +1209,12 @@ Each hourly routine run appends an entry: date (IST), task, what changed, how it
 - Verified: lint, typecheck, `npm test` (87 files, 1356 tests, including a slow perfect run beating every boss for every starter over 60 seeds), `build:pages`. Playwright on the static export at desktop, iPhone 14 portrait and landscape: choice screen, a time-out (by advancing the page clock), a lost run, debrief, normal rematch without a timer; no console errors or horizontal overflow; screenshots reviewed. A winning run was played on iPhone 14 portrait and the best time persisted across a reload.
 - Known gaps: the debrief does not redraw the tables, threads or command outputs of Gantt, banker, interleave and incident questions; in phone landscape a six-option question needs a scroll to reach CONFIRM.
 - Next: 10.6, trainer card and achievements (best times are ready to show there).
+
+## 2026-12-27: 10.6 trainer card and achievements (run 177)
+- Lock taken; no unmerged branches. 10.3 stays blocked (no C++ judge: Algo Clash is outside this session's repository access). Curriculum coverage was not re-audited this run.
+- The Kerneldex has two tabs, CREATURES and TRAINER CARD. The card shows the partner, badge case, Kerneldex, lesson, lab, League, mock and daily records, best rematch times, and 18 achievements with progress bars and pixel medals.
+- Achievements are pure (`game/engine/achievements.ts`), stamped with the day inside `updateSave` and never revoked. Old saves get `{}` and are caught up on first view, so earlier progress carries that view's date.
+- Lab storage keys and totals now live in `lib/labs.ts` (a test ties the totals to the lab catalogs); each lab records achievements on a solve.
+- "Full Index" counts only what one save can record (the other two starter lines cannot be).
+- Verified: lint, typecheck, `npm test` (88 files, 1365 tests), `build:pages`. Playwright on the static export at desktop, iPhone 14 portrait and landscape: fresh save, pre-achievement save, a strace lab solve unlocking "Hands On", the creatures tab; no console errors, HTTP errors or horizontal overflow; screenshots reviewed.
+- Next: 10.7, synthesised music per gym and an SFX audit.

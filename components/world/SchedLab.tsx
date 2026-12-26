@@ -1,4 +1,6 @@
 "use client";
+import { LABS_DONE } from "@/lib/labs";
+import { refreshAchievements } from "@/lib/save";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { sfx } from "@/game/audio/synth";
@@ -6,7 +8,7 @@ import { ALGOS, CHALLENGES, MAX_JOBS, gradeChallenge, metrics, runAlgo, sanitize
 import type { Schedule } from "@/game/sim/scheduling";
 
 const TINTS = ["#e8566b", "#f08a3c", "#ffd34e", "#7ad66b", "#5eead4", "#8fb4ff"];
-const STORE = "kernel-clash:sched-lab";
+const STORE = LABS_DONE.sched.key;
 const DEFAULT_JOBS: LabJob[] = [
   { name: "P1", arrival: 0, burst: 8, priority: 3 },
   { name: "P2", arrival: 1, burst: 4, priority: 1 },
@@ -177,6 +179,7 @@ export function SchedLab() {
         } catch {
           /* ignore */
         }
+        refreshAchievements();
       }
     }
   };

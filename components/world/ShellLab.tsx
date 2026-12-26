@@ -1,4 +1,6 @@
 "use client";
+import { LABS_DONE } from "@/lib/labs";
+import { refreshAchievements } from "@/lib/save";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { sfx } from "@/game/audio/synth";
@@ -95,7 +97,7 @@ function Predict() {
   );
 }
 
-const KEY = "kc-shell-lab-v1";
+const KEY = LABS_DONE.shell.key;
 
 function Fix() {
   const [done, setDone] = useState<string[]>([]);
@@ -117,6 +119,7 @@ function Fix() {
       const next = [...done, c.id];
       setDone(next);
       try { localStorage.setItem(KEY, JSON.stringify(next)); } catch { /* ignore */ }
+      refreshAchievements();
     }
     sfx.click();
   };
