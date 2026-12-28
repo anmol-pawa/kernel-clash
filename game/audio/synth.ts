@@ -1,47 +1,51 @@
 "use client";
 /**
  * All sound is synthesized with the Web Audio API — no audio files, no
- * licensing. The context starts on the first user gesture (browser policy).
+ * licensing. The context is created on the first user gesture (browser
+ * policy); effects and music each respect their own saved toggle.
+ *
+ * iPhone (as of December 2026): where `navigator.audioSession` exists (Safari
+ * 16.4+) the session is marked "ambient", so the ring/silent switch silences
+ * the game and other apps' audio keeps playing.
  */
 import type { MoveType } from "@/game/engine/types";
+import { getAudio, onAudioChange } from "./settings";
+import { midiHz, stepNotes, stepSeconds, TRACKS, type Note, type TrackId } from "./tracks";
 
 let ctx: AudioContext | null = null;
 let master: GainNode | null = null;
-let musicGain: GainNode | null = null;
-let volume = 0.6;
-let musicOn = true;
-let musicTimer: ReturnType<typeof setInterval> | null = null;
 let noiseBuf: AudioBuffer | null = null;
+/** the tune a screen asked for; it sounds only while music is on */
+let wanted: TrackId | null = null;
+let playing: { id: TrackId; out: GainNode; timer: ReturnType<typeof setInterval> } | null = null;
 
 function ac(): AudioContext | null {
   if (typeof window === "undefined") return null;
   if (!ctx) {
-    const C = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+    const C = window.AudioContext || (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
     if (!C) return null;
+    const session = (navigator as unknown as { audioSession?: { type: string } }).audioSession;
+    if (session) session.type = "ambient";
     ctx = new C();
     master = ctx.createGain();
-    master.gain.value = volume;
+    master.gain.value = 0.6;
     master.connect(ctx.destination);
-    musicGain = ctx.createGain();
-    musicGain.gain.value = 0.22;
-    musicGain.connect(master);
     noiseBuf = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate);
     const d = noiseBuf.getChannelData(0);
     for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
   }
-  if (ctx.state === "suspended") void ctx.resume();
+  // "suspended" before a gesture; iOS also reports "interrupted" after a call
+  if (ctx.state !== "running" && ctx.state !== "closed") void ctx.resume();
   return ctx;
 }
 
-export function setVolume(v: number) {
-  volume = v;
-  if (master) master.gain.value = v;
-}
+/** The context for a sound effect: none when effects are off. */
+const fx = () => (getAudio().sfx ? ac() : null);
 
-function tone(freq: number, dur: number, o: { type?: OscillatorType; gain?: number; slide?: number; delay?: number; dest?: AudioNode } = {}) {
-  const c = ac();
+function tone(freq: number, dur: number, o: { type?: OscillatorType; gain?: number; slide?: number; delay?: number; at?: number; dest?: AudioNode } = {}) {
+  const c = o.dest ? ctx : fx();
   if (!c || !master) return;
-  const t0 = c.currentTime + (o.delay ?? 0);
+  const t0 = o.at ?? c.currentTime + (o.delay ?? 0);
   const osc = c.createOscillator();
   const g = c.createGain();
   osc.type = o.type ?? "sine";
@@ -55,10 +59,10 @@ function tone(freq: number, dur: number, o: { type?: OscillatorType; gain?: numb
   osc.stop(t0 + dur + 0.05);
 }
 
-function noise(dur: number, o: { gain?: number; freq?: number; q?: number; delay?: number; sweep?: number } = {}) {
-  const c = ac();
+function noise(dur: number, o: { gain?: number; freq?: number; q?: number; delay?: number; sweep?: number; at?: number; dest?: AudioNode } = {}) {
+  const c = o.dest ? ctx : fx();
   if (!c || !master || !noiseBuf) return;
-  const t0 = c.currentTime + (o.delay ?? 0);
+  const t0 = o.at ?? c.currentTime + (o.delay ?? 0);
   const src = c.createBufferSource();
   src.buffer = noiseBuf;
   const f = c.createBiquadFilter();
@@ -69,15 +73,12 @@ function noise(dur: number, o: { gain?: number; freq?: number; q?: number; delay
   const g = c.createGain();
   g.gain.setValueAtTime(o.gain ?? 0.3, t0);
   g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
-  src.connect(f).connect(g).connect(master);
+  src.connect(f).connect(g).connect(o.dest ?? master);
   src.start(t0);
   src.stop(t0 + dur + 0.05);
 }
 
 export const sfx = {
-  unlock() {
-    ac();
-  },
   click() {
     tone(880, 0.06, { type: "square", gain: 0.05 });
   },
@@ -87,12 +88,6 @@ export const sfx = {
   },
   levelUp() {
     [659, 784, 988, 1319].forEach((f, i) => tone(f, 0.18, { type: "square", gain: 0.06, delay: i * 0.08 }));
-  },
-  hover() {
-    tone(1400, 0.03, { type: "sine", gain: 0.025 });
-  },
-  card() {
-    tone(660, 0.08, { type: "triangle", gain: 0.08, slide: 1.5 });
   },
   charge() {
     tone(180, 0.6, { type: "sawtooth", gain: 0.05, slide: 4 });
@@ -129,40 +124,113 @@ export const sfx = {
   defeat() {
     [392, 330, 262, 196].forEach((f, i) => tone(f, 0.5, { type: "sawtooth", gain: 0.06, delay: i * 0.2 }));
   },
+  /** A new Kerneldex entry. */
   unlockDex() {
     tone(1318, 0.15, { type: "sine", gain: 0.08 });
     tone(1760, 0.3, { type: "sine", gain: 0.08, delay: 0.1 });
   },
+  /** A creature sinking off the field. */
+  faint() {
+    tone(440, 0.6, { type: "square", gain: 0.07, slide: 0.2 });
+    noise(0.4, { gain: 0.12, freq: 500, sweep: 80, delay: 0.15 });
+  },
+  /** A gym badge is awarded. */
+  badge() {
+    [523, 523, 523, 698, 880].forEach((f, i) => tone(f, i === 4 ? 0.6 : 0.14, { type: "square", gain: 0.07, delay: i * 0.11 }));
+    tone(1760, 0.7, { type: "triangle", gain: 0.05, delay: 0.5 });
+  },
+  /** A lab challenge is cleared. */
+  solve() {
+    [784, 1047, 1319].forEach((f, i) => tone(f, 0.22, { type: "triangle", gain: 0.1, delay: i * 0.07 }));
+  },
 };
 
-/** Minimal step sequencer: bass + arpeggio in a minor key, tempo by intensity. */
-export function startMusic(root = 110, bpm = 112) {
-  stopMusic();
-  if (!musicOn) return;
+/** How far ahead (seconds) music notes are handed to the audio clock, and how often. */
+const LOOKAHEAD = 0.2;
+const TICK_MS = 50;
+
+function playNote(n: Note, at: number, step: number, dest: AudioNode) {
+  if (n.voice === "lead") tone(midiHz(n.midi), step * n.steps * 0.92, { type: n.wave, gain: n.wave === "square" || n.wave === "sawtooth" ? 0.07 : 0.16, at, dest });
+  else if (n.voice === "bass") tone(midiHz(n.midi), step * n.steps * 0.9, { type: n.wave, gain: 0.2, at, dest });
+  else if (n.voice === "kick") tone(110, 0.12, { type: "sine", gain: 0.3, slide: 0.4, at, dest });
+  else if (n.voice === "snare") noise(0.1, { gain: 0.14, freq: 1800, at, dest });
+  else noise(0.035, { gain: 0.06, freq: 8000, at, dest });
+}
+
+function halt() {
+  if (!playing) return;
+  clearInterval(playing.timer);
+  // cuts the notes already queued on the audio clock too
+  playing.out.disconnect();
+  playing = null;
+}
+
+/** Make what is sounding match what was asked for and what the player allows. */
+function sync() {
+  const id = getAudio().music ? wanted : null;
+  if (playing?.id === id) return;
+  halt();
+  if (!id) return;
   const c = ac();
-  if (!c || !musicGain) return;
-  const scale = [0, 3, 5, 7, 10, 12, 15];
-  const bass = [0, 0, 5, 3];
-  let step = 0;
-  const stepDur = 60 / bpm / 2;
-  musicTimer = setInterval(() => {
-    if (!ctx || ctx.state !== "running") return;
-    const bar = Math.floor(step / 8) % bass.length;
-    if (step % 8 === 0) tone(root * Math.pow(2, bass[bar] / 12) / 2, stepDur * 7, { type: "sawtooth", gain: 0.12, dest: musicGain! });
-    if (step % 2 === 0) noise(0.04, { gain: 0.05, freq: 8000 });
-    if (step % 8 === 4) noise(0.12, { gain: 0.12, freq: 1800 });
-    const n = scale[(step * 3 + bar) % scale.length];
-    tone(root * 2 * Math.pow(2, (n + bass[bar]) / 12), stepDur * 0.9, { type: "square", gain: 0.035, dest: musicGain! });
-    step++;
-  }, stepDur * 1000);
+  if (!c || !master) return;
+  const track = TRACKS[id];
+  const step = stepSeconds(track);
+  const out = c.createGain();
+  out.gain.value = 0.35;
+  out.connect(master);
+  let at = 0;
+  let n = 0;
+  const pump = () => {
+    // a suspended context's clock stands still: wait rather than pile notes up
+    if (c.state !== "running") return;
+    // first note, or the timer was throttled: carry on from now
+    if (at < c.currentTime) at = c.currentTime + 0.05;
+    while (at < c.currentTime + LOOKAHEAD) {
+      for (const note of stepNotes(track, n)) playNote(note, at, step, out);
+      at += step;
+      n++;
+    }
+  };
+  playing = { id, out, timer: setInterval(pump, TICK_MS) };
+  pump();
 }
 
-export function stopMusic() {
-  if (musicTimer) clearInterval(musicTimer);
-  musicTimer = null;
-}
+export const music = {
+  play(id: TrackId) {
+    wanted = id;
+    sync();
+  },
+  /** Silence, e.g. for a victory jingle. Stops `id` only, when given. */
+  stop(id?: TrackId) {
+    if (id && wanted !== id) return;
+    wanted = null;
+    sync();
+  },
+  /** the tune currently sounding */
+  playing: () => playing?.id ?? null,
+};
 
-export function setMusic(on: boolean) {
-  musicOn = on;
-  if (!on) stopMusic();
+/**
+ * Browser wiring, mounted once: wake the context on a gesture (deep links load
+ * without one), go quiet while the page is hidden, and follow the toggles.
+ */
+export function installAudio(): () => void {
+  const wake = () => {
+    const a = getAudio();
+    if (a.music || a.sfx) ac();
+  };
+  const visible = () => {
+    if (!ctx) return;
+    if (document.hidden) void ctx.suspend();
+    else wake();
+  };
+  const gestures = ["pointerdown", "keydown", "touchend"] as const;
+  gestures.forEach((e) => window.addEventListener(e, wake, { capture: true }));
+  document.addEventListener("visibilitychange", visible);
+  const off = onAudioChange(sync);
+  return () => {
+    gestures.forEach((e) => window.removeEventListener(e, wake, { capture: true }));
+    document.removeEventListener("visibilitychange", visible);
+    off();
+  };
 }

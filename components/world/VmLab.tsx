@@ -246,6 +246,7 @@ function Challenges() {
       /* ignore */
     }
     refreshAchievements();
+    sfx.solve();
   };
   return (
     <>

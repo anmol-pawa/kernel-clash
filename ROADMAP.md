@@ -249,7 +249,7 @@ Each gym is three boxes: (a) lessons (5 with pixel diagrams and tested quick che
   - [x] 10.4f Champion, credits and a Hall of Fame screen.
 - [x] 10.5 Interview difficulty toggle for gym rematches: hidden variants only, no hints, a timer; best times saved.
 - [x] 10.6 Trainer card and achievements, saved and shown in the Kerneldex.
-- [ ] 10.7 Audio: synthesised looping music per gym and an SFX audit (mute persists, silent-mode expectations on iPhone).
+- [x] 10.7 Audio: synthesised looping music per gym and an SFX audit (mute persists, silent-mode expectations on iPhone).
 
 ## 11. Quality and maintenance
 

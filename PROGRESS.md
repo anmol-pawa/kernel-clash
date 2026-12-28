@@ -1218,3 +1218,14 @@ Each hourly routine run appends an entry: date (IST), task, what changed, how it
 - "Full Index" counts only what one save can record (the other two starter lines cannot be).
 - Verified: lint, typecheck, `npm test` (88 files, 1365 tests), `build:pages`. Playwright on the static export at desktop, iPhone 14 portrait and landscape: fresh save, pre-achievement save, a strace lab solve unlocking "Hands On", the creatures tab; no console errors, HTTP errors or horizontal overflow; screenshots reviewed.
 - Next: 10.7, synthesised music per gym and an SFX audit.
+
+## 2026-12-29: 10.7 music and sound audit (run 178)
+- Lock taken; no unmerged branches except `gh-pages` (the deploy branch). 10.3 stays blocked (no C++ judge: Algo Clash is outside this session's repository access). Curriculum coverage was not re-audited.
+- 16 original four-bar loops as data (`game/audio/tracks.ts`): one per gym, plus map/title, quick battle and review, League elites and Champion. `synth.ts` schedules them on the audio clock; they stop for the victory or defeat jingle.
+- There was no mute control at all (and `startMusic` was never called). New speaker button on title, map, battles and League fights with separate MUSIC and EFFECTS switches, saved per device in `kernel-clash-audio-v1`, apart from the game save.
+- SFX audit: added faint, badge and lab-solved sounds; the Kerneldex-entry chime is now used; unused `hover`, `card`, `setVolume`, `setMusic` removed. Mock interview, daily and chains already had right/wrong sounds. Trace drills in the file-system lab stay click-only.
+- iPhone (as of December 2026): the audio session is set to "ambient" where `navigator.audioSession` exists (Safari 16.4+), so the ring/silent switch mutes the game; the sound panel says so. The page goes quiet when hidden.
+- Verified: lint, typecheck, `npm test` (89 files, 1388 tests), `build:pages`. Playwright (Chromium) on the static export at desktop, iPhone 14 portrait and landscape: title, map, gym, Champion and quick battle, panel open and closed, oscillators counted with sound on, none with it off, choice kept after reload; no console or HTTP errors, no horizontal overflow; screenshots reviewed.
+- Known gaps: nobody has listened to the tunes (headless run), and the silent switch was not tried on a real iPhone. Worth a listen by the owner.
+- Also fixed (separate commit): the region-map menu was squeezed into narrow or cut-off columns at desktop and phone landscape, and the badge case clipped its last badge. Checked at all three sizes.
+- Next: 11.1, the Playwright smoke script.

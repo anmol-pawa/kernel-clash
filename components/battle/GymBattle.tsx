@@ -104,7 +104,7 @@ export function GymBattle({ gymId }: { gymId: string }) {
 
   async function newBadge({ say, pause, wait }: Script, next: ReturnType<typeof nextGym>) {
     setBadgeShown(true);
-    sfx.levelUp();
+    sfx.badge();
     await say(`You earned the ${gym.badge.toUpperCase()}!`);
     await pause();
     if (next) {

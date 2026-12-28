@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { PixelSprite } from "@/components/ui/PixelSprite";
+import { Music, SoundMenu } from "@/components/ui/Sound";
 import { BYTLING } from "@/game/sprites/bytling";
 import { PLATFORM, SKYLINE } from "@/game/sprites/scenery";
 
@@ -20,6 +21,8 @@ export default function Title() {
 
   return (
     <main className="relative flex min-h-dvh flex-col overflow-hidden">
+      <Music track="overworld" />
+      <SoundMenu className="absolute right-[max(0.75rem,env(safe-area-inset-right))] top-[max(0.75rem,env(safe-area-inset-top))]" />
       {/* banded pixel sky */}
       <div
         className="absolute inset-0 -z-10"
