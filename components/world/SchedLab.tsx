@@ -180,6 +180,7 @@ export function SchedLab() {
           /* ignore */
         }
         refreshAchievements();
+        sfx.solve();
       }
     }
   };

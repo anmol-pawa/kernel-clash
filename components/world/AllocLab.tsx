@@ -165,6 +165,7 @@ function Challenges() {
       /* ignore */
     }
     refreshAchievements();
+    sfx.solve();
   };
   const fmt = (o: Op) => (o.op === "alloc" ? `${o.id}=${o.size}` : `free ${o.id}`);
   return (

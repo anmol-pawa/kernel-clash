@@ -41,6 +41,7 @@ export function StraceLab() {
       setDone(next);
       try { localStorage.setItem(KEY, JSON.stringify(next)); } catch { /* ignore */ }
       refreshAchievements();
+      sfx.solve();
     }
   };
   const go = (i: number) => { setIdx(i); setVariant(0); setPicked(null); };

@@ -2,7 +2,9 @@
 import { useEffect, useReducer, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { pixel } from "@/app/fonts";
 import { HpBox, MessageBox, MoveInfo } from "@/components/ui/kit";
-import { sfx } from "@/game/audio/synth";
+import { SoundMenu, useMusic } from "@/components/ui/Sound";
+import { music, sfx } from "@/game/audio/synth";
+import { isTrackId } from "@/game/audio/tracks";
 import { initialState, reducer, type Fighter } from "@/game/engine/battle";
 import { correctionText, grade, type Question, type Response } from "@/game/engine/question";
 import { effectiveness, effectMessage, superReason, type MoveType } from "@/game/engine/types";
@@ -87,6 +89,7 @@ export function Battle({ player, foe, questions: given, dueFirst: due, lines, on
   const timeUp = useRef<() => void>(() => {});
   const tw = useTypewriter(msg.text, { instant: reduced, onTick: sfx.blip });
   const P = player.fighter.name.toUpperCase();
+  useMusic(scene && isTrackId(scene) ? scene : "battle");
 
   // the Kerneldex records every creature met in battle
   useEffect(() => markSeen(foe.art.id), [foe.art.id]);
@@ -239,6 +242,8 @@ export function Battle({ player, foe, questions: given, dueFirst: due, lines, on
     // record the run before the closing lines, so leaving during them keeps it
     const note = interview && (after.phase === "victory" || after.phase === "defeat") ? interview.onDone({ ...run.current, won: after.phase === "victory" }) : null;
     if (after.phase === "victory") {
+      music.stop();
+      sfx.faint();
       await st?.faint("foe");
       sfx.victory();
       await say(lines.fainted);
@@ -270,7 +275,7 @@ export function Battle({ player, foe, questions: given, dueFirst: due, lines, on
       }
       setXp(total);
       if (markCaught(foe.art.id)) {
-        sfx.levelUp();
+        sfx.unlockDex();
         await say(`${foe.fighter.name.toUpperCase()}'s data was added to the KERNELDEX!`);
         await pause();
       }
@@ -289,7 +294,11 @@ export function Battle({ player, foe, questions: given, dueFirst: due, lines, on
         await onVictory({ say, pause, wait, evolve });
       }
     } else if (after.phase === "defeat") {
-      if (after.player.hp <= 0) await st?.faint("player");
+      music.stop();
+      if (after.player.hp <= 0) {
+        sfx.faint();
+        await st?.faint("player");
+      }
       sfx.defeat();
       await say(after.player.hp <= 0 ? `${P} fainted…` : lines.fled);
       if (note) {
@@ -333,6 +342,7 @@ export function Battle({ player, foe, questions: given, dueFirst: due, lines, on
             {left}
           </div>
         )}
+        <SoundMenu className="absolute right-3 top-[calc(max(0.75rem,env(safe-area-inset-top))+2.75rem)] land:right-2 land:top-12" />
         {overlay}
       </div>
 

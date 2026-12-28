@@ -8,7 +8,8 @@ import { AlgoPicker, Gantt, MetricsTable } from "@/components/world/SchedLab";
 import { ALL_FOES, CHAMPION, type Elite } from "@/content/league";
 import { leagueCards, leagueSnippet } from "@/content/leagueCards";
 import { isEvolved, starterById, starterFighter, starterMaxHp } from "@/content/starters";
-import { sfx } from "@/game/audio/synth";
+import { SoundMenu, useMusic } from "@/components/ui/Sound";
+import { music, sfx } from "@/game/audio/synth";
 import { advance, cardsStatus, foeHp, foeState, MAX_FAILS, playerHp, startRun, type Run } from "@/game/engine/league";
 import { cardKey } from "@/game/engine/leitner";
 import { correctionText, grade, type Question, type Response } from "@/game/engine/question";
@@ -114,6 +115,7 @@ function Fight({ foe }: { foe: Elite }) {
   const tapped = useRef<(() => void) | null>(null);
   const tw = useTypewriter(msg.text, { instant: reduced, onTick: sfx.blip });
   const P = me.fighter.name.toUpperCase();
+  useMusic(champion ? "champion" : "league");
   const F = art.name.toUpperCase();
 
   useEffect(() => {
@@ -233,6 +235,8 @@ function Fight({ foe }: { foe: Elite }) {
       setHp((v) => ({ ...v, player: left }));
     }
     if (after.status === "won") {
+      music.stop();
+      sfx.faint();
       await st?.faint("foe");
       sfx.victory();
       // save first, so leaving during the lines below keeps the win
@@ -248,6 +252,8 @@ function Fight({ foe }: { foe: Elite }) {
       await say(champion ? "You beat the Champion! The league is yours." : `You beat the ${foe.name}!`);
       setTurn({ kind: "over", won: true });
     } else if (after.status === "lost") {
+      music.stop();
+      sfx.faint();
       await st?.faint("player");
       sfx.defeat();
       await say(`${P} fainted… Study up and try again.`);
@@ -366,6 +372,7 @@ function Fight({ foe }: { foe: Elite }) {
         <span className="gb-box absolute right-3 top-[max(0.75rem,env(safe-area-inset-top))] px-2 py-1 font-pixel text-[8px]" data-testid="round">
           ROUND {Math.min(phaseNo + 1, phases)}/{phases}
         </span>
+        <SoundMenu className="absolute right-3 top-[calc(max(0.75rem,env(safe-area-inset-top))+2.25rem)] land:right-2" />
         <HpBox name={me.fighter.name} level={level} hp={hp.player} maxHp={me.fighter.maxHp} xp={xpProgress(me.xp)} side="player" className="absolute bottom-3 right-3 w-48 land:bottom-2 land:right-2 land:w-40 sm:right-6 sm:w-64 land:sm:w-40" />
         {chart && (
           <div className="pointer-events-none absolute inset-x-3 top-1/2 mx-auto max-w-md -translate-y-1/2 border-4 border-[#1a1430] bg-[#2a2440] p-1">

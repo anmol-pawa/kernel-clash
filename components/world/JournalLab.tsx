@@ -159,6 +159,7 @@ function Challenges() {
       setDone(next);
       try { localStorage.setItem(KEY, JSON.stringify(next)); } catch { /* ignore */ }
       refreshAchievements();
+      sfx.solve();
     }
     sfx.click();
   };

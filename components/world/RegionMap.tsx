@@ -9,6 +9,7 @@ import { GYMS, MOCK_INTERVIEW_GYM } from "@/content/gyms";
 import { dexCounts } from "@/content/kerneldex";
 import { isEvolved, partnerForm, starterById, starterLevel, starterMaxHp } from "@/content/starters";
 import { sfx } from "@/game/audio/synth";
+import { SoundMenu, useMusic } from "@/components/ui/Sound";
 import { xpForLevel, xpProgress } from "@/game/engine/xp";
 import { partnerArt } from "@/game/sprites/index";
 import { BADGES, GYM_H, GYM_SPOTS, GYM_W, MAP_H, MAP_MARKER, MAP_W, OVERWORLD } from "@/game/sprites/overworld";
@@ -180,6 +181,7 @@ export function RegionMap() {
   const state = flow.state;
   const btnRefs = useRef<Record<string, HTMLButtonElement | null>>({});
   const router = useRouter();
+  useMusic("overworld");
 
   // a new save starts by choosing a starter (the server snapshot never has one, so read the live save)
   useEffect(() => {
@@ -210,8 +212,11 @@ export function RegionMap() {
             ◀ TITLE
           </Link>
           <h1 className="font-pixel text-sm text-[#ffe27a] pixel-shadow">REGION MAP</h1>
-          <span className="font-pixel text-[10px] text-[#5eead4] pixel-shadow" data-testid="badge-count">
-            {save.badges.length}/{GYMS.length}
+          <span className="flex items-center gap-2">
+            <span className="font-pixel text-[10px] text-[#5eead4] pixel-shadow" data-testid="badge-count">
+              {save.badges.length}/{GYMS.length}
+            </span>
+            <SoundMenu />
           </span>
         </header>
 

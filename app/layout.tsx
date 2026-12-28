@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { PwaRegister } from "@/components/PwaRegister";
+import { AudioRoot } from "@/components/ui/Sound";
 import { body, pixel } from "./fonts";
 
 export const metadata: Metadata = {
@@ -22,6 +23,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <body className="min-h-full">
         {children}
         <PwaRegister />
+        <AudioRoot />
       </body>
     </html>
   );
