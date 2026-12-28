@@ -1227,4 +1227,5 @@ Each hourly routine run appends an entry: date (IST), task, what changed, how it
 - iPhone (as of December 2026): the audio session is set to "ambient" where `navigator.audioSession` exists (Safari 16.4+), so the ring/silent switch mutes the game; the sound panel says so. The page goes quiet when hidden.
 - Verified: lint, typecheck, `npm test` (89 files, 1388 tests), `build:pages`. Playwright (Chromium) on the static export at desktop, iPhone 14 portrait and landscape: title, map, gym, Champion and quick battle, panel open and closed, oscillators counted with sound on, none with it off, choice kept after reload; no console or HTTP errors, no horizontal overflow; screenshots reviewed.
 - Known gaps: nobody has listened to the tunes (headless run), and the silent switch was not tried on a real iPhone. Worth a listen by the owner.
+- Also fixed (separate commit): the region-map menu was squeezed into narrow or cut-off columns at desktop and phone landscape, and the badge case clipped its last badge. Checked at all three sizes.
 - Next: 11.1, the Playwright smoke script.

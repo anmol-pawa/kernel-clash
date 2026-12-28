@@ -85,7 +85,7 @@ function ReviewLink({ save }: { save: SaveData }) {
 /** Opens the OS labs. */
 function LabLink() {
   return (
-    <div className="grid grid-cols-2 gap-2">
+    <div className="grid grid-cols-2 gap-2 sm:col-span-2 land:col-span-1">
       <Link href="/lab/sched" onClick={() => sfx.click()} className="gb-box flex min-h-11 items-center justify-between gap-2 px-3 font-pixel text-[9px]" data-testid="lab-link">
         <span>▶ SCHEDULER LAB</span>
       </Link>
@@ -134,7 +134,7 @@ function DailyLink({ save }: { save: SaveData }) {
   const streak = liveStreak(save.daily, today);
   const played = playedToday(save.daily, today);
   return (
-    <Link href="/daily" onClick={() => sfx.click()} className="gb-box flex min-h-11 items-center justify-between gap-2 px-3 font-pixel text-[9px]" data-testid="daily-link">
+    <Link href="/daily" onClick={() => sfx.click()} className="gb-box sm:col-span-2 land:col-span-1 flex min-h-11 items-center justify-between gap-2 px-3 font-pixel text-[9px]" data-testid="daily-link">
       <span>▶ DAILY</span>
       {played ? <span className="text-[#2f7a2a]">DONE · {streak}🔥</span> : <span className="rounded-[2px] bg-[#e8566b] px-1.5 py-0.5 text-white">NEW{streak > 0 ? ` · ${streak}🔥` : ""}</span>}
     </Link>
@@ -225,8 +225,8 @@ export function RegionMap() {
           {GYMS.map((g, i) => {
             const earned = save.badges.includes(g.id);
             return (
-              <span key={g.id} title={earned ? g.badge : `${g.badge} (not earned)`} data-testid={`badge-${g.id}`} data-earned={earned} className={earned ? "" : "opacity-30 brightness-0"}>
-                <PixelSprite sprite={BADGES[i]} scale={2} className="h-auto w-6 sm:w-7" />
+              <span key={g.id} title={earned ? g.badge : `${g.badge} (not earned)`} data-testid={`badge-${g.id}`} data-earned={earned} className={`flex min-w-0 flex-1 justify-center ${earned ? "" : "opacity-30 brightness-0"}`}>
+                <PixelSprite sprite={BADGES[i]} scale={2} className="h-auto w-full max-w-7" />
               </span>
             );
           })}
@@ -234,7 +234,7 @@ export function RegionMap() {
 
         {save.starter && <PartnerCard save={save} />}
 
-        <div className="grid gap-2 sm:grid-cols-[1fr_auto_auto_auto_auto]">
+        <div className="grid gap-2 sm:grid-cols-2 land:grid-cols-1">
           <DexLink save={save} />
           <LeagueLink save={save} />
           <ReviewLink save={save} />
