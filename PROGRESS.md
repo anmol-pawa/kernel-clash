@@ -1229,3 +1229,12 @@ Each hourly routine run appends an entry: date (IST), task, what changed, how it
 - Known gaps: nobody has listened to the tunes (headless run), and the silent switch was not tried on a real iPhone. Worth a listen by the owner.
 - Also fixed (separate commit): the region-map menu was squeezed into narrow or cut-off columns at desktop and phone landscape, and the badge case clipped its last badge. Checked at all three sizes.
 - Next: 11.1, the Playwright smoke script.
+
+## 2026-12-30: 11.1 smoke script (run 179)
+- Lock taken; no unmerged branches except `gh-pages` (the deploy branch). 10.3 stays blocked (no C++ judge: Algo Clash is outside this session's repository access). Curriculum coverage was not re-audited.
+- `scripts/smoke.mjs` (`npm run smoke`): serves `out/`, takes the route list from the exported pages (62), and opens each at desktop and iPhone 14 with a fresh and a late-game save: 248 page loads. Fails on console errors, uncaught errors, HTTP errors, blank pages and horizontal overflow. Documented in the README.
+- The late-game save is `tests/fixtures/veteran-save.json`; `tests/smokeFixture.test.ts` checks the save parser keeps all of it.
+- Screens that read the save are blank until hydration, which can take over 600 ms with four pages loading at once, so the script waits for visible text (up to 15 s).
+- Verified: lint, typecheck, `npm test`, `build:pages`, smoke passed twice; with a planted console error, 404 and wide element in one built page it reported all three and exited 1.
+- Known gap: it only loads pages; it does not play battles or labs, and it is not run in CI.
+- Next: 11.2, save export/import and migration tests.
