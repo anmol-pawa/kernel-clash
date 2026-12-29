@@ -1238,3 +1238,11 @@ Each hourly routine run appends an entry: date (IST), task, what changed, how it
 - Verified: lint, typecheck, `npm test`, `build:pages`, smoke passed twice; with a planted console error, 404 and wide element in one built page it reported all three and exited 1.
 - Known gap: it only loads pages; it does not play battles or labs, and it is not run in CI.
 - Next: 11.2, save export/import and migration tests.
+
+## 2026-12-30: 11.2 save export/import and migration tests (run 179, second box)
+- SAVE BACKUP panel on the trainer card: SAVE FILE, COPY TEXT, load a file or paste text. An import shows what it holds against what you have, needs a second tap, and can be undone. The backup is the game save plus the eight labs' solves; sound settings stay on the device. A file that isn't a backup is refused before anything is written.
+- `lib/backup.ts` (pure apart from storage). The trainer card now re-reads lab counts on each render so an import shows at once.
+- `tests/fixtures/old-saves.json`: the 15 save shapes in the history of `lib/save.ts`, from badges only to today's, with hand-written values. Each is parsed and imported with nothing lost. A test fails when a new save field has no fixture step.
+- Verified: lint, typecheck, `npm test` (91 files, 1426 tests), `build:pages`, `npm run smoke`. Playwright on the static export at desktop, iPhone 14 portrait and landscape: download, copy, a rejected paste, load the file, replace, undo; 44 px controls, no console errors or horizontal overflow; screenshots reviewed.
+- Known gaps: not tried on a real iPhone (file download from the Home Screen app in particular; COPY TEXT is the fallback). An older cached version of the game that imports a newer backup drops fields it doesn't know, unless the backup format number was raised.
+- Next: 11.3, performance budget.

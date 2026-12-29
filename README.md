@@ -12,6 +12,10 @@ npm run build:pages  # static PWA in out/ (BASE_PATH=/kernel-clash)
 npm run icons        # regenerate the pixel app icons
 ```
 
+## Saves
+
+Progress lives in the browser's local storage. The trainer card (Kerneldex → TRAINER CARD) can export it, with the lab solves, to a file or as text, and load it back; the last import can be undone. Sound settings are not included. When you add a save field, give it a default in `parseSave` and add a step to `tests/fixtures/old-saves.json` (a test fails until you do).
+
 ## Smoke test
 
 ```sh

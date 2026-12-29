@@ -254,7 +254,7 @@ Each gym is three boxes: (a) lessons (5 with pixel diagrams and tested quick che
 ## 11. Quality and maintenance
 
 - [x] 11.1 Commit a Playwright smoke script (`scripts/smoke.mjs`) that visits every route at desktop and iPhone 14 and fails on console errors or horizontal overflow; document it in the README.
-- [ ] 11.2 Save export/import plus migration tests with fixtures of every older save shape.
+- [x] 11.2 Save export/import plus migration tests with fixtures of every older save shape.
 - [ ] 11.3 Performance budget: first-load JS per route and battle frame cost on a throttled iPhone profile, recorded in PROGRESS.
 - [ ] 11.4 Refresh `docs/COVERAGE.md` after sections 8-10 and fill any hole it shows.
 - [ ] 11.5 README refresh with new screenshots and a short guide on adding a question kind, a simulator, a gym and a boss.

@@ -12,6 +12,7 @@ import { BADGES } from "@/game/sprites/overworld";
 import { labsSolved } from "@/lib/labs";
 import { refreshAchievements, xpOf, type SaveData } from "@/lib/save";
 import { trainerFacts } from "@/lib/trainer";
+import { SaveBackup } from "./SaveBackup";
 
 /** A pixel medal: gold on a red ribbon once earned, stone grey until then. */
 function Medal({ on }: { on: boolean }) {
@@ -38,7 +39,8 @@ function Stat({ label, value }: { label: string; value: string }) {
 
 /** The player's card: partner, badge case, records, best rematch times and achievements. */
 export function TrainerCard({ save }: { save: SaveData }) {
-  const [labs] = useState(() => labsSolved());
+  // read on every render: loading a backup rewrites the lab solves
+  const labs = labsSolved();
   const [today] = useState(() => dayKey(new Date()));
   // a save from before achievements gets its earlier progress recorded on first view
   useEffect(() => refreshAchievements(), []);
@@ -98,6 +100,7 @@ export function TrainerCard({ save }: { save: SaveData }) {
             </dl>
           )}
         </section>
+        <SaveBackup save={save} />
       </div>
 
       <section className="flex flex-col gap-2" aria-label="Achievements">

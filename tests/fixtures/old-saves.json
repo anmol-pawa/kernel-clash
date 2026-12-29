@@ -1,0 +1,612 @@
+[
+ {
+  "shape": "1.1a map and badges",
+  "save": {
+   "version": 1,
+   "badges": [
+    "basics",
+    "processes"
+   ],
+   "lastGym": "processes"
+  }
+ },
+ {
+  "shape": "starter choice",
+  "save": {
+   "version": 1,
+   "badges": [
+    "basics",
+    "processes"
+   ],
+   "lastGym": "processes",
+   "starter": "ramster"
+  }
+ },
+ {
+  "shape": "partner XP",
+  "save": {
+   "version": 1,
+   "badges": [
+    "basics",
+    "processes"
+   ],
+   "lastGym": "processes",
+   "starter": "ramster",
+   "xp": {
+    "ramster": 512
+   }
+  }
+ },
+ {
+  "shape": "evolution",
+  "save": {
+   "version": 1,
+   "badges": [
+    "basics",
+    "processes"
+   ],
+   "lastGym": "processes",
+   "starter": "ramster",
+   "xp": {
+    "ramster": 512
+   },
+   "evolved": [
+    "ramster"
+   ]
+  }
+ },
+ {
+  "shape": "Kerneldex",
+  "save": {
+   "version": 1,
+   "badges": [
+    "basics",
+    "processes"
+   ],
+   "lastGym": "processes",
+   "starter": "ramster",
+   "xp": {
+    "ramster": 512
+   },
+   "evolved": [
+    "ramster"
+   ],
+   "seen": [
+    "glitchit",
+    "trapjaw",
+    "ramster"
+   ],
+   "caught": [
+    "trapjaw",
+    "ramster"
+   ]
+  }
+ },
+ {
+  "shape": "Leitner box",
+  "save": {
+   "version": 1,
+   "badges": [
+    "basics",
+    "processes"
+   ],
+   "lastGym": "processes",
+   "starter": "ramster",
+   "xp": {
+    "ramster": 512
+   },
+   "evolved": [
+    "ramster"
+   ],
+   "seen": [
+    "glitchit",
+    "trapjaw",
+    "ramster"
+   ],
+   "caught": [
+    "trapjaw",
+    "ramster"
+   ],
+   "leitner": {
+    "basics-syscalls": {
+     "box": 2,
+     "due": 1760400000000
+    }
+   }
+  }
+ },
+ {
+  "shape": "lessons",
+  "save": {
+   "version": 1,
+   "badges": [
+    "basics",
+    "processes"
+   ],
+   "lastGym": "processes",
+   "starter": "ramster",
+   "xp": {
+    "ramster": 512
+   },
+   "evolved": [
+    "ramster"
+   ],
+   "seen": [
+    "glitchit",
+    "trapjaw",
+    "ramster"
+   ],
+   "caught": [
+    "trapjaw",
+    "ramster"
+   ],
+   "leitner": {
+    "basics-syscalls": {
+     "box": 2,
+     "due": 1760400000000
+    }
+   },
+   "lessons": [
+    "basics-modes"
+   ]
+  }
+ },
+ {
+  "shape": "trainers",
+  "save": {
+   "version": 1,
+   "badges": [
+    "basics",
+    "processes"
+   ],
+   "lastGym": "processes",
+   "starter": "ramster",
+   "xp": {
+    "ramster": 512
+   },
+   "evolved": [
+    "ramster"
+   ],
+   "seen": [
+    "glitchit",
+    "trapjaw",
+    "ramster"
+   ],
+   "caught": [
+    "trapjaw",
+    "ramster"
+   ],
+   "leitner": {
+    "basics-syscalls": {
+     "box": 2,
+     "due": 1760400000000
+    }
+   },
+   "lessons": [
+    "basics-modes"
+   ],
+   "trainers": {
+    "processes": 2
+   }
+  }
+ },
+ {
+  "shape": "mock interview",
+  "save": {
+   "version": 1,
+   "badges": [
+    "basics",
+    "processes"
+   ],
+   "lastGym": "processes",
+   "starter": "ramster",
+   "xp": {
+    "ramster": 512
+   },
+   "evolved": [
+    "ramster"
+   ],
+   "seen": [
+    "glitchit",
+    "trapjaw",
+    "ramster"
+   ],
+   "caught": [
+    "trapjaw",
+    "ramster"
+   ],
+   "leitner": {
+    "basics-syscalls": {
+     "box": 2,
+     "due": 1760400000000
+    }
+   },
+   "lessons": [
+    "basics-modes"
+   ],
+   "trainers": {
+    "processes": 2
+   },
+   "interviewBest": {
+    "points": 14,
+    "max": 20,
+    "correct": 7,
+    "total": 10
+   }
+  }
+ },
+ {
+  "shape": "daily challenge",
+  "save": {
+   "version": 1,
+   "badges": [
+    "basics",
+    "processes"
+   ],
+   "lastGym": "processes",
+   "starter": "ramster",
+   "xp": {
+    "ramster": 512
+   },
+   "evolved": [
+    "ramster"
+   ],
+   "seen": [
+    "glitchit",
+    "trapjaw",
+    "ramster"
+   ],
+   "caught": [
+    "trapjaw",
+    "ramster"
+   ],
+   "leitner": {
+    "basics-syscalls": {
+     "box": 2,
+     "due": 1760400000000
+    }
+   },
+   "lessons": [
+    "basics-modes"
+   ],
+   "trainers": {
+    "processes": 2
+   },
+   "interviewBest": {
+    "points": 14,
+    "max": 20,
+    "correct": 7,
+    "total": 10
+   },
+   "daily": {
+    "last": "2026-10-23",
+    "score": 4,
+    "streak": 2,
+    "best": 3
+   }
+  }
+ },
+ {
+  "shape": "interview chains",
+  "save": {
+   "version": 1,
+   "badges": [
+    "basics",
+    "processes"
+   ],
+   "lastGym": "processes",
+   "starter": "ramster",
+   "xp": {
+    "ramster": 512
+   },
+   "evolved": [
+    "ramster"
+   ],
+   "seen": [
+    "glitchit",
+    "trapjaw",
+    "ramster"
+   ],
+   "caught": [
+    "trapjaw",
+    "ramster"
+   ],
+   "leitner": {
+    "basics-syscalls": {
+     "box": 2,
+     "due": 1760400000000
+    }
+   },
+   "lessons": [
+    "basics-modes"
+   ],
+   "trainers": {
+    "processes": 2
+   },
+   "interviewBest": {
+    "points": 14,
+    "max": 20,
+    "correct": 7,
+    "total": 10
+   },
+   "daily": {
+    "last": "2026-10-23",
+    "score": 4,
+    "streak": 2,
+    "best": 3
+   },
+   "chains": {
+    "ch-mutex": 4
+   }
+  }
+ },
+ {
+  "shape": "League",
+  "save": {
+   "version": 1,
+   "badges": [
+    "basics",
+    "processes"
+   ],
+   "lastGym": "processes",
+   "starter": "ramster",
+   "xp": {
+    "ramster": 512
+   },
+   "evolved": [
+    "ramster"
+   ],
+   "seen": [
+    "glitchit",
+    "trapjaw",
+    "ramster"
+   ],
+   "caught": [
+    "trapjaw",
+    "ramster"
+   ],
+   "leitner": {
+    "basics-syscalls": {
+     "box": 2,
+     "due": 1760400000000
+    }
+   },
+   "lessons": [
+    "basics-modes"
+   ],
+   "trainers": {
+    "processes": 2
+   },
+   "interviewBest": {
+    "points": 14,
+    "max": 20,
+    "correct": 7,
+    "total": 10
+   },
+   "daily": {
+    "last": "2026-10-23",
+    "score": 4,
+    "streak": 2,
+    "best": 3
+   },
+   "chains": {
+    "ch-mutex": 4
+   },
+   "league": [
+    "scheduler"
+   ]
+  }
+ },
+ {
+  "shape": "Hall of Fame",
+  "save": {
+   "version": 1,
+   "badges": [
+    "basics",
+    "processes"
+   ],
+   "lastGym": "processes",
+   "starter": "ramster",
+   "xp": {
+    "ramster": 512
+   },
+   "evolved": [
+    "ramster"
+   ],
+   "seen": [
+    "glitchit",
+    "trapjaw",
+    "ramster"
+   ],
+   "caught": [
+    "trapjaw",
+    "ramster"
+   ],
+   "leitner": {
+    "basics-syscalls": {
+     "box": 2,
+     "due": 1760400000000
+    }
+   },
+   "lessons": [
+    "basics-modes"
+   ],
+   "trainers": {
+    "processes": 2
+   },
+   "interviewBest": {
+    "points": 14,
+    "max": 20,
+    "correct": 7,
+    "total": 10
+   },
+   "daily": {
+    "last": "2026-10-23",
+    "score": 4,
+    "streak": 2,
+    "best": 3
+   },
+   "chains": {
+    "ch-mutex": 4
+   },
+   "league": [
+    "scheduler"
+   ],
+   "hall": [
+    {
+     "day": "2026-12-24",
+     "partner": "ramster",
+     "evolved": true,
+     "level": 30
+    }
+   ]
+  }
+ },
+ {
+  "shape": "best rematch times",
+  "save": {
+   "version": 1,
+   "badges": [
+    "basics",
+    "processes"
+   ],
+   "lastGym": "processes",
+   "starter": "ramster",
+   "xp": {
+    "ramster": 512
+   },
+   "evolved": [
+    "ramster"
+   ],
+   "seen": [
+    "glitchit",
+    "trapjaw",
+    "ramster"
+   ],
+   "caught": [
+    "trapjaw",
+    "ramster"
+   ],
+   "leitner": {
+    "basics-syscalls": {
+     "box": 2,
+     "due": 1760400000000
+    }
+   },
+   "lessons": [
+    "basics-modes"
+   ],
+   "trainers": {
+    "processes": 2
+   },
+   "interviewBest": {
+    "points": 14,
+    "max": 20,
+    "correct": 7,
+    "total": 10
+   },
+   "daily": {
+    "last": "2026-10-23",
+    "score": 4,
+    "streak": 2,
+    "best": 3
+   },
+   "chains": {
+    "ch-mutex": 4
+   },
+   "league": [
+    "scheduler"
+   ],
+   "hall": [
+    {
+     "day": "2026-12-24",
+     "partner": "ramster",
+     "evolved": true,
+     "level": 30
+    }
+   ],
+   "bestTimes": {
+    "basics": {
+     "ms": 90500,
+     "correct": 6,
+     "total": 6
+    }
+   }
+  }
+ },
+ {
+  "shape": "achievements",
+  "save": {
+   "version": 1,
+   "badges": [
+    "basics",
+    "processes"
+   ],
+   "lastGym": "processes",
+   "starter": "ramster",
+   "xp": {
+    "ramster": 512
+   },
+   "evolved": [
+    "ramster"
+   ],
+   "seen": [
+    "glitchit",
+    "trapjaw",
+    "ramster"
+   ],
+   "caught": [
+    "trapjaw",
+    "ramster"
+   ],
+   "leitner": {
+    "basics-syscalls": {
+     "box": 2,
+     "due": 1760400000000
+    }
+   },
+   "lessons": [
+    "basics-modes"
+   ],
+   "trainers": {
+    "processes": 2
+   },
+   "interviewBest": {
+    "points": 14,
+    "max": 20,
+    "correct": 7,
+    "total": 10
+   },
+   "daily": {
+    "last": "2026-10-23",
+    "score": 4,
+    "streak": 2,
+    "best": 3
+   },
+   "chains": {
+    "ch-mutex": 4
+   },
+   "league": [
+    "scheduler"
+   ],
+   "hall": [
+    {
+     "day": "2026-12-24",
+     "partner": "ramster",
+     "evolved": true,
+     "level": 30
+    }
+   ],
+   "bestTimes": {
+    "basics": {
+     "ms": 90500,
+     "correct": 6,
+     "total": 6
+    }
+   },
+   "achievements": {
+    "first-badge": "2026-12-26"
+   }
+  }
+ }
+]
