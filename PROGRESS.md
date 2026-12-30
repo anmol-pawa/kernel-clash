@@ -1270,3 +1270,9 @@ Each hourly routine run appends an entry: date (IST), task, what changed, how it
 - Verified: lint, typecheck, `npm test` (94 files, 1433 tests), `build:pages`, `npm run perf`, `npm run smoke` (248 loads). Screenshots of title, map, quick battle, a gym, a League fight and `/dev/sprites` at desktop and iPhone 14, plus landscape for three of them: art intact, no console errors or overflow.
 - Known gaps: nothing measured on a real iPhone; `perf` is not run in CI; gym, review and League routes still load 390-406 KB because they ship every question pool (splitting pools per gym is the next gain).
 - Next: 11.4, refresh `docs/COVERAGE.md`.
+
+## 2026-12-31: 11.4a coverage refresh and process-image questions (run 180, second box)
+- Probed the bank and lessons for interview topics the matrix did not list. No question on guard pages, the vDSO, thundering herds or TLB shootdowns; no matrix row for process layout and linking or for file descriptors; no lesson on either, nor on signal handlers.
+- Added `game/sim/program.ts` and `content/programQuestions.ts` (13 questions, computed answers from the model), in the interview pool with topics and tiers. `docs/COVERAGE.md` has 20 rows and a "Holes still open" list. Split 11.4; the lessons are 11.4b.
+- Verified: lint, typecheck, `npm test` (95 files, 1438 tests, new `tests/program.test.ts`), `build:pages`, `npm run perf`, `npm run smoke`. No new screens; the questions use the existing answer panels and were not looked at in a battle.
+- Next: 11.4b, the lessons.
