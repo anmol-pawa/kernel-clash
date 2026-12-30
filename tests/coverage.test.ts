@@ -32,7 +32,7 @@ describe("coverage matrix", () => {
   });
 
   it("gives every topic at least two example questions that exist", () => {
-    expect(rows.length).toBe(18);
+    expect(rows.length).toBe(20);
     for (const row of rows) {
       const cells = row.split("|").map((c) => c.trim());
       const ids = [...(cells[5] ?? "").matchAll(/`([^`]+)`/g)].map((m) => m[1]);

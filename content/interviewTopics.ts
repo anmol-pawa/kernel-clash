@@ -7,6 +7,7 @@ import { DESIGN_QUESTIONS } from "./designQuestions";
 import { CONTAINER_QUESTIONS } from "./containerQuestions";
 import { MODERN_LINUX_QUESTIONS } from "./modernLinuxQuestions";
 import { MODERN_TOPIC_QUESTIONS } from "./modernTopicQuestions";
+import { PROGRAM_QUESTIONS } from "./programQuestions";
 import { INTERVIEW_EXTRA } from "./interviewQuestions";
 import { buildInterview, LOOP_SHAPE, type InterviewTopic, type Tier, type RoundId, type RoundKind } from "@/game/engine/interview";
 import { tierOfId } from "./interviewTiers";
@@ -259,6 +260,19 @@ export const TOPIC_OF: Readonly<Record<string, InterviewTopic>> = {
   "ct-trap-emulate": "Processes",
   "ct-nested-walk": "Memory",
   "ct-precopy": "I/O and Linux",
+  "pg-bss": "Memory",
+  "pg-exe-size": "Memory",
+  "pg-recursion": "Memory",
+  "pg-guard": "Memory",
+  "pg-shared-lib": "Memory",
+  "pg-shootdown": "Memory",
+  "pg-lazy-bind": "Processes",
+  "pg-fork-offset": "Processes",
+  "pg-dup-open": "Processes",
+  "pg-sigchld": "Processes",
+  "pg-sigrt": "Processes",
+  "pg-herd": "Scheduling and sync",
+  "pg-vdso": "I/O and Linux",
   "ct-numa-first-touch": "Memory",
   "ml-sched-ext": "Scheduling and sync",
   "ml-psi-meaning": "Memory",
@@ -283,7 +297,7 @@ export const TOPIC_OF: Readonly<Record<string, InterviewTopic>> = {
   "mt-cg-weight": "Scheduling and sync",
 };
 
-export const INTERVIEW_QUESTIONS: Question[] = [...GYM_QUESTIONS.interview, ...INTERVIEW_EXTRA, ...BUGSPOT_QUESTIONS, ...FILL_QUESTIONS, ...INCIDENT_QUESTIONS, ...TOOLKIT_QUESTIONS, ...DESIGN_QUESTIONS, ...CONTAINER_QUESTIONS, ...MODERN_LINUX_QUESTIONS, ...MODERN_TOPIC_QUESTIONS];
+export const INTERVIEW_QUESTIONS: Question[] = [...GYM_QUESTIONS.interview, ...INTERVIEW_EXTRA, ...BUGSPOT_QUESTIONS, ...FILL_QUESTIONS, ...INCIDENT_QUESTIONS, ...TOOLKIT_QUESTIONS, ...DESIGN_QUESTIONS, ...CONTAINER_QUESTIONS, ...MODERN_LINUX_QUESTIONS, ...MODERN_TOPIC_QUESTIONS, ...PROGRAM_QUESTIONS];
 
 export const tierOf = (q: Question): Tier => tierOfId(q.id);
 export const topicOf = (q: Question): InterviewTopic => TOPIC_OF[q.id];
