@@ -12,6 +12,16 @@ npm run build:pages  # static PWA in out/ (BASE_PATH=/kernel-clash)
 npm run icons        # regenerate the pixel app icons
 ```
 
+## Performance budget
+
+```sh
+npm run build:pages
+npm run perf               # first-load JS per route against scripts/perf-budget.json
+npm run perf -- --frames   # also cold load and battle frame cost on a throttled iPhone 14 profile
+```
+
+Only the byte budget fails the run; timings depend on the machine. Two habits keep it small: code that the save needs imports ids from `content/saveIndex.ts`, not the lesson or chain catalogs, and pixel art is drawn on first use (`lib/lazy.ts`).
+
 ## Saves
 
 Progress lives in the browser's local storage. The trainer card (Kerneldex → TRAINER CARD) can export it, with the lab solves, to a file or as text, and load it back; the last import can be undone. Sound settings are not included. When you add a save field, give it a default in `parseSave` and add a step to `tests/fixtures/old-saves.json` (a test fails until you do).

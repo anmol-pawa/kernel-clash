@@ -1,5 +1,6 @@
 import type { CreatureArt } from "@/lib/creature";
 import { PixelCanvas, type Grid, type SpriteSheet } from "@/lib/pixel";
+import { lazy } from "@/lib/lazy";
 
 /**
  * Syscallow, the Bootstrap Gym's trainer creature: a courier swallow that
@@ -196,4 +197,4 @@ function sheet(side: "front" | "back"): SpriteSheet {
   };
 }
 
-export const SYSCALLOW_ART: CreatureArt = { id: "syscallow", name: "Syscallow", front: sheet("front"), back: sheet("back") };
+export const SYSCALLOW_ART: CreatureArt = lazy({ id: "syscallow", name: "Syscallow" }, { front: () => sheet("front"), back: () => sheet("back") });

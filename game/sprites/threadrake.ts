@@ -1,5 +1,6 @@
 import type { CreatureArt } from "@/lib/creature";
 import { PixelCanvas, type Grid, type SpriteSheet } from "@/lib/pixel";
+import { lazy } from "@/lib/lazy";
 
 /**
  * Threadrake: Bytling's evolved form, a process grown into a small upright
@@ -177,4 +178,4 @@ function sheet(side: "front" | "back"): SpriteSheet {
   };
 }
 
-export const THREADRAKE_ART: CreatureArt = { id: "threadrake", name: "Threadrake", front: sheet("front"), back: sheet("back") };
+export const THREADRAKE_ART: CreatureArt = lazy({ id: "threadrake", name: "Threadrake" }, { front: () => sheet("front"), back: () => sheet("back") });

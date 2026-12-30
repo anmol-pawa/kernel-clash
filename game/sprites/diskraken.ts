@@ -1,5 +1,6 @@
 import type { CreatureArt } from "@/lib/creature";
 import { PixelCanvas, type Grid, type SpriteSheet } from "@/lib/pixel";
+import { lazy } from "@/lib/lazy";
 
 /**
  * Diskraken, boss of the Platter Peak Gym (storage): a moss-green kraken
@@ -240,4 +241,4 @@ function sheet(side: "front" | "back"): SpriteSheet {
   };
 }
 
-export const DISKRAKEN_ART: CreatureArt = { id: "diskraken", name: "Diskraken", boss: true, front: sheet("front"), back: sheet("back") };
+export const DISKRAKEN_ART: CreatureArt = lazy({ id: "diskraken", name: "Diskraken", boss: true }, { front: () => sheet("front"), back: () => sheet("back") });

@@ -1,5 +1,6 @@
 import type { CreatureArt } from "@/lib/creature";
 import { PixelCanvas, type Grid, type SpriteSheet } from "@/lib/pixel";
+import { lazy } from "@/lib/lazy";
 
 /**
  * Bytling: the starter and title-screen mascot, a round little process-sprite
@@ -138,6 +139,6 @@ function sheet(side: "front" | "back"): SpriteSheet {
   };
 }
 
-export const BYTLING_ART: CreatureArt = { id: "bytling", name: "Bytling", front: sheet("front"), back: sheet("back") };
+export const BYTLING_ART: CreatureArt = lazy({ id: "bytling", name: "Bytling" }, { front: () => sheet("front"), back: () => sheet("back") });
 /** Front sheet, used by the title screen. */
 export const BYTLING = BYTLING_ART.front;

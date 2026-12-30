@@ -1,5 +1,6 @@
 import type { CreatureArt } from "@/lib/creature";
 import { PixelCanvas, type Grid, type SpriteSheet } from "@/lib/pixel";
+import { lazy } from "@/lib/lazy";
 
 /**
  * Trapjaw, boss of the Bootstrap Gym (OS basics): a squat gatekeeper whose
@@ -183,4 +184,4 @@ function sheet(side: "front" | "back"): SpriteSheet {
   };
 }
 
-export const TRAPJAW_ART: CreatureArt = { id: "trapjaw", name: "Trapjaw", boss: true, front: sheet("front"), back: sheet("back") };
+export const TRAPJAW_ART: CreatureArt = lazy({ id: "trapjaw", name: "Trapjaw", boss: true }, { front: () => sheet("front"), back: () => sheet("back") });

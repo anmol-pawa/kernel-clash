@@ -1,5 +1,6 @@
 import type { CreatureArt } from "@/lib/creature";
 import { PixelCanvas, type Grid, type SpriteSheet } from "@/lib/pixel";
+import { lazy } from "@/lib/lazy";
 
 /**
  * Glitchit: a wild software-bug beetle, the first foe you meet. A crimson
@@ -159,5 +160,5 @@ function sheet(side: "front" | "back"): SpriteSheet {
   };
 }
 
-export const GLITCHIT_ART: CreatureArt = { id: "glitchit", name: "Glitchit", front: sheet("front"), back: sheet("back") };
+export const GLITCHIT_ART: CreatureArt = lazy({ id: "glitchit", name: "Glitchit" }, { front: () => sheet("front"), back: () => sheet("back") });
 export const GLITCHIT = GLITCHIT_ART.front;

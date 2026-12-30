@@ -1,5 +1,5 @@
 import { GYMS, type Gym } from "@/content/gyms";
-import { lessonsOf } from "@/content/lessons";
+import { LESSON_INDEX } from "@/content/saveIndex";
 import { TRAINER_BATTLES } from "./gymBattle";
 
 export type GymState = "cleared" | "open" | "locked";
@@ -36,8 +36,8 @@ export type GymFlow = {
 
 export function gymFlow(gym: Gym, save: { badges: readonly string[]; lessons: readonly string[]; trainers: Readonly<Record<string, number>> }): GymFlow {
   const state = gymState(gym, save.badges);
-  const ls = lessonsOf(gym.id);
-  const lessons = { done: ls.filter((l) => save.lessons.includes(l.id)).length, total: ls.length };
+  const ls = LESSON_INDEX[gym.id] ?? [];
+  const lessons = { done: ls.filter((id) => save.lessons.includes(id)).length, total: ls.length };
   const total = gym.trainer ? TRAINER_BATTLES : 0;
   const trainers = { won: Math.min(total, Math.max(0, Math.floor(save.trainers[gym.id] ?? 0))), total };
   const bossReady = state === "cleared" || (state === "open" && trainers.won >= total);

@@ -1,8 +1,7 @@
 /** Turns a save (plus lab progress) into the numbers achievements and the trainer card read. */
 import { GYMS } from "@/content/gyms";
-import { INTERVIEW_CHAINS } from "@/content/interviewChains";
 import { dexCounts } from "@/content/kerneldex";
-import { LESSON_IDS } from "@/content/lessons";
+import { CHAIN_INDEX, LESSON_IDS } from "@/content/saveIndex";
 import { ELITES, CHAMPION } from "@/content/league";
 import { STARTERS } from "@/content/starters";
 import type { Facts } from "@/game/engine/achievements";
@@ -26,8 +25,8 @@ export function trainerFacts(s: SaveData, labs: Record<LabId, number>): Facts {
     dailyScore: s.daily.score,
     dailyLength: DAILY_LENGTH,
     mockPct: best && best.max > 0 ? Math.floor((best.points * 100) / best.max) : 0,
-    chainsPerfect: INTERVIEW_CHAINS.filter((c) => s.chains[c.id] === c.links.length * 2).length,
-    chainTotal: INTERVIEW_CHAINS.length,
+    chainsPerfect: CHAIN_INDEX.filter((c) => s.chains[c.id] === c.max).length,
+    chainTotal: CHAIN_INDEX.length,
     elites: ELITES.filter((e) => s.league.includes(e.id)).length,
     eliteTotal: ELITES.length,
     champion: s.league.includes(CHAMPION.id) ? 1 : 0,

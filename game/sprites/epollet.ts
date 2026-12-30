@@ -1,5 +1,6 @@
 import type { CreatureArt } from "@/lib/creature";
 import { PixelCanvas, type Grid, type SpriteSheet } from "@/lib/pixel";
+import { lazy } from "@/lib/lazy";
 
 /**
  * Epollet, the Ringwind Gym's trainer creature: a teal chameleon that watches
@@ -155,4 +156,4 @@ function sheet(side: "front" | "back"): SpriteSheet {
   };
 }
 
-export const EPOLLET_ART: CreatureArt = { id: "epollet", name: "Epollet", front: sheet("front"), back: sheet("back") };
+export const EPOLLET_ART: CreatureArt = lazy({ id: "epollet", name: "Epollet" }, { front: () => sheet("front"), back: () => sheet("back") });

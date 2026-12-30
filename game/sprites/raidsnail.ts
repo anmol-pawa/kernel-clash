@@ -1,5 +1,6 @@
 import type { CreatureArt } from "@/lib/creature";
 import { PixelCanvas, type Grid, type SpriteSheet } from "@/lib/pixel";
+import { lazy } from "@/lib/lazy";
 
 /**
  * Raidsnail: Spinnail's evolved form. Its shell has grown into a mirrored
@@ -173,4 +174,4 @@ function sheet(side: "front" | "back"): SpriteSheet {
   };
 }
 
-export const RAIDSNAIL_ART: CreatureArt = { id: "raidsnail", name: "Raidsnail", front: sheet("front"), back: sheet("back") };
+export const RAIDSNAIL_ART: CreatureArt = lazy({ id: "raidsnail", name: "Raidsnail" }, { front: () => sheet("front"), back: () => sheet("back") });

@@ -1,5 +1,6 @@
 import type { CreatureArt } from "@/lib/creature";
 import { PixelCanvas, type Grid, type SpriteSheet } from "@/lib/pixel";
+import { lazy } from "@/lib/lazy";
 
 /**
  * Preemptor, the League's Elite of the Scheduler: a regal indigo beetle-knight
@@ -168,4 +169,4 @@ function sheet(side: "front" | "back"): SpriteSheet {
   };
 }
 
-export const PREEMPTOR_ART: CreatureArt = { id: "preemptor", name: "Preemptor", boss: true, front: sheet("front"), back: sheet("back") };
+export const PREEMPTOR_ART: CreatureArt = lazy({ id: "preemptor", name: "Preemptor", boss: true }, { front: () => sheet("front"), back: () => sheet("back") });

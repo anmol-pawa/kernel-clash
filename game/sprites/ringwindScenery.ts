@@ -1,5 +1,6 @@
 import { PixelCanvas, type SpriteSheet } from "@/lib/pixel";
 import type { Backdrop } from "./scenery";
+import { lazy } from "@/lib/lazy";
 
 /**
  * Ringwind Gym's battle scene: a windy teal coast at dusk. Far off, two huge
@@ -85,7 +86,7 @@ function ringHorizon(): string[] {
   return k.toGrid();
 }
 
-export const RING_HORIZON: SpriteSheet = { name: "Ringwind coast", palette: RW_COLOURS, idle: [ringHorizon()] };
+export const RING_HORIZON: SpriteSheet = lazy({ name: "Ringwind coast", palette: RW_COLOURS }, { idle: () => [ringHorizon()] });
 
 /** A standing ring pylon: a slotted stone post with a glowing amber packet in one slot. */
 function ringPylon(): string[] {
@@ -102,7 +103,7 @@ function ringPylon(): string[] {
   k.outline("o");
   return k.toGrid();
 }
-export const RING_PYLON: SpriteSheet = { name: "Ring pylon", palette: RW_COLOURS, idle: [ringPylon()] };
+export const RING_PYLON: SpriteSheet = lazy({ name: "Ring pylon", palette: RW_COLOURS }, { idle: () => [ringPylon()] });
 
 /** A glass-green boulder with a light edge. */
 function glassRock(): string[] {
@@ -113,7 +114,7 @@ function glassRock(): string[] {
   k.outline("o");
   return k.toGrid();
 }
-export const GLASS_ROCK: SpriteSheet = { name: "Glass rock", palette: RW_COLOURS, idle: [glassRock()] };
+export const GLASS_ROCK: SpriteSheet = lazy({ name: "Glass rock", palette: RW_COLOURS }, { idle: () => [glassRock()] });
 
 /** Wind ripples in the sand. */
 function windRipple(): string[] {
@@ -124,7 +125,7 @@ function windRipple(): string[] {
   k.outline("o");
   return k.toGrid();
 }
-export const WIND_RIPPLE: SpriteSheet = { name: "Wind ripple", palette: RW_COLOURS, idle: [windRipple()] };
+export const WIND_RIPPLE: SpriteSheet = lazy({ name: "Wind ripple", palette: RW_COLOURS }, { idle: () => [windRipple()] });
 
 /** A battle platform: a flat ring disc with slots and a magenta fin-crest stone. */
 function ringPlatform(): string[] {
@@ -141,7 +142,7 @@ function ringPlatform(): string[] {
   k.outline("o");
   return k.toGrid();
 }
-export const RING_PLATFORM: SpriteSheet = { name: "Ring platform", palette: RW_COLOURS, idle: [ringPlatform()] };
+export const RING_PLATFORM: SpriteSheet = lazy({ name: "Ring platform", palette: RW_COLOURS }, { idle: () => [ringPlatform()] });
 
 export const RINGWIND: Backdrop = {
   name: "Ringwind Coast",

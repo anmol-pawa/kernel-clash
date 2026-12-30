@@ -12,6 +12,7 @@
     "test": "vitest run",
     "icons": "node scripts/gen-icons.mjs",
     "smoke": "node scripts/smoke.mjs",
+    "perf": "node scripts/perf.mjs",
     "build:pages": "STATIC_EXPORT=1 BASE_PATH=${BASE_PATH-/kernel-clash} next build && BASE_PATH=${BASE_PATH-/kernel-clash} node scripts/gen-sw.mjs"
   },
   "dependencies": {

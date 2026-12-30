@@ -4,10 +4,9 @@
  * try/catch so private windows and blocked storage just mean "no saves".
  * Adapted from Query Clash's save.
  */
-import { INTERVIEW_CHAINS } from "@/content/interviewChains";
 import { useSyncExternalStore } from "react";
 import { DEX_IDS, dexEntry, dexStatus } from "@/content/kerneldex";
-import { LESSON_IDS } from "@/content/lessons";
+import { CHAIN_INDEX, LESSON_IDS } from "@/content/saveIndex";
 import { GYMS } from "@/content/gyms";
 import { ALL_FOES } from "@/content/league";
 import { START_XP, STARTERS } from "@/content/starters";
@@ -103,9 +102,9 @@ function parseInterviewBest(v: unknown): InterviewBest | null {
 function parseChains(v: unknown): Record<string, number> {
   const out: Record<string, number> = {};
   if (!v || typeof v !== "object" || Array.isArray(v)) return out;
-  for (const c of INTERVIEW_CHAINS) {
+  for (const c of CHAIN_INDEX) {
     const n = (v as Record<string, unknown>)[c.id];
-    if (typeof n === "number" && Number.isInteger(n) && n >= 0) out[c.id] = Math.min(n, c.links.length * 2);
+    if (typeof n === "number" && Number.isInteger(n) && n >= 0) out[c.id] = Math.min(n, c.max);
   }
   return out;
 }

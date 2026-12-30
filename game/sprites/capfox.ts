@@ -1,5 +1,6 @@
 import type { CreatureArt } from "@/lib/creature";
 import { PixelCanvas, type Grid, type SpriteSheet } from "@/lib/pixel";
+import { lazy } from "@/lib/lazy";
 
 /**
  * Capfox, the isolation gym's trainer creature: a small teal fox that only
@@ -118,4 +119,4 @@ function sheet(side: "front" | "back"): SpriteSheet {
   };
 }
 
-export const CAPFOX_ART: CreatureArt = { id: "capfox", name: "Capfox", front: sheet("front"), back: sheet("back") };
+export const CAPFOX_ART: CreatureArt = lazy({ id: "capfox", name: "Capfox" }, { front: () => sheet("front"), back: () => sheet("back") });

@@ -1,5 +1,6 @@
 import type { CreatureArt } from "@/lib/creature";
 import { PixelCanvas, type Grid, type SpriteSheet } from "@/lib/pixel";
+import { lazy } from "@/lib/lazy";
 
 /**
  * Seekmole, the Platter Peak Gym's trainer creature: a burrowing mole that
@@ -158,4 +159,4 @@ function sheet(side: "front" | "back"): SpriteSheet {
   };
 }
 
-export const SEEKMOLE_ART: CreatureArt = { id: "seekmole", name: "Seekmole", front: sheet("front"), back: sheet("back") };
+export const SEEKMOLE_ART: CreatureArt = lazy({ id: "seekmole", name: "Seekmole" }, { front: () => sheet("front"), back: () => sheet("back") });

@@ -1,5 +1,6 @@
 import type { CreatureArt } from "@/lib/creature";
 import { PixelCanvas, type Grid, type SpriteSheet } from "@/lib/pixel";
+import { lazy } from "@/lib/lazy";
 
 /**
  * Mutexa, boss of the Mutex Marsh Gym (synchronization): a hooded
@@ -216,4 +217,4 @@ function sheet(side: "front" | "back"): SpriteSheet {
   };
 }
 
-export const MUTEXA_ART: CreatureArt = { id: "mutexa", name: "Mutexa", boss: true, front: sheet("front"), back: sheet("back") };
+export const MUTEXA_ART: CreatureArt = lazy({ id: "mutexa", name: "Mutexa", boss: true }, { front: () => sheet("front"), back: () => sheet("back") });

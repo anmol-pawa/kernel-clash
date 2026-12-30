@@ -1,5 +1,6 @@
 import type { CreatureArt } from "@/lib/creature";
 import { PixelCanvas, type Grid, type SpriteSheet } from "@/lib/pixel";
+import { lazy } from "@/lib/lazy";
 
 /**
  * Spinnail: the storage-type starter, a slow and steady lime snail whose
@@ -149,4 +150,4 @@ function sheet(side: "front" | "back"): SpriteSheet {
   };
 }
 
-export const SPINNAIL_ART: CreatureArt = { id: "spinnail", name: "Spinnail", front: sheet("front"), back: sheet("back") };
+export const SPINNAIL_ART: CreatureArt = lazy({ id: "spinnail", name: "Spinnail" }, { front: () => sheet("front"), back: () => sheet("back") });
