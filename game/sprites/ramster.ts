@@ -1,5 +1,6 @@
 import type { CreatureArt } from "@/lib/creature";
 import { PixelCanvas, type Grid, type SpriteSheet } from "@/lib/pixel";
+import { lazy } from "@/lib/lazy";
 
 /**
  * Ramster: the memory-type starter, a plump indigo hamster that hugs a RAM
@@ -161,4 +162,4 @@ function sheet(side: "front" | "back"): SpriteSheet {
   };
 }
 
-export const RAMSTER_ART: CreatureArt = { id: "ramster", name: "Ramster", front: sheet("front"), back: sheet("back") };
+export const RAMSTER_ART: CreatureArt = lazy({ id: "ramster", name: "Ramster" }, { front: () => sheet("front"), back: () => sheet("back") });

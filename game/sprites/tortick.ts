@@ -1,5 +1,6 @@
 import type { CreatureArt } from "@/lib/creature";
 import { PixelCanvas, type Grid, type SpriteSheet } from "@/lib/pixel";
+import { lazy } from "@/lib/lazy";
 
 /**
  * Tortick, the Clocktower Gym's trainer creature: a slow brass-shelled
@@ -224,4 +225,4 @@ function sheet(side: "front" | "back"): SpriteSheet {
   };
 }
 
-export const TORTICK_ART: CreatureArt = { id: "tortick", name: "Tortick", front: sheet("front"), back: sheet("back") };
+export const TORTICK_ART: CreatureArt = lazy({ id: "tortick", name: "Tortick" }, { front: () => sheet("front"), back: () => sheet("back") });

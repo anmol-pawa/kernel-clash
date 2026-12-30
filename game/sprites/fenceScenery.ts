@@ -1,5 +1,6 @@
 import { PixelCanvas, type SpriteSheet } from "@/lib/pixel";
 import type { Backdrop } from "./scenery";
+import { lazy } from "@/lib/lazy";
 
 /**
  * Fence Foundry Gym's battle scene: a violet dusk over a foundry yard. On the
@@ -80,7 +81,7 @@ function fenceHorizon(): string[] {
   for (let i = 0; i < 12; i++) k.rect(Math.floor(rnd() * (W - 6)), H - 6 + Math.floor(rnd() * 4), 3 + Math.floor(rnd() * 3), 1, "F");
   return k.toGrid();
 }
-export const FENCE_HORIZON: SpriteSheet = { name: "Fence foundry yard", palette: FF_COLOURS, idle: [fenceHorizon()] };
+export const FENCE_HORIZON: SpriteSheet = lazy({ name: "Fence foundry yard", palette: FF_COLOURS }, { idle: () => [fenceHorizon()] });
 
 /** A barrier post: an iron bar with a crossbar and a glowing orb on top. */
 function barrierPost(): string[] {
@@ -96,7 +97,7 @@ function barrierPost(): string[] {
   k.outline("o");
   return k.toGrid();
 }
-export const BARRIER_POST: SpriteSheet = { name: "Barrier post", palette: FF_COLOURS, idle: [barrierPost()] };
+export const BARRIER_POST: SpriteSheet = lazy({ name: "Barrier post", palette: FF_COLOURS }, { idle: () => [barrierPost()] });
 
 /** Stacked cache-line blocks, the top one lit. */
 function lineStack(): string[] {
@@ -111,7 +112,7 @@ function lineStack(): string[] {
   k.outline("o");
   return k.toGrid();
 }
-export const LINE_STACK: SpriteSheet = { name: "Cache-line stack", palette: FF_COLOURS, idle: [lineStack()] };
+export const LINE_STACK: SpriteSheet = lazy({ name: "Cache-line stack", palette: FF_COLOURS }, { idle: () => [lineStack()] });
 
 /** A flat slab tile with a green status lamp. */
 function slabTile(): string[] {
@@ -123,7 +124,7 @@ function slabTile(): string[] {
   k.outline("o");
   return k.toGrid();
 }
-export const SLAB_TILE: SpriteSheet = { name: "Slab tile", palette: FF_COLOURS, idle: [slabTile()] };
+export const SLAB_TILE: SpriteSheet = lazy({ name: "Slab tile", palette: FF_COLOURS }, { idle: () => [slabTile()] });
 
 /** A battle platform: a slab ruled in 64-byte cells with an amber CAS rune. */
 function slabPlatform(): string[] {
@@ -137,7 +138,7 @@ function slabPlatform(): string[] {
   k.outline("o");
   return k.toGrid();
 }
-export const SLAB_PLATFORM: SpriteSheet = { name: "Fence platform", palette: FF_COLOURS, idle: [slabPlatform()] };
+export const SLAB_PLATFORM: SpriteSheet = lazy({ name: "Fence platform", palette: FF_COLOURS }, { idle: () => [slabPlatform()] });
 
 export const FENCE_FOUNDRY: Backdrop = {
   name: "Fence Foundry",

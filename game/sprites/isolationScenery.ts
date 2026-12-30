@@ -1,5 +1,6 @@
 import { PixelCanvas, type SpriteSheet } from "@/lib/pixel";
 import type { Backdrop } from "./scenery";
+import { lazy } from "@/lib/lazy";
 
 /**
  * Sandbox Citadel Gym's battle scene: a teal dusk over a walled sandbox yard.
@@ -78,7 +79,7 @@ function citadelHorizon(): string[] {
   for (let i = 0; i < 12; i++) k.rect(Math.floor(rnd() * (W - 6)), H - 6 + Math.floor(rnd() * 4), 3 + Math.floor(rnd() * 3), 1, "F");
   return k.toGrid();
 }
-export const CITADEL_HORIZON: SpriteSheet = { name: "Sandbox citadel yard", palette: SC_COLOURS, idle: [citadelHorizon()] };
+export const CITADEL_HORIZON: SpriteSheet = lazy({ name: "Sandbox citadel yard", palette: SC_COLOURS }, { idle: () => [citadelHorizon()] });
 
 /** A bollard: a stone post with a ring and a glowing key lamp on top. */
 function keyBollard(): string[] {
@@ -94,7 +95,7 @@ function keyBollard(): string[] {
   k.outline("o");
   return k.toGrid();
 }
-export const KEY_BOLLARD: SpriteSheet = { name: "Key bollard", palette: SC_COLOURS, idle: [keyBollard()] };
+export const KEY_BOLLARD: SpriteSheet = lazy({ name: "Key bollard", palette: SC_COLOURS }, { idle: () => [keyBollard()] });
 
 /** Stacked sealed crates, the top one stamped with a red seal. */
 function sealedCrates(): string[] {
@@ -111,7 +112,7 @@ function sealedCrates(): string[] {
   k.outline("o");
   return k.toGrid();
 }
-export const SEALED_CRATES: SpriteSheet = { name: "Sealed crates", palette: SC_COLOURS, idle: [sealedCrates()] };
+export const SEALED_CRATES: SpriteSheet = lazy({ name: "Sealed crates", palette: SC_COLOURS }, { idle: () => [sealedCrates()] });
 
 /** A flat flagstone with a small key-slot mark. */
 function flagstone(): string[] {
@@ -123,7 +124,7 @@ function flagstone(): string[] {
   k.outline("o");
   return k.toGrid();
 }
-export const FLAGSTONE: SpriteSheet = { name: "Flagstone", palette: SC_COLOURS, idle: [flagstone()] };
+export const FLAGSTONE: SpriteSheet = lazy({ name: "Flagstone", palette: SC_COLOURS }, { idle: () => [flagstone()] });
 
 /** A battle platform: a flagstone disc with a gold key rune. */
 function flagPlatform(): string[] {
@@ -138,7 +139,7 @@ function flagPlatform(): string[] {
   k.outline("o");
   return k.toGrid();
 }
-export const FLAG_PLATFORM: SpriteSheet = { name: "Citadel platform", palette: SC_COLOURS, idle: [flagPlatform()] };
+export const FLAG_PLATFORM: SpriteSheet = lazy({ name: "Citadel platform", palette: SC_COLOURS }, { idle: () => [flagPlatform()] });
 
 export const SANDBOX_CITADEL: Backdrop = {
   name: "Sandbox Citadel",

@@ -1,4 +1,5 @@
 import { PixelCanvas, type Grid, type SpriteSheet } from "@/lib/pixel";
+import { lazy } from "@/lib/lazy";
 
 /** White-hot "bit orb" projectile, 3-frame shimmer. Tinted per move type on stage. */
 function orb(phase: number): Grid {
@@ -29,5 +30,5 @@ function spark(step: number): Grid {
 
 const FX_PALETTE = { 1: "#7f8aa8", 2: "#b9c4de", 3: "#e6ecf8", 4: "#ffffff" };
 
-export const BIT_ORB: SpriteSheet = { name: "Bit orb", palette: FX_PALETTE, idle: [orb(0), orb(1), orb(2)], fps: { idle: 12 } };
-export const IMPACT: SpriteSheet = { name: "Impact spark", palette: FX_PALETTE, idle: [spark(0), spark(1), spark(2)], fps: { idle: 14 } };
+export const BIT_ORB: SpriteSheet = lazy({ name: "Bit orb", palette: FX_PALETTE, fps: { idle: 12 } }, { idle: () => [orb(0), orb(1), orb(2)] });
+export const IMPACT: SpriteSheet = lazy({ name: "Impact spark", palette: FX_PALETTE, fps: { idle: 14 } }, { idle: () => [spark(0), spark(1), spark(2)] });

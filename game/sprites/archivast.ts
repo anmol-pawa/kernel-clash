@@ -1,5 +1,6 @@
 import type { CreatureArt } from "@/lib/creature";
 import { PixelCanvas, type Grid, type SpriteSheet } from "@/lib/pixel";
+import { lazy } from "@/lib/lazy";
 
 /**
  * Archivast, the League's Elite of Storage: a mammoth who forgets nothing. Its
@@ -173,4 +174,4 @@ function sheet(side: "front" | "back"): SpriteSheet {
   };
 }
 
-export const ARCHIVAST_ART: CreatureArt = { id: "archivast", name: "Archivast", boss: true, front: sheet("front"), back: sheet("back") };
+export const ARCHIVAST_ART: CreatureArt = lazy({ id: "archivast", name: "Archivast", boss: true }, { front: () => sheet("front"), back: () => sheet("back") });

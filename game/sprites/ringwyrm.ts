@@ -1,5 +1,6 @@
 import type { CreatureArt } from "@/lib/creature";
 import { PixelCanvas, type Grid, type SpriteSheet } from "@/lib/pixel";
+import { lazy } from "@/lib/lazy";
 
 /**
  * Ringwyrm, boss of the Ringwind Gym (modern Linux internals): a cyan wyrm
@@ -223,4 +224,4 @@ function sheet(side: "front" | "back"): SpriteSheet {
   };
 }
 
-export const RINGWYRM_ART: CreatureArt = { id: "ringwyrm", name: "Ringwyrm", boss: true, front: sheet("front"), back: sheet("back") };
+export const RINGWYRM_ART: CreatureArt = lazy({ id: "ringwyrm", name: "Ringwyrm", boss: true }, { front: () => sheet("front"), back: () => sheet("back") });

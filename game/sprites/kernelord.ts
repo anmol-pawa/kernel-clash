@@ -1,5 +1,6 @@
 import type { CreatureArt } from "@/lib/creature";
 import { PixelCanvas, type Grid, type SpriteSheet } from "@/lib/pixel";
+import { lazy } from "@/lib/lazy";
 
 /**
  * Kernelord, final boss of the Kernel Summit (the interview gauntlet): a
@@ -274,4 +275,4 @@ function sheet(side: "front" | "back"): SpriteSheet {
   };
 }
 
-export const KERNELORD_ART: CreatureArt = { id: "kernelord", name: "Kernelord", boss: true, front: sheet("front"), back: sheet("back") };
+export const KERNELORD_ART: CreatureArt = lazy({ id: "kernelord", name: "Kernelord", boss: true }, { front: () => sheet("front"), back: () => sheet("back") });

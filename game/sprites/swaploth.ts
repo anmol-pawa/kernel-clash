@@ -1,5 +1,6 @@
 import type { CreatureArt } from "@/lib/creature";
 import { PixelCanvas, type Grid, type SpriteSheet } from "@/lib/pixel";
+import { lazy } from "@/lib/lazy";
 
 /**
  * Swaploth, the Swapwood Gym's trainer creature: a drowsy sloth that keeps
@@ -176,4 +177,4 @@ function sheet(side: "front" | "back"): SpriteSheet {
   };
 }
 
-export const SWAPLOTH_ART: CreatureArt = { id: "swaploth", name: "Swaploth", front: sheet("front"), back: sheet("back") };
+export const SWAPLOTH_ART: CreatureArt = lazy({ id: "swaploth", name: "Swaploth" }, { front: () => sheet("front"), back: () => sheet("back") });

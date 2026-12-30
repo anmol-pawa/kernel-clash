@@ -1,5 +1,6 @@
 import type { CreatureArt } from "@/lib/creature";
 import { PixelCanvas, type Grid, type SpriteSheet } from "@/lib/pixel";
+import { lazy } from "@/lib/lazy";
 
 /**
  * Recursphinx, the League Champion: a seated stone sphinx that answers every
@@ -222,4 +223,4 @@ function sheet(side: "front" | "back"): SpriteSheet {
   };
 }
 
-export const RECURSPHINX_ART: CreatureArt = { id: "recursphinx", name: "Recursphinx", boss: true, front: sheet("front"), back: sheet("back") };
+export const RECURSPHINX_ART: CreatureArt = lazy({ id: "recursphinx", name: "Recursphinx", boss: true }, { front: () => sheet("front"), back: () => sheet("back") });

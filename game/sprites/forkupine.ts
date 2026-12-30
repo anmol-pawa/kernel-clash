@@ -1,5 +1,6 @@
 import type { CreatureArt } from "@/lib/creature";
 import { PixelCanvas, type Grid, type SpriteSheet } from "@/lib/pixel";
+import { lazy } from "@/lib/lazy";
 
 /**
  * Forkupine, the Fork Grove Gym's trainer creature: a grove porcupine whose
@@ -205,4 +206,4 @@ function sheet(side: "front" | "back"): SpriteSheet {
   };
 }
 
-export const FORKUPINE_ART: CreatureArt = { id: "forkupine", name: "Forkupine", front: sheet("front"), back: sheet("back") };
+export const FORKUPINE_ART: CreatureArt = lazy({ id: "forkupine", name: "Forkupine" }, { front: () => sheet("front"), back: () => sheet("back") });

@@ -1,5 +1,6 @@
 import type { CreatureArt } from "@/lib/creature";
 import { PixelCanvas, type Grid, type SpriteSheet } from "@/lib/pixel";
+import { lazy } from "@/lib/lazy";
 
 /**
  * Casbee, the memory-model gym's trainer creature: a round violet-and-gold
@@ -118,4 +119,4 @@ function sheet(side: "front" | "back"): SpriteSheet {
   };
 }
 
-export const CASBEE_ART: CreatureArt = { id: "casbee", name: "Casbee", front: sheet("front"), back: sheet("back") };
+export const CASBEE_ART: CreatureArt = lazy({ id: "casbee", name: "Casbee" }, { front: () => sheet("front"), back: () => sheet("back") });

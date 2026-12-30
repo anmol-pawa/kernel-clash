@@ -1,5 +1,6 @@
 import type { CreatureArt } from "@/lib/creature";
 import { PixelCanvas, type Grid, type SpriteSheet } from "@/lib/pixel";
+import { lazy } from "@/lib/lazy";
 
 /**
  * Pagolin, the Heap Harbor Gym's trainer creature: a pangolin whose armour is
@@ -160,4 +161,4 @@ function sheet(side: "front" | "back"): SpriteSheet {
   };
 }
 
-export const PAGOLIN_ART: CreatureArt = { id: "pagolin", name: "Pagolin", front: sheet("front"), back: sheet("back") };
+export const PAGOLIN_ART: CreatureArt = lazy({ id: "pagolin", name: "Pagolin" }, { front: () => sheet("front"), back: () => sheet("back") });

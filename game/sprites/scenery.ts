@@ -2,6 +2,7 @@ import { PixelCanvas, type SpriteSheet } from "@/lib/pixel";
 import { RINGWIND } from "./ringwindScenery";
 import { FENCE_FOUNDRY } from "./fenceScenery";
 import { SANDBOX_CITADEL } from "./isolationScenery";
+import { lazy } from "@/lib/lazy";
 
 /** Grass platform that creatures stand on (title screen and battles). */
 function platform(): string[] {
@@ -13,11 +14,10 @@ function platform(): string[] {
   return k.toGrid();
 }
 
-export const PLATFORM: SpriteSheet = {
+export const PLATFORM: SpriteSheet = lazy({
   name: "Grass platform",
   palette: { o: "#1c2a1a", d: "#2f5a2c", m: "#4b8a3a", l: "#7cc24f", L: "#b8e57a" },
-  idle: [platform()],
-};
+}, { idle: () => [platform()] });
 
 /** Distant "kernel city" skyline: server towers with lit windows. Seeded, so it's stable. */
 function skyline(): string[] {
@@ -46,11 +46,10 @@ function skyline(): string[] {
   return k.toGrid();
 }
 
-export const SKYLINE: SpriteSheet = {
+export const SKYLINE: SpriteSheet = lazy({
   name: "Kernel city skyline",
   palette: { f: "#2a2156", t: "#1d1640", T: "#3a2f78", w: "#ffe27a", W: "#5eead4" },
-  idle: [skyline()],
-};
+}, { idle: () => [skyline()] });
 
 /* ----------------------------------------------------------- Fork Grove */
 
@@ -138,7 +137,7 @@ const GROVE_PALETTE = {
   t: "#5eead4",
 };
 
-export const GROVE_TREES: SpriteSheet = { name: "Fork Grove tree line", palette: GROVE_PALETTE, idle: [groveTrees()] };
+export const GROVE_TREES: SpriteSheet = lazy({ name: "Fork Grove tree line", palette: GROVE_PALETTE }, { idle: () => [groveTrees()] });
 
 /** Gnarled roots that fork as they creep over the grove floor. */
 function groveRoots(): string[] {
@@ -155,11 +154,10 @@ function groveRoots(): string[] {
   return k.toGrid();
 }
 
-export const GROVE_ROOTS: SpriteSheet = {
+export const GROVE_ROOTS: SpriteSheet = lazy({
   name: "Grove roots",
   palette: { o: "#0d1f17", b: "#3b2a22", B: "#5e4433", c: "#8a6a4b", m: "#6fae4c" },
-  idle: [groveRoots()],
-};
+}, { idle: () => [groveRoots()] });
 
 /** A clump of glowing teal-capped mushrooms. */
 function groveShrooms(): string[] {
@@ -177,11 +175,10 @@ function groveShrooms(): string[] {
   return k.toGrid();
 }
 
-export const GROVE_SHROOMS: SpriteSheet = {
+export const GROVE_SHROOMS: SpriteSheet = lazy({
   name: "Grove mushrooms",
   palette: { o: "#0d1f17", s: "#bfae8e", S: "#e8dcc0", c: "#14786c", C: "#2bb7a0", L: "#5eead4", W: "#e6fffb", g: "#2f6e37" },
-  idle: [groveShrooms()],
-};
+}, { idle: () => [groveShrooms()] });
 
 /** A leafy grove bush with a forked twig poking out and a couple of glowing buds. */
 function groveBush(): string[] {
@@ -200,11 +197,10 @@ function groveBush(): string[] {
   return k.toGrid();
 }
 
-export const GROVE_BUSH: SpriteSheet = {
+export const GROVE_BUSH: SpriteSheet = lazy({
   name: "Grove bush",
   palette: { o: "#0d1f17", B: "#5e4433", g: "#1f4d2c", G: "#2f6e37", h: "#4f9a45", H: "#8fcf62", t: "#5eead4" },
-  idle: [groveBush()],
-};
+}, { idle: () => [groveBush()] });
 
 /** A tuft of grove grass with a couple of fallen leaves. */
 export const GROVE_TUFT: SpriteSheet = {
@@ -237,11 +233,10 @@ function rootPlatform(): string[] {
   return k.toGrid();
 }
 
-export const ROOT_PLATFORM: SpriteSheet = {
+export const ROOT_PLATFORM: SpriteSheet = lazy({
   name: "Mossy root platform",
   palette: { o: "#0d1f17", e: "#2a1d16", E: "#433024", b: "#3b2a22", B: "#5e4433", c: "#8a6a4b", d: "#24502c", m: "#3d7f3a", l: "#6fae4c", L: "#a8dc78" },
-  idle: [rootPlatform()],
-};
+}, { idle: () => [rootPlatform()] });
 
 /* ------------------------------------------------------------ Clocktower */
 
@@ -417,7 +412,7 @@ const CLOCK_PALETTE = {
   a: "#c23b3b",
 };
 
-export const CLOCK_SKYLINE: SpriteSheet = { name: "Clocktower skyline", palette: CLOCK_PALETTE, idle: [clockSkyline()] };
+export const CLOCK_SKYLINE: SpriteSheet = lazy({ name: "Clocktower skyline", palette: CLOCK_PALETTE }, { idle: () => [clockSkyline()] });
 
 /** A great brass cog sunk edge-on into the plaza, its rim teeth catching the dusk. */
 function plazaCog(): string[] {
@@ -430,11 +425,10 @@ function plazaCog(): string[] {
 
 const BRASS = { o: "#1b1426", B: "#6b4a1e", m: "#a8742a", l: "#d9a441", L: "#ffe08a" };
 
-export const PLAZA_COG: SpriteSheet = {
+export const PLAZA_COG: SpriteSheet = lazy({
   name: "Plaza cog",
   palette: { ...BRASS, e: "#5a4f62", E: "#3e3548" },
-  idle: [plazaCog()],
-};
+}, { idle: () => [plazaCog()] });
 
 /** An hourglass on a brass stand, its sand running from the top bulb to the bottom. */
 function hourglass(): string[] {
@@ -459,11 +453,10 @@ function hourglass(): string[] {
   return k.toGrid();
 }
 
-export const HOURGLASS: SpriteSheet = {
+export const HOURGLASS: SpriteSheet = lazy({
   name: "Hourglass",
   palette: { ...BRASS, g: "#9fc6d6", G: "#e3f4fa", y: "#f2cf7a", Y: "#c9973e" },
-  idle: [hourglass()],
-};
+}, { idle: () => [hourglass()] });
 
 /** A wrought-iron lamp post topped with a little lit clock, the plaza's street light. */
 function clockLamp(): string[] {
@@ -485,11 +478,10 @@ function clockLamp(): string[] {
   return k.toGrid();
 }
 
-export const CLOCK_LAMP: SpriteSheet = {
+export const CLOCK_LAMP: SpriteSheet = lazy({
   name: "Clock lamp post",
   palette: { ...BRASS, i: "#2e2838", I: "#5a5068", w: "#ffcf6b", W: "#fff2b8", c: "#cbb592", C: "#efe0bd", n: "#2a1d2e" },
-  idle: [clockLamp()],
-};
+}, { idle: () => [clockLamp()] });
 
 /** A few loose cobbles with a tuft of grass between them. */
 export const COBBLES: SpriteSheet = {
@@ -541,11 +533,10 @@ function cogPlatform(): string[] {
   return k.toGrid();
 }
 
-export const COG_PLATFORM: SpriteSheet = {
+export const COG_PLATFORM: SpriteSheet = lazy({
   name: "Cog dial platform",
   palette: { ...BRASS, e: "#2f2838", E: "#463d52", s: "#655a72", c: "#cbb592", C: "#efe0bd", n: "#2a1d2e", a: "#c23b3b" },
-  idle: [cogPlatform()],
-};
+}, { idle: () => [cogPlatform()] });
 
 /* ----------------------------------------------------------- Mutex Marsh */
 
@@ -613,7 +604,7 @@ function marshHorizon(): string[] {
   return k.toGrid();
 }
 
-export const MARSH_HORIZON: SpriteSheet = {
+export const MARSH_HORIZON: SpriteSheet = lazy({
   name: "Mutex Marsh bank",
   palette: {
     o: "#0b1a1e",
@@ -633,8 +624,7 @@ export const MARSH_HORIZON: SpriteSheet = {
     G: "#4f9a58",
     c: "#6b4a2e",
   },
-  idle: [marshHorizon()],
-};
+}, { idle: () => [marshHorizon()] });
 
 /** A tall clump of reeds with cattail heads. */
 function reedClump(): string[] {
@@ -654,11 +644,10 @@ function reedClump(): string[] {
   return k.toGrid();
 }
 
-export const MARSH_REEDS: SpriteSheet = {
+export const MARSH_REEDS: SpriteSheet = lazy({
   name: "Marsh reeds",
   palette: { o: "#0b1a1e", g: "#2d6b45", G: "#5aa85c", c: "#6b4a2e", C: "#a67c4e", m: "#1f4a38" },
-  idle: [reedClump()],
-};
+}, { idle: () => [reedClump()] });
 
 /** A cluster of lily pads with a glowing bud. */
 function lilyPads(): string[] {
@@ -675,11 +664,10 @@ function lilyPads(): string[] {
   return k.toGrid();
 }
 
-export const LILY_PADS: SpriteSheet = {
+export const LILY_PADS: SpriteSheet = lazy({
   name: "Lily pads",
   palette: { o: "#0b1a1e", g: "#24603f", G: "#3f8f50", h: "#78c466", p: "#ffe27a", P: "#5eead4" },
-  idle: [lilyPads()],
-};
+}, { idle: () => [lilyPads()] });
 
 /** A signal post standing in the shallows (the marsh's wait()/signal() lamp). */
 function signalProp(): string[] {
@@ -690,11 +678,10 @@ function signalProp(): string[] {
   return k.toGrid();
 }
 
-export const SIGNAL_POST: SpriteSheet = {
+export const SIGNAL_POST: SpriteSheet = lazy({
   name: "Signal post",
   palette: { o: "#0b1a1e", i: "#2c3a44", I: "#566a78", a: "#c23b3b", W: "#e8f0ee", R: "#ff5a4f", r: "#9a2a2a", t: "#6ef0a0", T: "#c8ffd8", m: "#1f4a38" },
-  idle: [signalProp()],
-};
+}, { idle: () => [signalProp()] });
 
 /** A mooring post wearing a big brass padlock: the marsh's mutex. */
 function lockPost(): string[] {
@@ -716,11 +703,10 @@ function lockPost(): string[] {
   return k.toGrid();
 }
 
-export const LOCK_POST: SpriteSheet = {
+export const LOCK_POST: SpriteSheet = lazy({
   name: "Padlock post",
   palette: { o: "#0b1a1e", b: "#3b2a22", B: "#5e4433", m: "#1f4a38", s: "#7e8a96", S: "#c4ced8", y: "#d9a441", Y: "#ffe08a", d: "#a8742a", k: "#2a1d2e" },
-  idle: [lockPost()],
-};
+}, { idle: () => [lockPost()] });
 
 /** A flat lily-pad platform on dark water, the Mutex Marsh version of the grass platform. */
 function padPlatform(): string[] {
@@ -740,11 +726,10 @@ function padPlatform(): string[] {
   return k.toGrid();
 }
 
-export const PAD_PLATFORM: SpriteSheet = {
+export const PAD_PLATFORM: SpriteSheet = lazy({
   name: "Lily pad platform",
   palette: { o: "#0b1a1e", w: "#16323a", W: "#245058", x: "#3b7a80", g: "#24603f", G: "#3f8f50", h: "#5fb35c", H: "#9be07a", p: "#d9a441", P: "#ffe08a" },
-  idle: [padPlatform()],
-};
+}, { idle: () => [padPlatform()] });
 
 /* --------------------------------------------------------- Gridlock Gym */
 
@@ -860,11 +845,10 @@ const GRIDLOCK_COLOURS = {
   h: "#8a8696",
 };
 
-export const GRIDLOCK_HORIZON: SpriteSheet = {
+export const GRIDLOCK_HORIZON: SpriteSheet = lazy({
   name: "Gridlock Gym street",
   palette: GRIDLOCK_COLOURS,
-  idle: [gridlockHorizon()],
-};
+}, { idle: () => [gridlockHorizon()] });
 
 /** A traffic light standing at the kerb, stuck on red. */
 function lightProp(): string[] {
@@ -875,11 +859,10 @@ function lightProp(): string[] {
   return k.toGrid();
 }
 
-export const TRAFFIC_LIGHT: SpriteSheet = {
+export const TRAFFIC_LIGHT: SpriteSheet = lazy({
   name: "Traffic light",
   palette: GRIDLOCK_COLOURS,
-  idle: [lightProp()],
-};
+}, { idle: () => [lightProp()] });
 
 /** Two cars nose to nose, neither able to back out. */
 function standoff(): string[] {
@@ -890,11 +873,10 @@ function standoff(): string[] {
   return k.toGrid();
 }
 
-export const STANDOFF_CARS: SpriteSheet = {
+export const STANDOFF_CARS: SpriteSheet = lazy({
   name: "Nose-to-nose cars",
   palette: GRIDLOCK_COLOURS,
-  idle: [standoff()],
-};
+}, { idle: () => [standoff()] });
 
 /** An orange traffic cone with two reflective bands. */
 function cone(): string[] {
@@ -912,11 +894,10 @@ function cone(): string[] {
   return k.toGrid();
 }
 
-export const CONE: SpriteSheet = {
+export const CONE: SpriteSheet = lazy({
   name: "Traffic cone",
   palette: { ...GRIDLOCK_COLOURS, n: "#e8742a", N: "#ffa45a", w: "#f4b27a" },
-  idle: [cone()],
-};
+}, { idle: () => [cone()] });
 
 /** A patch of asphalt with a cracked kerb stripe, scattered over the ground. */
 function asphalt(): string[] {
@@ -929,11 +910,10 @@ function asphalt(): string[] {
   return k.toGrid();
 }
 
-export const ASPHALT: SpriteSheet = {
+export const ASPHALT: SpriteSheet = lazy({
   name: "Asphalt patch",
   palette: GRIDLOCK_COLOURS,
-  idle: [asphalt()],
-};
+}, { idle: () => [asphalt()] });
 
 /** A round manhole-cover platform with a yellow ring: an intersection to stand in. */
 function crossingPlatform(): string[] {
@@ -948,11 +928,10 @@ function crossingPlatform(): string[] {
   return k.toGrid();
 }
 
-export const CROSSING_PLATFORM: SpriteSheet = {
+export const CROSSING_PLATFORM: SpriteSheet = lazy({
   name: "Intersection platform",
   palette: { ...GRIDLOCK_COLOURS, a: "#2c2a36", A: "#403d4c", s: "#58546a", S: "#767288", W: "#e8e4ee" },
-  idle: [crossingPlatform()],
-};
+}, { idle: () => [crossingPlatform()] });
 
 /* ---------------------------------------------------------- Heap Harbor */
 
@@ -1052,11 +1031,10 @@ const HARBOR_COLOURS = {
   h: "#c8d4e4",
 };
 
-export const HARBOR_HORIZON: SpriteSheet = {
+export const HARBOR_HORIZON: SpriteSheet = lazy({
   name: "Heap Harbor quay",
   palette: HARBOR_COLOURS,
-  idle: [harborHorizon()],
-};
+}, { idle: () => [harborHorizon()] });
 
 /** A stack of containers with a gap in the middle row: a hole too small for the next block. */
 function containerStack(): string[] {
@@ -1071,11 +1049,10 @@ function containerStack(): string[] {
   return k.toGrid();
 }
 
-export const CONTAINER_STACK: SpriteSheet = {
+export const CONTAINER_STACK: SpriteSheet = lazy({
   name: "Container stack",
   palette: HARBOR_COLOURS,
-  idle: [containerStack()],
-};
+}, { idle: () => [containerStack()] });
 
 /** A mooring bollard on the quay edge with a coil of rope. */
 function bollard(): string[] {
@@ -1090,11 +1067,10 @@ function bollard(): string[] {
   return k.toGrid();
 }
 
-export const BOLLARD: SpriteSheet = {
+export const BOLLARD: SpriteSheet = lazy({
   name: "Mooring bollard",
   palette: HARBOR_COLOURS,
-  idle: [bollard()],
-};
+}, { idle: () => [bollard()] });
 
 /** A little wooden crate, the sort a small allocation fits in. */
 function crate(): string[] {
@@ -1110,11 +1086,10 @@ function crate(): string[] {
   return k.toGrid();
 }
 
-export const CRATE: SpriteSheet = {
+export const CRATE: SpriteSheet = lazy({
   name: "Wooden crate",
   palette: HARBOR_COLOURS,
-  idle: [crate()],
-};
+}, { idle: () => [crate()] });
 
 /** A patch of wet planks with a nail head or two, scattered over the ground. */
 function planks(): string[] {
@@ -1128,11 +1103,10 @@ function planks(): string[] {
   return k.toGrid();
 }
 
-export const PLANKS: SpriteSheet = {
+export const PLANKS: SpriteSheet = lazy({
   name: "Wet planks",
   palette: HARBOR_COLOURS,
-  idle: [planks()],
-};
+}, { idle: () => [planks()] });
 
 /** A pier platform: planks laid as a grid of fixed-size pages, with a gold page being addressed. */
 function pierPlatform(): string[] {
@@ -1147,11 +1121,10 @@ function pierPlatform(): string[] {
   return k.toGrid();
 }
 
-export const PIER_PLATFORM: SpriteSheet = {
+export const PIER_PLATFORM: SpriteSheet = lazy({
   name: "Pier platform",
   palette: HARBOR_COLOURS,
-  idle: [pierPlatform()],
-};
+}, { idle: () => [pierPlatform()] });
 
 /* ------------------------------------------------------------- Swapwood */
 
@@ -1233,11 +1206,10 @@ function swapHorizon(): string[] {
   return k.toGrid();
 }
 
-export const SWAP_HORIZON: SpriteSheet = {
+export const SWAP_HORIZON: SpriteSheet = lazy({
   name: "Swapwood treeline",
   palette: SWAP_COLOURS,
-  idle: [swapHorizon()],
-};
+}, { idle: () => [swapHorizon()] });
 
 /** A small tree hung with page cards, a couple of them gold (in a frame). */
 function pageTree(): string[] {
@@ -1253,11 +1225,10 @@ function pageTree(): string[] {
   return k.toGrid();
 }
 
-export const PAGE_TREE: SpriteSheet = {
+export const PAGE_TREE: SpriteSheet = lazy({
   name: "Page tree",
   palette: SWAP_COLOURS,
-  idle: [pageTree()],
-};
+}, { idle: () => [pageTree()] });
 
 /** A signpost with an arrow up (page-in) and an arrow down (page-out). */
 function swapSign(): string[] {
@@ -1278,11 +1249,10 @@ function swapSign(): string[] {
   return k.toGrid();
 }
 
-export const SWAP_SIGN: SpriteSheet = {
+export const SWAP_SIGN: SpriteSheet = lazy({
   name: "Swap signpost",
   palette: SWAP_COLOURS,
-  idle: [swapSign()],
-};
+}, { idle: () => [swapSign()] });
 
 /** A stack of cards lying on the moss: the pages waiting to be evicted. */
 function cardPile(): string[] {
@@ -1300,11 +1270,10 @@ function cardPile(): string[] {
   return k.toGrid();
 }
 
-export const CARD_PILE: SpriteSheet = {
+export const CARD_PILE: SpriteSheet = lazy({
   name: "Card pile",
   palette: SWAP_COLOURS,
-  idle: [cardPile()],
-};
+}, { idle: () => [cardPile()] });
 
 /** Glowing violet toadstools, the glow of a page being touched. */
 function glowShrooms(): string[] {
@@ -1319,11 +1288,10 @@ function glowShrooms(): string[] {
   return k.toGrid();
 }
 
-export const GLOW_SHROOMS: SpriteSheet = {
+export const GLOW_SHROOMS: SpriteSheet = lazy({
   name: "Glow toadstools",
   palette: SWAP_COLOURS,
-  idle: [glowShrooms()],
-};
+}, { idle: () => [glowShrooms()] });
 
 /** Leaf litter and moss on the ground. */
 function mossPatch(): string[] {
@@ -1336,11 +1304,10 @@ function mossPatch(): string[] {
   return k.toGrid();
 }
 
-export const MOSS_PATCH: SpriteSheet = {
+export const MOSS_PATCH: SpriteSheet = lazy({
   name: "Moss patch",
   palette: SWAP_COLOURS,
-  idle: [mossPatch()],
-};
+}, { idle: () => [mossPatch()] });
 
 /** A tree-ring platform: a sawn stump whose rings are a grid of frame slots, one lit gold. */
 function stumpPlatform(): string[] {
@@ -1356,11 +1323,10 @@ function stumpPlatform(): string[] {
   return k.toGrid();
 }
 
-export const STUMP_PLATFORM: SpriteSheet = {
+export const STUMP_PLATFORM: SpriteSheet = lazy({
   name: "Stump platform",
   palette: SWAP_COLOURS,
-  idle: [stumpPlatform()],
-};
+}, { idle: () => [stumpPlatform()] });
 
 /* ---------------------------------------------------------- Platter Peak */
 
@@ -1438,11 +1404,10 @@ function peakHorizon(): string[] {
   return k.toGrid();
 }
 
-export const PEAK_HORIZON: SpriteSheet = {
+export const PEAK_HORIZON: SpriteSheet = lazy({
   name: "Platter Peak range",
   palette: PEAK_COLOURS,
-  idle: [peakHorizon()],
-};
+}, { idle: () => [peakHorizon()] });
 
 /** A stack of platters, each a thin disc with a bright rim and a spindle hole, leaning a little. */
 function platterStack(): string[] {
@@ -1458,11 +1423,10 @@ function platterStack(): string[] {
   return k.toGrid();
 }
 
-export const PLATTER_STACK: SpriteSheet = {
+export const PLATTER_STACK: SpriteSheet = lazy({
   name: "Platter stack",
   palette: PEAK_COLOURS,
-  idle: [platterStack()],
-};
+}, { idle: () => [platterStack()] });
 
 /** A read-write head post: a pivot with an arm and a little red head, as if left parked on the slope. */
 function headPost(): string[] {
@@ -1481,11 +1445,10 @@ function headPost(): string[] {
   return k.toGrid();
 }
 
-export const HEAD_POST: SpriteSheet = {
+export const HEAD_POST: SpriteSheet = lazy({
   name: "Head post",
   palette: PEAK_COLOURS,
-  idle: [headPost()],
-};
+}, { idle: () => [headPost()] });
 
 /** A slate boulder with a glint of snow. */
 function slateRock(): string[] {
@@ -1497,11 +1460,10 @@ function slateRock(): string[] {
   return k.toGrid();
 }
 
-export const SLATE_ROCK: SpriteSheet = {
+export const SLATE_ROCK: SpriteSheet = lazy({
   name: "Slate rock",
   palette: PEAK_COLOURS,
-  idle: [slateRock()],
-};
+}, { idle: () => [slateRock()] });
 
 /** Ring-scored ground: a few concentric track arcs etched into the stone. */
 function trackScore(): string[] {
@@ -1514,11 +1476,10 @@ function trackScore(): string[] {
   return k.toGrid();
 }
 
-export const TRACK_SCORE: SpriteSheet = {
+export const TRACK_SCORE: SpriteSheet = lazy({
   name: "Track score",
   palette: PEAK_COLOURS,
-  idle: [trackScore()],
-};
+}, { idle: () => [trackScore()] });
 
 /** A platter platform: a disc whose rings are tracks, with the gold read head sitting on one. */
 function platterPlatform(): string[] {
@@ -1534,11 +1495,10 @@ function platterPlatform(): string[] {
   return k.toGrid();
 }
 
-export const PLATTER_PLATFORM: SpriteSheet = {
+export const PLATTER_PLATFORM: SpriteSheet = lazy({
   name: "Platter platform",
   palette: PEAK_COLOURS,
-  idle: [platterPlatform()],
-};
+}, { idle: () => [platterPlatform()] });
 
 /* ------------------------------------------------------------ Backdrops */
 

@@ -1,5 +1,6 @@
 import type { CreatureArt } from "@/lib/creature";
 import { PixelCanvas, type Grid, type SpriteSheet } from "@/lib/pixel";
+import { lazy } from "@/lib/lazy";
 
 /**
  * Cyclowl, the Gridlock Gym's trainer creature: a round brown owl whose big
@@ -179,4 +180,4 @@ function sheet(side: "front" | "back"): SpriteSheet {
   };
 }
 
-export const CYCLOWL_ART: CreatureArt = { id: "cyclowl", name: "Cyclowl", front: sheet("front"), back: sheet("back") };
+export const CYCLOWL_ART: CreatureArt = lazy({ id: "cyclowl", name: "Cyclowl" }, { front: () => sheet("front"), back: () => sheet("back") });

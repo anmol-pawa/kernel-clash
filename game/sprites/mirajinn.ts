@@ -1,5 +1,6 @@
 import type { CreatureArt } from "@/lib/creature";
 import { PixelCanvas, type Grid, type SpriteSheet } from "@/lib/pixel";
+import { lazy } from "@/lib/lazy";
 
 /**
  * Mirajinn, the League's Elite of Memory: a teal djinn who rises in smoke out
@@ -206,4 +207,4 @@ function sheet(side: "front" | "back"): SpriteSheet {
   };
 }
 
-export const MIRAJINN_ART: CreatureArt = { id: "mirajinn", name: "Mirajinn", boss: true, front: sheet("front"), back: sheet("back") };
+export const MIRAJINN_ART: CreatureArt = lazy({ id: "mirajinn", name: "Mirajinn", boss: true }, { front: () => sheet("front"), back: () => sheet("back") });

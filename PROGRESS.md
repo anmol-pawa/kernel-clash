@@ -1246,3 +1246,27 @@ Each hourly routine run appends an entry: date (IST), task, what changed, how it
 - Verified: lint, typecheck, `npm test` (91 files, 1426 tests), `build:pages`, `npm run smoke`. Playwright on the static export at desktop, iPhone 14 portrait and landscape: download, copy, a rejected paste, load the file, replace, undo; 44 px controls, no console errors or horizontal overflow; screenshots reviewed.
 - Known gaps: not tried on a real iPhone (file download from the Home Screen app in particular; COPY TEXT is the fallback). An older cached version of the game that imports a newer backup drops fields it doesn't know, unless the backup format number was raised.
 - Next: 11.3, performance budget.
+
+## 2026-12-31: 11.3 performance budget (run 180)
+- Lock taken; no unmerged branches except `gh-pages`. CI and Pages were green on 8b4447f. 10.3 stays blocked (no C++ judge in this session).
+- `npm run perf` (`scripts/perf.mjs`): first-load JS of every exported route (script tags, gzipped) against `scripts/perf-budget.json`; `--frames` adds a cold load and battle frame cost on iPhone 14, CPU /4, 9 Mbit/s and 170 ms round trip. Smoke and perf share `scripts/lib/browser.mjs`.
+- Fixed two costs it showed. The save parser and region map imported every lesson and interview chain; they now read `content/saveIndex.ts` (a test keeps it equal to the catalogs). All creature and scenery art was drawn when its module loaded; it is now drawn on first use (`lib/lazy.ts`). All 135 sprite exports hashed identical before and after.
+
+| First-load JS, KB gzipped | before | after |
+| --- | --- | --- |
+| title | 161 | 161 |
+| map | 287 | 227 |
+| quick battle | 304 | 245 |
+| labs (largest) | 227 | 169 |
+| gyms | 434 | 391 |
+| League fights | 449 | 406 |
+
+| Throttled iPhone 14 (headless Chromium, software WebGL) | before | after |
+| --- | --- | --- |
+| `/battle/` stage drawn | 4257 ms | 2586-2723 ms (3 runs) |
+| longest main-thread block on that load | 2111 ms | 283 ms |
+
+- Battle frame callbacks, after: idle median 1.3-1.5 ms, p95 2.3-2.6 ms; during a move p95 5.2-8.6 ms, max about 36 ms, 3-4 long tasks. Frame rate read 36-41 idle and 27-28 in a move, but headless software rendering says nothing about a real phone's frame rate.
+- Verified: lint, typecheck, `npm test` (94 files, 1433 tests), `build:pages`, `npm run perf`, `npm run smoke` (248 loads). Screenshots of title, map, quick battle, a gym, a League fight and `/dev/sprites` at desktop and iPhone 14, plus landscape for three of them: art intact, no console errors or overflow.
+- Known gaps: nothing measured on a real iPhone; `perf` is not run in CI; gym, review and League routes still load 390-406 KB because they ship every question pool (splitting pools per gym is the next gain).
+- Next: 11.4, refresh `docs/COVERAGE.md`.

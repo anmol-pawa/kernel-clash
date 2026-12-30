@@ -1,5 +1,6 @@
 import { GYMS, type Gym } from "@/content/gyms";
 import { PixelCanvas, type Grid, type Palette, type SpriteSheet } from "@/lib/pixel";
+import { lazy } from "@/lib/lazy";
 
 /**
  * The region overworld: a pixel map drawn by code (seeded, so it is the same on
@@ -452,7 +453,7 @@ function marker(bob: number, blink: boolean): Grid {
   return k.toGrid();
 }
 
-export const MAP_MARKER: SpriteSheet = {
+export const MAP_MARKER: SpriteSheet = lazy({
   name: "Map marker",
   palette: {
     o: "#170f2e",
@@ -470,6 +471,5 @@ export const MAP_MARKER: SpriteSheet = {
     y: "#ffe27a",
     s: "#3a2a5c",
   },
-  idle: [marker(1, false), marker(0, false), marker(1, false), marker(0, true)],
   fps: { idle: 3 },
-};
+}, { idle: () => [marker(1, false), marker(0, false), marker(1, false), marker(0, true)] });

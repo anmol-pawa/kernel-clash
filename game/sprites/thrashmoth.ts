@@ -1,5 +1,6 @@
 import type { CreatureArt } from "@/lib/creature";
 import { PixelCanvas, type Grid, type SpriteSheet } from "@/lib/pixel";
+import { lazy } from "@/lib/lazy";
 
 /**
  * Thrashmoth, boss of the Swapwood Gym (virtual memory): a great violet moth
@@ -268,4 +269,4 @@ function sheet(side: "front" | "back"): SpriteSheet {
   };
 }
 
-export const THRASHMOTH_ART: CreatureArt = { id: "thrashmoth", name: "Thrashmoth", boss: true, front: sheet("front"), back: sheet("back") };
+export const THRASHMOTH_ART: CreatureArt = lazy({ id: "thrashmoth", name: "Thrashmoth", boss: true }, { front: () => sheet("front"), back: () => sheet("back") });

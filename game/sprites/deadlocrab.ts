@@ -1,5 +1,6 @@
 import type { CreatureArt } from "@/lib/creature";
 import { PixelCanvas, type Grid, type SpriteSheet } from "@/lib/pixel";
+import { lazy } from "@/lib/lazy";
 
 /**
  * Deadlocrab, boss of the Gridlock Gym (deadlocks): a red armoured crab whose
@@ -266,4 +267,4 @@ function sheet(side: "front" | "back"): SpriteSheet {
   };
 }
 
-export const DEADLOCRAB_ART: CreatureArt = { id: "deadlocrab", name: "Deadlocrab", boss: true, front: sheet("front"), back: sheet("back") };
+export const DEADLOCRAB_ART: CreatureArt = lazy({ id: "deadlocrab", name: "Deadlocrab", boss: true }, { front: () => sheet("front"), back: () => sheet("back") });

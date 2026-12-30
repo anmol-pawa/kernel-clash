@@ -1,5 +1,6 @@
 import type { CreatureArt } from "@/lib/creature";
 import { PixelCanvas, type Grid, type SpriteSheet } from "@/lib/pixel";
+import { lazy } from "@/lib/lazy";
 
 /**
  * Semafrog, the Mutex Marsh Gym's trainer creature: a marsh frog with a railway
@@ -192,4 +193,4 @@ function sheet(side: "front" | "back"): SpriteSheet {
   };
 }
 
-export const SEMAFROG_ART: CreatureArt = { id: "semafrog", name: "Semafrog", front: sheet("front"), back: sheet("back") };
+export const SEMAFROG_ART: CreatureArt = lazy({ id: "semafrog", name: "Semafrog" }, { front: () => sheet("front"), back: () => sheet("back") });

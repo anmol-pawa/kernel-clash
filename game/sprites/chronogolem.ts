@@ -1,5 +1,6 @@
 import type { CreatureArt } from "@/lib/creature";
 import { PixelCanvas, type Grid, type SpriteSheet } from "@/lib/pixel";
+import { lazy } from "@/lib/lazy";
 
 /**
  * Chronogolem, boss of the Clocktower Gym (CPU scheduling): a mossy stone
@@ -234,4 +235,4 @@ function sheet(side: "front" | "back"): SpriteSheet {
   };
 }
 
-export const CHRONOGOLEM_ART: CreatureArt = { id: "chronogolem", name: "Chronogolem", boss: true, front: sheet("front"), back: sheet("back") };
+export const CHRONOGOLEM_ART: CreatureArt = lazy({ id: "chronogolem", name: "Chronogolem", boss: true }, { front: () => sheet("front"), back: () => sheet("back") });

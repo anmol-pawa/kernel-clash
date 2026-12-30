@@ -1,5 +1,6 @@
 import type { CreatureArt } from "@/lib/creature";
 import { PixelCanvas, type Grid, type SpriteSheet } from "@/lib/pixel";
+import { lazy } from "@/lib/lazy";
 
 /**
  * Fencemantis, boss of the memory-model gym: a violet praying mantis. Its two
@@ -168,4 +169,4 @@ function sheet(side: "front" | "back"): SpriteSheet {
   };
 }
 
-export const FENCEMANTIS_ART: CreatureArt = { id: "fencemantis", name: "Fencemantis", boss: true, front: sheet("front"), back: sheet("back") };
+export const FENCEMANTIS_ART: CreatureArt = lazy({ id: "fencemantis", name: "Fencemantis", boss: true }, { front: () => sheet("front"), back: () => sheet("back") });

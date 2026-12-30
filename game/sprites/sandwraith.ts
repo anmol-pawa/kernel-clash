@@ -1,5 +1,6 @@
 import type { CreatureArt } from "@/lib/creature";
 import { PixelCanvas, type Grid, type SpriteSheet } from "@/lib/pixel";
+import { lazy } from "@/lib/lazy";
 
 /**
  * Sandwraith, boss of the isolation gym: a hooded teal phantom whose cloak
@@ -133,4 +134,4 @@ function sheet(side: "front" | "back"): SpriteSheet {
   };
 }
 
-export const SANDWRAITH_ART: CreatureArt = { id: "sandwraith", name: "Sandwraith", boss: true, front: sheet("front"), back: sheet("back") };
+export const SANDWRAITH_ART: CreatureArt = lazy({ id: "sandwraith", name: "Sandwraith", boss: true }, { front: () => sheet("front"), back: () => sheet("back") });

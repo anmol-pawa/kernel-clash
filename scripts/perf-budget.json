@@ -1,0 +1,26 @@
+{
+  "note": "First-load JS per route, KB gzipped. About 10% above what was measured on 2026-12-31. Raise a number only with a reason in PROGRESS.md.",
+  "default": 370,
+  "routes": {
+    "/": 180,
+    "/map/": 250,
+    "/starter/": 250,
+    "/dex/": 250,
+    "/battle/": 270,
+    "/lab/": 185,
+    "/dev/": 235,
+    "/learn/": 345,
+    "/interview/": 300,
+    "/interview/chains/": 210,
+    "/daily/": 365,
+    "/readiness/": 395,
+    "/league/": 245,
+    "/league/champion/": 445,
+    "/league/concurrency/": 445,
+    "/league/memory/": 445,
+    "/league/scheduler/": 445,
+    "/league/storage/": 445,
+    "/gym/": 430,
+    "/review/": 430
+  }
+}
