@@ -33,7 +33,8 @@ const VIRT_DIAGRAMS = ["trapemul", "nestedpt", "migration"];
 const ATOMIC_DIAGRAMS = ["cas", "ordering", "falseshare", "futex"];
 const ALLOCATOR_DIAGRAMS = ["freelist", "buddy", "slab", "hugepages"];
 const IO_DIAGRAMS = ["iomodels", "epoll", "servers", "zerocopy"];
-const DIAGRAMS = [...IO_DIAGRAMS, ...ALLOCATOR_DIAGRAMS, ...CONTAINER_DIAGRAMS, ...ATOMIC_DIAGRAMS, ...VIRT_DIAGRAMS, ...BASICS_DIAGRAMS, ...PROCESS_DIAGRAMS, ...SCHEDULING_DIAGRAMS, ...SYNC_DIAGRAMS, ...DEADLOCK_DIAGRAMS, ...MEMORY_DIAGRAMS, ...VIRTUAL_DIAGRAMS, ...STORAGE_DIAGRAMS];
+const IMAGE_DIAGRAMS = ["addrspace", "linking", "fdtables", "sigdeliver"];
+const DIAGRAMS = [...IMAGE_DIAGRAMS, ...IO_DIAGRAMS, ...ALLOCATOR_DIAGRAMS, ...CONTAINER_DIAGRAMS, ...ATOMIC_DIAGRAMS, ...VIRT_DIAGRAMS, ...BASICS_DIAGRAMS, ...PROCESS_DIAGRAMS, ...SCHEDULING_DIAGRAMS, ...SYNC_DIAGRAMS, ...DEADLOCK_DIAGRAMS, ...MEMORY_DIAGRAMS, ...VIRTUAL_DIAGRAMS, ...STORAGE_DIAGRAMS];
 
 describe("lessons", () => {
   it("have unique ids, a known gym, pages with text and well-formed checks", () => {

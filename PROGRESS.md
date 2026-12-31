@@ -1276,3 +1276,19 @@ Each hourly routine run appends an entry: date (IST), task, what changed, how it
 - Added `game/sim/program.ts` and `content/programQuestions.ts` (13 questions, computed answers from the model), in the interview pool with topics and tiers. `docs/COVERAGE.md` has 20 rows and a "Holes still open" list. Split 11.4; the lessons are 11.4b.
 - Verified: lint, typecheck, `npm test` (95 files, 1438 tests, new `tests/program.test.ts`), `build:pages`, `npm run perf`, `npm run smoke`. No new screens; the questions use the existing answer panels and were not looked at in a battle.
 - Next: 11.4b, the lessons.
+
+## 2027-01-01: 11.4b process-image lessons (run 181)
+- Lock taken; no unmerged branches except `gh-pages`; CI and Pages were green on 764a42d. 10.3 stays blocked: no C++ judge is available to this session (`algo-clash` is not in its repository scope).
+- Four Kernel Summit lessons in `content/programLessons.ts`: the process address space, linking and loading, file descriptors, signals and handlers. Each has two pages, a new pixel diagram and a quick check. Saved lesson ids are only added to, so old saves are unaffected; a player who had finished every lesson now has four more.
+- `game/sim/program.ts` gains shell redirection order and the reap-once zombie count. The zombie count (4 exits, 1 handler run, 3 zombies) and `2>&1 > out.log` were also run for real on Linux with GCC.
+- `docs/COVERAGE.md`: the two empty Lessons cells are filled and the hole list updated.
+- Verified: lint, typecheck, `npm test` (96 files, 1445 tests, new `tests/programLessons.test.ts`), `build:pages`, `npm run perf` (learn routes 318 KB of a 345 KB budget), `npm run smoke` (248 loads). Screenshots of the four lessons at desktop and iPhone 14: fixed an arrow crossing the KERNEL label and literal backticks in the new quick checks.
+- Known gaps: many older questions still show literal backticks outside lesson pages (only lesson pages draw code spans); the body font's 5 reads much like an S.
+- Also (separate commit): turned off font ligatures. Pixelify Sans drew "fi" and "fl" as one blob, so "file" read as "Ale" across the game; checked on the file-descriptor lesson at iPhone 14 and with `npm run smoke`.
+- Next: 11.5.
+
+## 2027-01-01: 11.5 README refresh and section 12 (run 181, second box)
+- README: four iPhone 14 screenshots of the current build (`docs/screenshots/`, veteran save) and a short guide to adding a question kind, a simulator, a lesson, a gym and a boss.
+- ROADMAP: only the blocked 10.3 would have been left, so section 12 is drafted (seven boxes, none ticked). The interview research behind it is weak: prep-site and candidate posts, no company sources.
+- Verified: screenshots looked at; lint, typecheck, `npm test` (1445 tests) and `build:pages`. No app code changed after the last `npm run smoke`.
+- Next: 12.1, code spans in question panels.

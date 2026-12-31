@@ -14,6 +14,7 @@ import { NICE_0_WEIGHT, avgVruntime, psi, submitSyscalls } from "@/game/sim/mode
 import { LINUX_LESSONS } from "./linuxLessons";
 import { LOCKFREE_LESSONS } from "./lockfreeLessons";
 import { ISOLATION_LESSONS } from "./isolationLessons";
+import { PROGRAM_LESSONS } from "./programLessons";
 import { finalValues, increment, runSemaphore, type SyncThread } from "@/game/sim/sync";
 
 /**
@@ -23,7 +24,7 @@ import { finalValues, increment, runSemaphore, type SyncThread } from "@/game/si
  * Facts follow Silberschatz, Operating System Concepts (10th ed.), ch. 1–7;
  * every quick check is tested in tests/lessons.test.ts.
  */
-export type DiagramId = "modes" | "syscall" | "interrupt" | "kernels" | "boot" | "pstates" | "context" | "fork" | "threads" | "ipc" | "fcfs" | "sjf" | "priority" | "rr" | "mlfq" | "race" | "peterson" | "semaphore" | "monitor" | "philosophers" | "rag" | "banker" | "fit" | "frag" | "paging" | "ptable" | "tlb" | "segments" | "demand" | "replace" | "belady" | "thrash" | "wss" | "alloc" | "inode" | "journal" | "raid" | "disk" | "namespaces" | "cgroups" | "overlay" | "vmcompare" | "dockerrun" | "trapemul" | "nestedpt" | "migration" | "cas" | "ordering" | "falseshare" | "futex" | "freelist" | "buddy" | "slab" | "hugepages" | "iomodels" | "epoll" | "servers" | "zerocopy";
+export type DiagramId = "modes" | "syscall" | "interrupt" | "kernels" | "boot" | "pstates" | "context" | "fork" | "threads" | "ipc" | "fcfs" | "sjf" | "priority" | "rr" | "mlfq" | "race" | "peterson" | "semaphore" | "monitor" | "philosophers" | "rag" | "banker" | "fit" | "frag" | "paging" | "ptable" | "tlb" | "segments" | "demand" | "replace" | "belady" | "thrash" | "wss" | "alloc" | "inode" | "journal" | "raid" | "disk" | "namespaces" | "cgroups" | "overlay" | "vmcompare" | "dockerrun" | "trapemul" | "nestedpt" | "migration" | "cas" | "ordering" | "falseshare" | "futex" | "freelist" | "buddy" | "slab" | "hugepages" | "iomodels" | "epoll" | "servers" | "zerocopy" | "addrspace" | "linking" | "fdtables" | "sigdeliver";
 
 export interface LessonPage {
   heading: string;
@@ -2229,6 +2230,7 @@ export const LESSONS: Lesson[] = [
   ...LINUX_LESSONS,
   ...LOCKFREE_LESSONS,
   ...ISOLATION_LESSONS,
+  ...PROGRAM_LESSONS,
 ];
 
 export const lessonsOf = (gym: string) => LESSONS.filter((l) => l.gym === gym);

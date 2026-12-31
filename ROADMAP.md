@@ -257,8 +257,20 @@ Each gym is three boxes: (a) lessons (5 with pixel diagrams and tested quick che
 - [x] 11.2 Save export/import plus migration tests with fixtures of every older save shape.
 - [x] 11.3 Performance budget: first-load JS per route and battle frame cost on a throttled iPhone profile, recorded in PROGRESS.
 - [x] 11.4a Refresh `docs/COVERAGE.md` after sections 8-10; fill the question holes (process layout, linking, descriptors, signals, vDSO, thundering herd, TLB shootdown).
-- [ ] 11.4b Lessons for the two rows with none: address space, linking and loading; file descriptors and signal handlers (with check questions, diagrams and `content/saveIndex.ts`).
-- [ ] 11.5 README refresh with new screenshots and a short guide on adding a question kind, a simulator, a gym and a boss.
+- [x] 11.4b Lessons for the two rows with none: address space, linking and loading; file descriptors and signal handlers (with check questions, diagrams and `content/saveIndex.ts`).
+- [x] 11.5 README refresh with new screenshots and a short guide on adding a question kind, a simulator, a gym and a boss.
+
+## 12. Depth and readability (drafted January 2027)
+
+From the holes in `docs/COVERAGE.md`, faults seen in screenshots, and a web check of 2026 interview write-ups. Those are mostly prep-site and candidate posts, so read them as a hint: OS questions weigh most in systems, infrastructure and SRE loops, which favour live troubleshooting and "what happens when you…" walkthroughs.
+
+- [ ] 12.1 Draw `backtick` spans as code wherever a question is shown (answer panels, battle message box, review, rematch), not only in lesson pages. Done when a test or smoke step finds no literal backtick on a rendered question.
+- [ ] 12.2 Generators for the two rows that have none and are computed: program layout and file descriptors (random `open`/`dup`/`fork`/read and redirection sequences, solved by `game/sim/program.ts`).
+- [ ] 12.3 "What happens when you…" walkthrough chains (run a command, call `malloc` then touch the memory, read a file): ordered steps with follow-ups.
+- [ ] 12.4 Six more troubleshooting incidents for SRE loops (high CPU, memory leak, descriptor leak, deleted-but-open log, zombie pile-up, high load with idle CPU), each keyed by `game/sim`.
+- [ ] 12.5 Legibility: the body font's 5 reads much like an S. Pick digits or a pixel body font that keeps them apart; screenshot numbers in options and code.
+- [ ] 12.6 Load each gym's question pool only where it is used, to bring the gym, review and League routes (390-410 KB) well under their budgets.
+- [ ] 12.7 Smoke test plays one battle turn, one lesson check and one lab, not only page loads.
 
 ## When every box above is checked
 

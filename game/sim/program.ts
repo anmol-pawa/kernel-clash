@@ -62,3 +62,27 @@ export function offsetsAfter(ops: readonly FdOp[]): Record<string, number> {
  * A standard signal is only marked pending; a real-time signal queues each one.
  */
 export const deliveries = (sent: number, realtime: boolean) => (realtime ? sent : Math.min(sent, 1));
+
+/**
+ * Shell redirections, applied left to right as the shell does them. `>` points
+ * a descriptor at a newly opened file; `n>&m` is dup2(m, n), which copies where
+ * `m` points at that moment.
+ */
+export type Redirect = { fd: number; file: string } | { fd: number; dupOf: number };
+
+/** Where descriptors 0, 1 and 2 (and any others named) end up, starting on the terminal. */
+export function redirected(ops: readonly Redirect[]): Record<number, string> {
+  const table: Record<number, string> = { 0: "terminal", 1: "terminal", 2: "terminal" };
+  for (const o of ops) {
+    if ("file" in o) table[o.fd] = o.file;
+    else {
+      const target = table[o.dupOf];
+      if (target === undefined) throw new Error(`bad descriptor ${o.dupOf}`);
+      table[o.fd] = target;
+    }
+  }
+  return table;
+}
+
+/** Exited children still unreaped when a SIGCHLD handler calls waitpid() only once per run. */
+export const zombiesAfterOneWait = (exitedWhileBlocked: number) => exitedWhileBlocked - deliveries(exitedWhileBlocked, false);

@@ -4,6 +4,10 @@ A creature-battler that teaches operating systems, from system calls to intervie
 
 Play: https://anmol-pawa.github.io/kernel-clash/ (installable, works offline).
 
+| Title | Region map | Battle | Lesson |
+| --- | --- | --- | --- |
+| ![Title screen](docs/screenshots/title.png) | ![Region map](docs/screenshots/map.png) | ![A question battle](docs/screenshots/battle.png) | ![A lesson with a diagram](docs/screenshots/lesson.png) |
+
 ```sh
 npm ci
 npm run dev          # http://localhost:3000
@@ -11,6 +15,23 @@ npm test             # sprite + simulator tests
 npm run build:pages  # static PWA in out/ (BASE_PATH=/kernel-clash)
 npm run icons        # regenerate the pixel app icons
 ```
+
+## Adding content
+
+The rule for all of it: a computed answer comes from a simulator in `game/sim/`, and every keyed answer has a test. `npm test` checks the shape of every question (`questionProblems`), so run it early.
+
+**A question kind** (a new way to answer, like `bugspot` or `track`):
+1. In `game/engine/question.ts`, add the interface to `Question` and `QuestionKind`, a `Response` variant, and its cases in `grade`, `correctionText` and `questionProblems`.
+2. Add its panel to `components/battle/AnswerPanel.tsx` with 44 px targets.
+3. Test grading, both right and wrong, and add it to `content/questionSamples.ts` if the sample tests ask for it. Check it in the review, daily and boss screens at iPhone size.
+
+**A simulator:** a pure module in `game/sim/` (no React, no storage, seeded randomness from `lib/rng.ts`), with tests against a hand-worked example. Questions, generators and lesson diagrams import its results instead of typing numbers in. `game/sim/program.ts` is a small one to copy.
+
+**A lesson:** add it to the gym's lesson file (`content/*Lessons.ts`, collected in `content/lessons.ts`), add its id to `content/saveIndex.ts`, and draw its diagram in `components/lesson/Diagrams.tsx` with the id added to `DiagramId`. Only lesson page text turns `backticks` into code; quick checks and battle questions show them as typed.
+
+**A gym:** use `content/isolation*.ts` as the model. Lessons, questions, generators and a `Pool` go in `content/`; register the gym in `content/gyms.ts`, the pool in `content/pools.ts`, the boss questions in `content/gymQuestions.ts` and the lesson ids in `content/saveIndex.ts`. Art goes in `game/sprites/` (boss in `BOSSES`, trainer in `TRAINERS`, scenery in `SCENERY`). Add a row to `docs/COVERAGE.md`.
+
+**A boss:** a 96×96 `CreatureArt` with front and back sheets and idle, attack and hurt frames; `creatureProblems()` in `lib/creature.ts` checks the art bar. Review it at `/dev/sprites`. League fights are data in `content/league.ts` (card, lab and code phases).
 
 ## Performance budget
 

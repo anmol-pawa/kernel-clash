@@ -26,6 +26,8 @@ body {
   color: var(--ink);
   font-family: var(--font-sans);
   -webkit-font-smoothing: none;
+  /* Pixelify Sans draws its fi and fl ligatures as one blob: "file" read as "Ale" */
+  font-variant-ligatures: none;
 }
 
 /* Every sprite and pixel background scales with nearest-neighbour. */
