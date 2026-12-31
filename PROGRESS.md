@@ -1286,3 +1286,9 @@ Each hourly routine run appends an entry: date (IST), task, what changed, how it
 - Known gaps: many older questions still show literal backticks outside lesson pages (only lesson pages draw code spans); the body font's 5 reads much like an S.
 - Also (separate commit): turned off font ligatures. Pixelify Sans drew "fi" and "fl" as one blob, so "file" read as "Ale" across the game; checked on the file-descriptor lesson at iPhone 14 and with `npm run smoke`.
 - Next: 11.5.
+
+## 2027-01-01: 11.5 README refresh and section 12 (run 181, second box)
+- README: four iPhone 14 screenshots of the current build (`docs/screenshots/`, veteran save) and a short guide to adding a question kind, a simulator, a lesson, a gym and a boss.
+- ROADMAP: only the blocked 10.3 would have been left, so section 12 is drafted (seven boxes, none ticked). The interview research behind it is weak: prep-site and candidate posts, no company sources.
+- Verified: screenshots looked at; lint, typecheck, `npm test` (1445 tests) and `build:pages`. No app code changed after the last `npm run smoke`.
+- Next: 12.1, code spans in question panels.
