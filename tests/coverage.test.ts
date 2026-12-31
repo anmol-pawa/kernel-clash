@@ -26,7 +26,7 @@ describe("coverage matrix", () => {
       else if (t.startsWith("game/") || t.startsWith("tests/") || t.startsWith("content/")) expect(existsSync(t), t).toBe(true);
       else if (t.startsWith("gen-")) expect(generatorIds.has(t), t).toBe(true);
       else if (t.startsWith("lf-") || t.startsWith("iso-")) expect(lessonIds.has(t) || everyQuestionId.has(t), t).toBe(true);
-      else if (/^(basics|processes|scheduling|sync|deadlocks|memory|virtual|storage|containers|virt|atomics|alloc|io|linux)-/.test(t)) expect(lessonIds.has(t), t).toBe(true);
+      else if (/^(basics|processes|scheduling|sync|deadlocks|memory|virtual|storage|containers|virt|atomics|alloc|io|linux|image)-/.test(t)) expect(lessonIds.has(t), t).toBe(true);
       else expect(everyQuestionId.has(t), t).toBe(true);
     }
   });

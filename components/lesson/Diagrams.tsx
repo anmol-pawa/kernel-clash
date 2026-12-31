@@ -10,6 +10,7 @@ import { Buddy, FreeListHeap, MMAP_THRESHOLD, SlabCache, centralLockAcquisitions
 import { FD_SETSIZE, IO_MODELS, SEND_COSTS, eventLoopThroughput, threadStackBytes, threadedThroughput, waitCost, workersToSaturate, type IoModel, type SendMethod } from "@/game/sim/ionet";
 import { alternatingWrites, coherenceMisses, runFutex, writeTime } from "@/game/sim/contention";
 import { Overlay, PidNamespaces, WHITEOUT, cpuMax, memoryMax, type Layer } from "@/game/sim/containers";
+import { offsetsAfter } from "@/game/sim/program";
 import { instrText, runSchedule, runSemaphore } from "@/game/sim/sync";
 import { fcfs, mlfq, priority, roundRobin, sjf, srtf, type Job, type Schedule } from "@/game/sim/scheduling";
 import { GanttRows } from "./Gantt";
@@ -2683,7 +2684,124 @@ function ZeroCopy() {
   );
 }
 
+/* ---- the process image ---- */
+
+/** The regions of a Linux process, high addresses at the top. */
+export const ADDRSPACE_ROWS: { label: string; note: string; ramp: Ramp; inFile: boolean }[] = [
+  { label: "STACK", note: "GROWS DOWN", ramp: RED, inFile: false },
+  { label: "MMAP: LIBS", note: "THREAD STACKS", ramp: PURPLE, inFile: false },
+  { label: "HEAP", note: "GROWS UP", ramp: GREEN, inFile: false },
+  { label: "BSS", note: "ZEROED", ramp: STONE, inFile: false },
+  { label: "DATA", note: "INITIALISED", ramp: TEAL, inFile: true },
+  { label: "RODATA", note: "CONSTANTS", ramp: BLUE, inFile: true },
+  { label: "TEXT", note: "CODE", ramp: BLUE, inFile: true },
+];
+
+function AddrSpace() {
+  return (
+    <>
+      <Night seed={48} />
+      <Text x={3} y={8} size={3.5} fill="#cfe4ff">HIGH</Text>
+      <Text x={3} y={104} size={3.5} fill="#cfe4ff">LOW</Text>
+      {ADDRSPACE_ROWS.map((r, i) => (
+        <g key={r.label}>
+          <Card x={26} y={3 + i * 14} w={70} h={13} ramp={r.ramp} ink="#f8f4e6" size={3.5} lines={[r.label]} />
+          <Text x={101} y={12 + i * 14} size={3} fill={r.inFile ? "#ffe27a" : "#f8f4e6"}>{r.note}</Text>
+          {r.inFile && <rect x={172} y={5 + i * 14} width={4} height={9} fill={GOLD[1]} />}
+        </g>
+      ))}
+      <Text x={90} y={109} size={3} fill="#ffe27a" anchor="middle">GOLD MARK: BYTES COME FROM THE FILE</Text>
+    </>
+  );
+}
+
+function Linking() {
+  return (
+    <>
+      <Night seed={49} />
+      {["main.c", "util.c"].map((f, i) => (
+        <g key={f}>
+          <Card x={4} y={6 + i * 24} w={38} h={16} ramp={CREAM} size={3.5} lines={[f]} />
+          <Arrow x1={43} y1={14 + i * 24} x2={55} y2={14 + i * 24} />
+          <Card x={56} y={6 + i * 24} w={38} h={16} ramp={STONE} ink="#f8f4e6" size={3.5} lines={[f.replace(".c", ".o")]} />
+          <Arrow x1={95} y1={14 + i * 24} x2={109} y2={14 + i * 24} />
+        </g>
+      ))}
+      <Card x={110} y={6} w={30} h={40} ramp={GOLD} size={4} lines={["LINKER"]} />
+      <Arrow x1={141} y1={26} x2={149} y2={26} />
+      <Card x={150} y={14} w={27} h={24} ramp={GREEN} ink="#f8f4e6" size={3.5} lines={["a.out", "NEEDS", "libc"]} />
+      <Text x={90} y={58} size={3.5} fill="#ffe27a" anchor="middle">AT RUN TIME</Text>
+      <Card x={4} y={66} w={46} h={24} ramp={BLUE} ink="#f8f4e6" size={3.5} lines={["KERNEL", "execve"]} />
+      <Arrow x1={51} y1={78} x2={65} y2={78} />
+      <Card x={66} y={66} w={46} h={24} ramp={PURPLE} ink="#f8f4e6" size={3.5} lines={["ld.so", "MAPS libc"]} />
+      <Arrow x1={113} y1={78} x2={127} y2={78} />
+      <Card x={128} y={66} w={48} h={24} ramp={GREEN} ink="#f8f4e6" size={3.5} lines={["_start", "THEN main"]} />
+      <Text x={90} y={103} size={3} fill="#7cf0c8" anchor="middle">PLT CALLS LOOK UP ADDRESSES IN THE GOT</Text>
+    </>
+  );
+}
+
+/** The state after `a = open(f); b = dup(a); c = open(f)` and a 10-byte read through `a`. */
+export const FD_EXAMPLE = offsetsAfter([{ op: "open", fd: "3" }, { op: "dup", from: "3", fd: "4" }, { op: "open", fd: "5" }, { op: "read", fd: "3", bytes: 10 }]);
+
+function FdTables() {
+  return (
+    <>
+      <Night seed={50} />
+      <Text x={22} y={8} size={3} fill="#cfe4ff" anchor="middle">FD TABLE</Text>
+      <Text x={90} y={8} size={3} fill="#cfe4ff" anchor="middle">OPEN FILE</Text>
+      <Text x={156} y={8} size={3} fill="#cfe4ff" anchor="middle">INODE</Text>
+      {["3", "4", "5"].map((fd, i) => (
+        <Card key={fd} x={8} y={16 + i * 24} w={28} h={16} ramp={CREAM} size={4} lines={[`FD ${fd}`]} />
+      ))}
+      <Card x={66} y={28} w={48} h={16} ramp={GOLD} size={3.5} lines={[`OFFSET ${FD_EXAMPLE["3"]}`]} />
+      <Card x={66} y={64} w={48} h={16} ramp={GOLD} size={3.5} lines={[`OFFSET ${FD_EXAMPLE["5"]}`]} />
+      <Seg x1={36} y1={24} x2={52} y2={24} />
+      <Seg x1={52} y1={24} x2={52} y2={36} />
+      <Seg x1={36} y1={48} x2={52} y2={48} />
+      <Seg x1={52} y1={48} x2={52} y2={36} />
+      <Arrow x1={52} y1={36} x2={65} y2={36} />
+      <Arrow x1={37} y1={72} x2={65} y2={72} />
+      <Card x={140} y={46} w={34} h={18} ramp={TEAL} ink="#f8f4e6" size={3.5} lines={["FILE f"]} />
+      <Seg x1={114} y1={36} x2={128} y2={36} />
+      <Seg x1={128} y1={36} x2={128} y2={55} />
+      <Seg x1={114} y1={72} x2={128} y2={72} />
+      <Seg x1={128} y1={72} x2={128} y2={55} />
+      <Arrow x1={128} y1={55} x2={139} y2={55} />
+      <Text x={90} y={95} size={3} fill="#7cf0c8" anchor="middle">4 = dup(3): ONE SHARED OFFSET</Text>
+      <Text x={90} y={104} size={3} fill="#f8f4e6" anchor="middle">5 = open(f): ITS OWN OFFSET</Text>
+    </>
+  );
+}
+
+function SigDeliver() {
+  return (
+    <>
+      <Band y={0} h={50} ramp={BLUE} title="USER" />
+      <Band y={50} h={62} ramp={PURPLE} title="KERNEL" />
+      <Card x={6} y={14} w={46} h={24} ramp={GREEN} ink="#f8f4e6" size={3.5} lines={["YOUR", "CODE"]} />
+      <Card x={67} y={14} w={46} h={24} ramp={GOLD} size={3.5} lines={["HANDLER", "RUNS"]} />
+      <Card x={128} y={14} w={46} h={24} ramp={GREEN} ink="#f8f4e6" size={3.5} lines={["CODE", "RESUMES"]} />
+      <Card x={6} y={68} w={46} h={22} ramp={CREAM} size={3.5} lines={["SIGNAL", "PENDING"]} />
+      <Card x={67} y={68} w={46} h={22} ramp={CREAM} size={3.5} lines={["FRAME ON", "USER STACK"]} />
+      <Card x={128} y={68} w={46} h={22} ramp={CREAM} size={3.5} lines={["sigreturn", "RESTORES"]} />
+      <Arrow x1={44} y1={39} x2={44} y2={67} />
+      <Arrow x1={53} y1={79} x2={66} y2={79} />
+      <Arrow x1={90} y1={67} x2={90} y2={39} />
+      <Seg x1={114} y1={26} x2={121} y2={26} />
+      <Seg x1={121} y1={26} x2={121} y2={79} />
+      <Arrow x1={121} y1={79} x2={127} y2={79} />
+      <Arrow x1={151} y1={67} x2={151} y2={39} />
+      <Text x={90} y={103} size={3} fill="#ffe27a" anchor="middle">DELIVERED ON THE WAY BACK TO USER SPACE</Text>
+    </>
+  );
+}
+
 const DIAGRAMS: Record<DiagramId, { title: string; draw: () => ReactNode }> = {
+  addrspace: { title: "A process address space from text at the bottom to the stack at the top, marking what comes from the executable", draw: AddrSpace },
+  linking: { title: "Compile and link two files, then the kernel and ld.so load the program", draw: Linking },
+  fdtables: { title: "Descriptors 3 and 4 share one open file and offset; descriptor 5 has its own", draw: FdTables },
+  sigdeliver: { title: "A signal: pending in the kernel, handler runs in user space, sigreturn resumes the code", draw: SigDeliver },
   modes: {
     title: "User mode and kernel mode, separated by the mode bit",
     draw: Modes,

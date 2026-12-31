@@ -13,7 +13,7 @@ export const LESSON_INDEX: Readonly<Record<string, readonly string[]>> = {
   memory: ["memory-contiguous", "memory-paging", "memory-tables", "memory-tlb", "memory-segments"],
   virtual: ["virtual-demand", "virtual-replace", "virtual-belady", "virtual-thrash", "virtual-wss"],
   storage: ["storage-alloc", "storage-inode", "storage-journal", "storage-raid", "storage-disk"],
-  interview: ["containers-namespaces", "containers-cgroups", "containers-overlayfs", "containers-vms", "containers-run", "virt-trap", "virt-paging", "virt-hypervisors", "atomics-cas", "atomics-order", "atomics-false-sharing", "atomics-futex", "alloc-freelist", "alloc-buddy", "alloc-slab", "alloc-hugepages", "io-models", "io-epoll", "io-servers", "io-zerocopy", "modern-eevdf", "modern-iouring", "modern-cgroup-psi"],
+  interview: ["containers-namespaces", "containers-cgroups", "containers-overlayfs", "containers-vms", "containers-run", "virt-trap", "virt-paging", "virt-hypervisors", "atomics-cas", "atomics-order", "atomics-false-sharing", "atomics-futex", "alloc-freelist", "alloc-buddy", "alloc-slab", "alloc-hugepages", "io-models", "io-epoll", "io-servers", "io-zerocopy", "modern-eevdf", "modern-iouring", "modern-cgroup-psi", "image-layout", "image-linking", "image-fds", "image-signals"],
   linux: ["linux-pagecache", "linux-reclaim", "linux-numa-thp", "linux-ebpf", "linux-events"],
   lockfree: ["lf-order", "lf-cache", "lf-cas", "lf-rcu", "lf-futex"],
   isolation: ["iso-seccomp", "iso-caps", "iso-ns", "iso-spec", "iso-trust"],

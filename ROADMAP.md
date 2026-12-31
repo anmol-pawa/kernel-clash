@@ -257,7 +257,7 @@ Each gym is three boxes: (a) lessons (5 with pixel diagrams and tested quick che
 - [x] 11.2 Save export/import plus migration tests with fixtures of every older save shape.
 - [x] 11.3 Performance budget: first-load JS per route and battle frame cost on a throttled iPhone profile, recorded in PROGRESS.
 - [x] 11.4a Refresh `docs/COVERAGE.md` after sections 8-10; fill the question holes (process layout, linking, descriptors, signals, vDSO, thundering herd, TLB shootdown).
-- [ ] 11.4b Lessons for the two rows with none: address space, linking and loading; file descriptors and signal handlers (with check questions, diagrams and `content/saveIndex.ts`).
+- [x] 11.4b Lessons for the two rows with none: address space, linking and loading; file descriptors and signal handlers (with check questions, diagrams and `content/saveIndex.ts`).
 - [ ] 11.5 README refresh with new screenshots and a short guide on adding a question kind, a simulator, a gym and a boss.
 
 ## When every box above is checked
