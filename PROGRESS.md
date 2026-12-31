@@ -1284,4 +1284,5 @@ Each hourly routine run appends an entry: date (IST), task, what changed, how it
 - `docs/COVERAGE.md`: the two empty Lessons cells are filled and the hole list updated.
 - Verified: lint, typecheck, `npm test` (96 files, 1445 tests, new `tests/programLessons.test.ts`), `build:pages`, `npm run perf` (learn routes 318 KB of a 345 KB budget), `npm run smoke` (248 loads). Screenshots of the four lessons at desktop and iPhone 14: fixed an arrow crossing the KERNEL label and literal backticks in the new quick checks.
 - Known gaps: many older questions still show literal backticks outside lesson pages (only lesson pages draw code spans); the body font's 5 reads much like an S.
-- Next: the body font's ligatures, then 11.5.
+- Also (separate commit): turned off font ligatures. Pixelify Sans drew "fi" and "fl" as one blob, so "file" read as "Ale" across the game; checked on the file-descriptor lesson at iPhone 14 and with `npm run smoke`.
+- Next: 11.5.
