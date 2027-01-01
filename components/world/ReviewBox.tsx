@@ -1,4 +1,5 @@
 "use client";
+import { Rich } from "@/components/ui/Rich";
 import Link from "next/link";
 import { useState, useSyncExternalStore } from "react";
 import { Battle, END_BUTTON } from "@/components/battle/Battle";
@@ -132,7 +133,7 @@ export function ReviewBox() {
                   <span className="min-w-0">
                     <span className="font-pixel text-[7px] text-[#5a5078]">{l.from.toUpperCase()}</span>
                     <br />
-                    {l.text}
+                    <Rich text={l.text} />
                   </span>
                 </li>
               );

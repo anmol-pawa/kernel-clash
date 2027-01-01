@@ -1,4 +1,5 @@
 "use client";
+import { Rich } from "@/components/ui/Rich";
 import { LABS_DONE } from "@/lib/labs";
 import { refreshAchievements } from "@/lib/save";
 import Link from "next/link";
@@ -88,10 +89,10 @@ function Predict() {
       <p className="text-[14px]">The shell starts with fd 0, 1, 2 on the terminal. Fresh descriptors take the lowest free number, and the first pipe gets 3 and 4. What happens?</p>
       <div className="flex flex-col gap-1.5">
         {q.options.map((o, i) => (
-          <button key={o} data-testid={`shq-${i}`} disabled={picked !== null} onClick={() => { setPicked(o); setScore((x) => ({ right: x.right + (o === q.answer ? 1 : 0), tries: x.tries + 1 })); sfx.click(); }} className={`gb-box min-h-11 px-2 text-left text-[13px] ${picked === o ? (ok ? "bg-[#9fe0b0]!" : "bg-[#f0a0a0]!") : ""}`}>{o}</button>
+          <button key={o} data-testid={`shq-${i}`} disabled={picked !== null} onClick={() => { setPicked(o); setScore((x) => ({ right: x.right + (o === q.answer ? 1 : 0), tries: x.tries + 1 })); sfx.click(); }} className={`gb-box min-h-11 px-2 text-left text-[13px] ${picked === o ? (ok ? "bg-[#9fe0b0]!" : "bg-[#f0a0a0]!") : ""}`}><Rich text={o} /></button>
         ))}
       </div>
-      {picked ? <p className="text-[13px]" data-testid="sh-why"><b>{ok ? "Correct. " : `Answer: ${q.answer}. `}</b>{q.why}</p> : null}
+      {picked ? <p className="text-[13px]" data-testid="sh-why"><b>{ok ? "Correct. " : "Answer: "}{ok ? null : <><Rich text={q.answer} />. </>}</b><Rich text={q.why} /></p> : null}
       {picked ? <button data-testid="shq-next" onClick={() => { setSeed(seed + 1); setPicked(null); }} className="gb-box min-h-11 font-pixel text-[9px]">NEXT</button> : null}
     </section>
   );
@@ -132,11 +133,11 @@ function Fix() {
         ))}
       </div>
       <p className="font-pixel text-[9px] leading-4">{c.title.toUpperCase()}</p>
-      <p className="text-[14px]">{c.goal}</p>
+      <p className="text-[14px]"><Rich text={c.goal} /></p>
       <pre className="overflow-x-auto bg-[#1a1430] p-2 text-[11px] leading-4 text-[#e6efc8]">{shellSource(c.buggy)}</pre>
       <div className="flex flex-col gap-1.5">
         {c.fixes.map((f, i) => (
-          <button key={f.label} data-testid={`shf-${i}`} onClick={() => pick(i)} className="gb-box min-h-11 px-2 text-left text-[13px]">{f.label}</button>
+          <button key={f.label} data-testid={`shf-${i}`} onClick={() => pick(i)} className="gb-box min-h-11 px-2 text-left text-[13px]"><Rich text={f.label} /></button>
         ))}
       </div>
       {verdict !== null ? (

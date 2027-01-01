@@ -1,4 +1,5 @@
 "use client";
+import { Rich } from "@/components/ui/Rich";
 import { LABS_DONE } from "@/lib/labs";
 import { refreshAchievements } from "@/lib/save";
 import Link from "next/link";
@@ -15,7 +16,7 @@ function Result({ src }: { src: string }) {
   const v = verdict(r.report);
   return (
     <>
-      <p className="border-2 border-[#1a1430] p-2 text-[13px]" style={{ background: v.safe ? "#9fe0b0" : "#f0a0a0" }} data-testid="cl-verdict">{v.text}</p>
+      <p className="border-2 border-[#1a1430] p-2 text-[13px]" style={{ background: v.safe ? "#9fe0b0" : "#f0a0a0" }} data-testid="cl-verdict"><Rich text={v.text} /></p>
       {v.trace.length ? (
         <>
           <p className="font-pixel text-[8px]">SHORTEST BAD SCHEDULE ({v.trace.length} STEPS)</p>
@@ -74,7 +75,7 @@ export function ConcLab() {
       </div>
       <section className="gb-box flex flex-col gap-2 p-3" aria-label="Editor">
         <p className="font-pixel text-[9px] leading-4">{c ? c.title.toUpperCase() : "SANDBOX"}</p>
-        <p className="text-[14px]">{c ? c.goal : "Write any program (up to 3 threads). The explorer tries every interleaving."}</p>
+        <p className="text-[14px]"><Rich text={c ? c.goal : "Write any program (up to 3 threads). The explorer tries every interleaving."} /></p>
         <textarea
           data-testid="cl-src"
           aria-label="Program"
@@ -95,7 +96,7 @@ export function ConcLab() {
             {checked.passed ? "CLEARED ★" : "NOT YET."}
           </p>
         ) : null}
-        {c ? <p className="text-[12px] text-[#4a3f6a]">Hint: {c.hint}</p> : null}
+        {c ? <p className="text-[12px] text-[#4a3f6a]">Hint: <Rich text={c.hint} /></p> : null}
         <Result src={src} />
       </section>
       <details className="gb-box p-3 text-[12px]">

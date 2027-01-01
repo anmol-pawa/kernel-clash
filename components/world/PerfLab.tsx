@@ -1,4 +1,5 @@
 "use client";
+import { Rich } from "@/components/ui/Rich";
 import { LABS_DONE } from "@/lib/labs";
 import { refreshAchievements } from "@/lib/save";
 import Link from "next/link";
@@ -73,7 +74,7 @@ export function PerfLab() {
       </div>
       <section className="gb-box flex flex-col gap-2 p-3" aria-label="Tool output">
         <p className="font-pixel text-[8px] leading-4 text-[#5a5078]">{s.cores} CORES · {(s.memTotal / 1024).toFixed(0)} GIB RAM</p>
-        <p className="text-[14px]" data-testid="pf-symptom">{s.symptom}</p>
+        <p className="text-[14px]" data-testid="pf-symptom"><Rich text={s.symptom} /></p>
         <Block title="VMSTAT 1 4" lines={formatVmstat(s)} testid="pf-vmstat" />
         <Block title="TOP (SUMMARY)" lines={formatTop(s)} testid="pf-top" />
         <Block title="TOP -H (THREADS)" lines={formatThreads(s)} testid="pf-threads" />
@@ -86,7 +87,7 @@ export function PerfLab() {
         <div className="flex flex-col gap-1.5">
           {q.options.map((o) => (
             <button key={o} data-testid={`pfo-${o}`} disabled={picked !== null} onClick={() => pick(o)} className={`gb-box min-h-11 px-2 text-left text-[13px] ${picked === o ? (right ? "bg-[#9fe0b0]!" : "bg-[#f0a0a0]!") : picked && o === q.answer ? "bg-[#9fe0b0]!" : ""}`}>
-              {PERF_DIAGS[o].label}
+              <Rich text={PERF_DIAGS[o].label} />
             </button>
           ))}
         </div>
@@ -94,7 +95,7 @@ export function PerfLab() {
           <>
             <p className={`font-pixel text-[9px] leading-4 ${right ? "text-[#2f7a2a]" : "text-[#a02040]"}`} data-testid="pf-result">{right ? "CORRECT ★" : "NOT QUITE"}</p>
             <p className="text-[13px]" data-testid="pf-evidence">Evidence: {q.evidence}.</p>
-            <p className="text-[13px]" data-testid="pf-why">{PERF_DIAGS[q.answer].why}</p>
+            <p className="text-[13px]" data-testid="pf-why"><Rich text={PERF_DIAGS[q.answer].why} /></p>
             <div className="grid grid-cols-2 gap-2">
               <button data-testid="pf-again" onClick={() => { setVariant(variant + 1); setPicked(null); }} className="gb-box min-h-11 font-pixel text-[9px]">NEW VARIANT</button>
               <button data-testid="pf-next" onClick={() => go((idx + 1) % PERF_ORDER.length)} className="gb-box min-h-11 font-pixel text-[9px]">NEXT SCENARIO</button>

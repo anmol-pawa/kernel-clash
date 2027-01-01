@@ -1,4 +1,5 @@
 "use client";
+import { Rich } from "@/components/ui/Rich";
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { AnswerPanel, type Reveal } from "@/components/battle/AnswerPanel";
@@ -100,7 +101,7 @@ function Ask({ q, index, total, onDone }: { q: Question; index: number; total: n
       </div>
 
       <p className="msg-box p-3 text-[16px] leading-snug" data-testid="interview-prompt">
-        {q.prompt}
+        <Rich text={q.prompt} />
       </p>
       {chart && (
         <div className="border-4 border-[#1a1430] bg-[#2a2440] p-1">
@@ -115,8 +116,8 @@ function Ask({ q, index, total, onDone }: { q: Question; index: number; total: n
           <p className="font-pixel text-[10px]" style={{ color: correct ? "#2f7a2a" : "#b8283e" }}>
             {correct ? "CORRECT" : timedOut ? "TIME'S UP" : "NOT QUITE"}
           </p>
-          {correction && <p>{correction}</p>}
-          <p>{q.explain}</p>
+          {correction && <p><Rich text={correction} /></p>}
+          <p><Rich text={q.explain} /></p>
         </div>
       )}
       {answered && (

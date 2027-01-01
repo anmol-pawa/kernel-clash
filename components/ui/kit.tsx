@@ -2,6 +2,7 @@
 import type { ReactNode } from "react";
 import { sfx } from "@/game/audio/synth";
 import { TYPE_COLOR, type MoveType } from "@/game/engine/types";
+import { plainCode } from "@/lib/codeSpans";
 
 const hex = (n: number) => `#${n.toString(16).padStart(6, "0")}`;
 
@@ -74,7 +75,9 @@ export function HpBox({ name, level, hp, maxHp, xp, type, side = "foe", classNam
  * tap target. With `fullText`, the typed-out children are hidden from
  * screen readers, which hear the whole line at once instead.
  */
-export function MessageBox({ children, fullText, waiting, onTap, className = "" }: { children: ReactNode; fullText?: string; waiting?: boolean; onTap?: () => void; className?: string }) {
+export function MessageBox({ children, fullText: line, waiting, onTap, className = "" }: { children: ReactNode; fullText?: string; waiting?: boolean; onTap?: () => void; className?: string }) {
+  // screen readers hear the words, not the code-span markers
+  const fullText = line === undefined ? undefined : plainCode(line);
   return (
     <div
       role={onTap ? "button" : undefined}

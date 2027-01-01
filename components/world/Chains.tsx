@@ -1,4 +1,5 @@
 "use client";
+import { Rich } from "@/components/ui/Rich";
 import Link from "next/link";
 import { useState, useSyncExternalStore } from "react";
 import { AnswerPanel, type Reveal } from "@/components/battle/AnswerPanel";
@@ -62,9 +63,9 @@ function Run({ chain, onExit }: { chain: Chain; onExit: () => void }) {
         {chain.title.toUpperCase()} · FOLLOW-UP {index + 1}/{chain.links.length}
         {soft ? " · GENTLER" : ""}
       </p>
-      {index === 0 && <p className="text-[14px] italic text-[#ffd0dd]">“{chain.opener}”</p>}
+      {index === 0 && <p className="text-[14px] italic text-[#ffd0dd]">“<Rich text={chain.opener} />”</p>}
       <p className="msg-box p-3 text-[16px] leading-snug" data-testid="chain-prompt">
-        {q.prompt}
+        <Rich text={q.prompt} />
       </p>
       <AnswerPanel key={q.id} q={q} disabled={reveal !== null} reveal={reveal} onSubmit={submit} />
       {reveal && (
@@ -72,8 +73,8 @@ function Run({ chain, onExit }: { chain: Chain; onExit: () => void }) {
           <p className="font-pixel text-[10px]" style={{ color: reveal.correct ? "#2f7a2a" : "#b8283e" }}>
             {reveal.correct ? "CORRECT" : "NOT QUITE"}
           </p>
-          {!reveal.correct && <p data-testid="chain-hint">Hint: {link.hint}</p>}
-          <p>{q.explain}</p>
+          {!reveal.correct && <p data-testid="chain-hint">Hint: <Rich text={link.hint} /></p>}
+          <p><Rich text={q.explain} /></p>
           {!reveal.correct && index + 1 < chain.links.length && <p className="text-[#5a5078]">Next: a gentler follow-up.</p>}
         </div>
       )}
@@ -113,7 +114,7 @@ export function Chains() {
                     <span>▶ {c.title.toUpperCase()}</span>
                     <span className="text-[#5a5078]">{save.chains[c.id] !== undefined ? `BEST ${save.chains[c.id]}/${c.links.length * 2}` : `${c.links.length} Q`}</span>
                   </span>
-                  <span className="text-[14px] leading-snug">“{c.opener}”</span>
+                  <span className="text-[14px] leading-snug">“<Rich text={c.opener} />”</span>
                 </button>
               </li>
             ))}

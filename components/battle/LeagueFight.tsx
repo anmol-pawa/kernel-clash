@@ -1,4 +1,6 @@
 "use client";
+import { Rich } from "@/components/ui/Rich";
+import { plainCode } from "@/lib/codeSpans";
 import Link from "next/link";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { pixel } from "@/app/fonts";
@@ -113,7 +115,7 @@ function Fight({ foe }: { foe: Elite }) {
   const cards = useRef({ deck: [] as Question[], i: 0, right: 0, wrong: 0, draws: 0 });
   const typed = useRef<(() => void) | null>(null);
   const tapped = useRef<(() => void) | null>(null);
-  const tw = useTypewriter(msg.text, { instant: reduced, onTick: sfx.blip });
+  const tw = useTypewriter(plainCode(msg.text), { instant: reduced, onTick: sfx.blip });
   const P = me.fighter.name.toUpperCase();
   useMusic(champion ? "champion" : "league");
   const F = art.name.toUpperCase();
@@ -384,7 +386,7 @@ function Fight({ foe }: { foe: Elite }) {
       <section className="max-h-[68dvh] shrink-0 overflow-y-auto border-t-4 border-[#1f1a3a] bg-[#2a2440] p-2.5 pb-[max(0.625rem,env(safe-area-inset-bottom))] sm:p-3 land:max-h-none land:w-[52%] land:border-l-4 land:border-t-0 land:py-2 land:pl-[max(0.625rem,env(safe-area-inset-left))] land:pr-[max(0.625rem,env(safe-area-inset-right))]">
         <div className="mx-auto grid max-w-5xl gap-2.5 lg:grid-cols-2 lg:items-start">
           <MessageBox fullText={msg.text} waiting={waiting} onTap={tap}>
-            {tw.shown}
+            <Rich text={msg.text} upTo={tw.shown.length} />
           </MessageBox>
           {turn.kind === "over" ? (
             <div className="flex gap-2.5 lg:flex-col" data-testid="end-actions">

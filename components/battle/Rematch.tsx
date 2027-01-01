@@ -1,4 +1,5 @@
 "use client";
+import { Rich } from "@/components/ui/Rich";
 import Link from "next/link";
 import { PixelSprite } from "@/components/ui/PixelSprite";
 import type { Gym } from "@/content/gyms";
@@ -55,14 +56,14 @@ export function Debrief({ run, onClose }: { run: RunResult; onClose: () => void 
         {run.missed.map(({ q, timedOut }) => (
           <li key={q.id} className="gb-box flex flex-col gap-2 p-3 text-[14px] leading-snug !text-[var(--box-ink)]">
             <p className="font-pixel text-[9px] text-[#8a3a3a]">{timedOut ? "OUT OF TIME" : "MISSED"}</p>
-            <p className="whitespace-pre-line font-bold">{q.prompt}</p>
+            <p className="whitespace-pre-line font-bold"><Rich text={q.prompt} /></p>
             {"code" in q && q.code && <pre className="overflow-x-auto font-mono text-[11px] leading-[1.35]">{q.code}</pre>}
             {(q.kind === "bugspot" || q.kind === "fill") && <pre className="overflow-x-auto font-mono text-[11px] leading-[1.35]">{q.lines.join("\n")}</pre>}
             <p className="break-words">
               <span className="font-pixel text-[9px]">ANSWER </span>
-              {answerText(q)}
+              {q.kind === "bugspot" || q.kind === "fill" ? answerText(q) : <Rich text={answerText(q)} />}
             </p>
-            <p>{q.explain}</p>
+            <p><Rich text={q.explain} /></p>
           </li>
         ))}
       </ol>

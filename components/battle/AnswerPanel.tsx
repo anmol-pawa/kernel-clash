@@ -1,4 +1,5 @@
 "use client";
+import { Rich } from "@/components/ui/Rich";
 import { useEffect, useState } from "react";
 import { MenuChoice } from "@/components/ui/kit";
 import { sfx } from "@/game/audio/synth";
@@ -72,7 +73,7 @@ function McqPanel({ q, disabled, reveal, onSubmit }: Props) {
     <div className={q.code ? "grid min-w-0 flex-1 grid-cols-1 content-start gap-1" : "grid grid-cols-2 gap-1.5 sm:gap-2"} data-testid="menu">
       {q.options.map((o, i) => (
         <MenuChoice key={i} tag={"ABCD"[i]} onClick={() => onSubmit({ kind: "mcq", choice: i })} disabled={disabled} state={picked === null ? undefined : i === q.answer ? "right" : i === picked ? "wrong" : undefined}>
-          {o}
+          <Rich text={o} />
         </MenuChoice>
       ))}
     </div>
@@ -101,7 +102,7 @@ function MultiPanel({ q, disabled, reveal, onSubmit }: Omit<Props, "q"> & { q: M
           const state = reveal ? (right.has(i) ? "right" : on ? "wrong" : undefined) : undefined;
           return (
             <MenuChoice key={i} tag="" onClick={() => toggle(i)} disabled={disabled || !!reveal} state={state} pressed={on}>
-              {o}
+              <Rich text={o} />
             </MenuChoice>
           );
         })}
@@ -223,7 +224,9 @@ function OrderPanel({ q, disabled, reveal, onSubmit }: Omit<Props, "q"> & { q: O
                 <span className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-[2px] font-pixel text-[9px] ${reveal || n >= 0 ? "bg-[var(--box-edge)] text-[var(--box)]" : "border-2 border-dashed border-[var(--box-edge)]/50"}`}>
                   {reveal ? i + 1 : n >= 0 ? n + 1 : ""}
                 </span>
-                <span className="min-w-0 break-words">{q.steps[i]}</span>
+                <span className="min-w-0 break-words">
+                  <Rich text={q.steps[i]} />
+                </span>
               </button>
             </li>
           );
@@ -839,29 +842,31 @@ function IncidentPanel({ q, disabled, reveal, onSubmit }: Omit<Props, "q"> & { q
         return (
           <div key={i} className="flex flex-col gap-1" data-testid={`incident-step-${i}`}>
             <div className="text-[13px]">
-              <span className="font-pixel text-[10px]">{i + 1}/{q.steps.length}</span> {s.ask}
+              <span className="font-pixel text-[10px]">{i + 1}/{q.steps.length}</span> <Rich text={s.ask} />
             </div>
             {active ? (
               <div className="grid grid-cols-1 gap-1" data-testid="incident-options">
                 {s.options.map((o, k) => (
                   <MenuChoice key={k} tag={"ABCD"[k]} onClick={() => (sfx.blip(), setPicked([...picked, k]))} disabled={locked}>
-                    {o}
+                    <Rich text={o} />
                   </MenuChoice>
                 ))}
               </div>
             ) : (
               <>
                 <div className={`gb-box p-1.5 text-[13px] !text-[var(--box-ink)] ${reveal ? (right ? "!bg-[#bfe8a8]" : "!bg-[#f0b0a8]") : ""}`} data-testid={`incident-pick-${i}`}>
-                  {s.options[choice]}
+                  <Rich text={s.options[choice] ?? ""} />
                 </div>
                 {reveal && (
                   <div className="text-[12px]" data-testid={`incident-why-${i}`}>
                     {!right && (
                       <div>
-                        Right answer: <b>{s.options[s.answer]}</b>
+                        Right answer: <b>
+                          <Rich text={s.options[s.answer]} />
+                        </b>
                       </div>
                     )}
-                    {s.why}
+                    <Rich text={s.why} />
                   </div>
                 )}
               </>

@@ -1,6 +1,7 @@
 "use client";
+import { Rich } from "@/components/ui/Rich";
 import Link from "next/link";
-import { Fragment, useState, useSyncExternalStore } from "react";
+import { useState, useSyncExternalStore } from "react";
 import { AnswerPanel, type Reveal } from "@/components/battle/AnswerPanel";
 import { BankerPlay } from "@/components/lesson/BankerBoard";
 import { RAG_PLAY, RagPlay } from "@/components/lesson/RagBoard";
@@ -23,23 +24,6 @@ import { Diagram } from "./Diagrams";
 
 const noSub = () => () => {};
 const BAR_BUTTON = "gb-box flex min-h-12 flex-1 items-center justify-center px-2 text-center font-pixel text-[10px] leading-4 !text-[var(--box-ink)] disabled:opacity-40";
-
-/** Paragraph text with `code` spans. */
-function Rich({ text }: { text: string }) {
-  return (
-    <>
-      {text.split("`").map((part, i) =>
-        i % 2 ? (
-          <code key={i} className="rounded-[2px] bg-[#2a2440] px-1 font-mono text-[14px] text-[#ffe27a]">
-            {part}
-          </code>
-        ) : (
-          <Fragment key={i}>{part}</Fragment>
-        ),
-      )}
-    </>
-  );
-}
 
 /**
  * A gym's lecture hall: the list of concept lessons, and a reader that pages
@@ -245,7 +229,7 @@ function LessonReader({
             <PixelSprite sprite={narrator} scale={1} className="h-auto w-12 shrink-0" />
             <div className="min-w-0">
               <p className="font-pixel text-[9px] leading-4 text-[#8a3a3a]">QUICK CHECK · {narratorName.toUpperCase()} ASKS</p>
-              <p className="text-[16px] leading-[1.35]">{lesson.check.prompt}</p>
+              <p className="text-[16px] leading-[1.35]"><Rich text={lesson.check.prompt} /></p>
             </div>
           </div>
           {lesson.check.chart && <GanttChart gantt={lesson.check.chart} title="The chart" className="max-w-md border-2 border-[#1a1430]" />}
@@ -253,8 +237,8 @@ function LessonReader({
           {reveal && (
             <div className={`msg-box px-4 py-3 text-[15px] leading-[1.35]`} data-testid="check-result" data-correct={reveal.correct}>
               <p className={`font-pixel text-[10px] leading-5 ${reveal.correct ? "text-[#2f8a3a]" : "text-[#c83a4a]"}`}>{reveal.correct ? "✓ LESSON COMPLETE!" : "✗ NOT QUITE"}</p>
-              {!reveal.correct && correctionText(lesson.check) && <p>{correctionText(lesson.check)}</p>}
-              <p>{lesson.check.explain}</p>
+              {!reveal.correct && correctionText(lesson.check) && <p><Rich text={correctionText(lesson.check)!} /></p>}
+              <p><Rich text={lesson.check.explain} /></p>
               {lesson.check.gantt && <GanttChart gantt={lesson.check.gantt} className="mt-2 max-w-md border-2 border-[#1a1430]" />}
             </div>
           )}

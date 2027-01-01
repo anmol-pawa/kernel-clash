@@ -1292,3 +1292,9 @@ Each hourly routine run appends an entry: date (IST), task, what changed, how it
 - ROADMAP: only the blocked 10.3 would have been left, so section 12 is drafted (seven boxes, none ticked). The interview research behind it is weak: prep-site and candidate posts, no company sources.
 - Verified: screenshots looked at; lint, typecheck, `npm test` (1445 tests) and `build:pages`. No app code changed after the last `npm run smoke`.
 - Next: 12.1, code spans in question panels.
+
+## 2027-01-02: 12.1 code spans on every question screen (run 182)
+- Lock taken; no unmerged branches except `gh-pages`. 10.3 stays blocked (no C++ judge available to this session).
+- `lib/codeSpans.ts` and `components/ui/Rich.tsx`: matched backticks draw as a code chip; a lone one stays literal. Used by answer panels, the battle and League message box (typed by visible characters, so no marker flashes), review list, interview, debrief, daily, chains, lesson checks, and the shell, strace, perf and concurrency labs. Screen readers get the line without markers.
+- Verified: lint, typecheck, `npm test` (97 files, new `tests/codeSpans.test.ts` renders every authored question, 20 seeds of each generator, lesson checks and chains and finds no backtick outside code; removing one `Rich` makes it fail), `build:pages`, `npm run smoke` (248 loads). Screenshots of the review list and a review battle at desktop and iPhone 14: chips drawn, no overflow or console errors.
+- Known gaps: the render test does not cover the labs' own screens. The body font's `()` reads much like `{}` (added to 12.5).
